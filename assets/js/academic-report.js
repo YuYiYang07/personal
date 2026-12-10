@@ -219,12 +219,16 @@
     lang.dataset.languageToggle = '';
     lang.setAttribute('aria-label', state.locale === 'zh' ? 'Switch to English' : '切换到中文');
     lang.innerHTML = `<span lang="en" data-language="en"${state.locale === 'en' ? ' class="is-active"' : ''}>En</span><span aria-hidden="true">/</span><span lang="zh-Hans" data-language="zh"${state.locale === 'zh' ? ' class="is-active"' : ''}>中</span>`;
+    const theme = el('button', 'r-theme');
+    theme.type = 'button';
+    theme.dataset.themeToggle = '';
+    theme.innerHTML = '<svg class="theme-icon" viewBox="0 0 20 20" width="17" height="17" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg>';
     const close = el('button', 'r-close');
     close.type = 'button';
     close.dataset.reportClose = '';
     close.setAttribute('aria-label', ui('close'));
     close.innerHTML = '<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
-    tools.append(lang, close);
+    tools.append(lang, theme, close);
     barInner.append(back, current, tools);
     const progress = el('div', 'r-progress');
     progress.appendChild(el('span'));
