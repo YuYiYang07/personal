@@ -1,47 +1,59 @@
-# Academic artwork
+# Academic page: visual direction
 
-The hero keeps only the name, one short line and one link. Lora carries the personal voice and reading text; Inter carries navigation, project titles and controls. Project details read as short personal accounts rather than a table of specifications.
+Fewer elements, more space. The page keeps the author's section order (hero → education → experience → work → recognition → next stop) and lets whitespace, not boxes or rules, separate the chapters. The reference is Chinese 留白 as much as editorial web design: an asymmetric hero with a large name at the lower left and a vertical inscription with a seal at the upper right, a left column of chapter titles, and content set well to the right.
 
-## Watercolor collection
+Inter (500–650, tight tracking) carries names, project titles and interface; Lora carries chapter titles, years, reading text and the personal voice. Chinese falls back to the system serif and sans.
 
-Created with the **built-in image_gen tool**, copied into the repository and encoded as WebP. The original PNGs remain in Codex `generated_images`; the website uses the compressed files below.
+## Themes
 
-| Asset | Placement |
-| --- | --- |
-| `assets/images/watercolor-landscape.webp` | Hero: mountain valley and river |
-| `assets/images/watercolor-botanical.webp` | Education: grasses and seedheads |
-| `assets/images/watercolor-woodland.webp` | Projects: a woodland path |
-| `assets/images/watercolor-shore.webp` | Closing vision: an open estuary |
+Both themes are token sets in `site.css`; `academic.html` picks one before the first paint (saved choice, otherwise the system setting).
 
-The hero shader reveals the painting and adds local wet edges under the pointer. It is image-based, not a physical fluid simulation. Reduced motion and unavailable WebGL retain static artwork.
+| Token | Light | Dark | Use |
+| --- | --- | --- | --- |
+| `--paper` | `#f3f1ea` | `#121311` | page background |
+| `--card` | `#faf9f4` | `#1c1d1a` | chart cards, figure frames |
+| `--ink` | `#1b1d1a` | `#ebe7dc` | text |
+| `--muted` | `#6a6f64` | `#94978d` | secondary text (4.5:1 or better) |
+| `--accent` | `#a64b25` | `#e0906a` | section numbers, progress, focus |
+| `--band` | `#1a1a17` | `#0a0a09` | Next stop band (warm sumi ink) |
 
-### Companion paintings: shared prompt
+The Next stop band uses its own warm ink palette in both themes: paper-white root, warm grey branches and leaves, hairline connections, and a soft clay (`#e39a72`) for the active path. A faint grain and a very low warm glow sit behind the map; the torn-paper edge from the SPCO site marks the transition.
 
-Create one standalone artist-quality watercolor painting for a personal website. Landscape format approximately 3:2. NO text, letters, border, logos, mockup, collage or interface. Same coherent collection: natural low-saturation sage and moss greens, dusty celadon, fog blue, warm ochre and small terracotta notes, warm ivory cotton paper close to #f2f0e8. Expert physical wet-on-wet watercolor with pigment granulation, transparent overlapping washes, cauliflower blooms, pooled dark drying edges, broken drybrush and a few confident ink gestures. Sophisticated intimate contemporary editorial painting, not smooth digital gradients or a flat vector. Organic unpainted paper at all outer edges.
+## Motion
 
-Each generated image used that shared prompt followed by its subject prompt:
+Motion is used once per element and never hijacks scrolling. The hero name and motto rise out of a mask on load; the inscription appears one character at a time. Chapter titles rise as they enter; award hairlines draw from left to right; the Next stop map draws outward from the centre. In the work index, other rows fade back on hover and the project drawing follows the pointer. The theme switch opens the new theme as a circle from the button (View Transitions, where supported). Reduced motion shows everything in its final state.
 
-**Woodland:** Subject: a quiet grove of slender trees, grasses and fern-like leaves, with a narrow ochre footpath curving gently from lower left through the grove toward the right. Distinctively a woodland at human eye level, no lake, no river, no mountain panorama. Most painting sits across the lower-middle and right, airy ivory negative space above. The tree trunks are expressive thin charcoal strokes; foliage in sage, moss and blue-green blooms. Calm, poetic, convincing botanical forms and real brushwork. This is the companion painting for a scrolling portfolio of things someone has made.
+## Charts
 
-**Shore:** Subject: an open estuary or quiet coast at late afternoon, a low distant blue-gray horizon, sparse marsh reeds and grasses at the bottom right, a few warm sandbanks, a small patch of terracotta earth. Much more air and open ivory sky than land. Broad horizontal washes of water and breathing space. No mountains, no trees, no buildings, no boats, no objects, no people. Landscape concentrated in right two thirds and lower half, mostly unpainted ivory left side. Emotion: a quiet ending and space to look ahead. Finish with broken natural pigment edges merging into paper.
+Series colours were checked with the dataviz palette validator. Light, on `#faf9f4`: clay `#c8653b`, blue `#356fa8`, olive `#6b8f3a`. Dark, on `#1c1d1a`: clay `#d9774c`, blue `#4f95d6`, olive `#86a84e`. All checks pass in both. Charts read these as CSS variables, so they follow the theme without redrawing. Text never takes a series colour. Lines are 2px with ringed end markers and direct labels; bars are at most 24px thick with a 4px rounded data end; gridlines are solid hairlines; every chart has hover values and a data table. The calendar heatmap uses one clay ramp per theme, running from near the surface (few loans) to strongest (many).
 
-**Botanical:** Subject: an intimate close-up study of wild grasses, small sage leaves and delicate dried seedheads, as if a painter stopped beside a footpath. A cluster rises gently from the lower-left across the middle, with scattered pale green and warm ochre wash marks tapering rightward. Fine loose brown-black stems and organic layered blue-green leaves. No landscape, no mountains, no lake, no river, no vase, no pot, no rectangular color block. Very large areas of unpainted ivory paper. A few darker confident strokes; visibly physical translucent paint and dry edges. For a quiet transition between biographical sections.
+## Covers
 
-### Hero painting: original prompt
+Seven covers in one hand, drawn by `scripts/draw-covers.mjs` with Rough.js: ink outlines with a slight double stroke, hatching (排线) on shadow sides and cross-hatching for texture, then colour in one of two media.
 
-Create one finished watercolor painting for a refined personal website, horizontal composition, aspect ratio approximately 3:2. Pure artwork, NO text, NO typography, NO logo, NO layout mockup. A lyrical semi-abstract landscape in which a sweeping curve of sage-green hills and forest-green foliage opens around a small winding wash of misty blue water. A few tiny expressive ink twigs and one restrained terracotta patch. The landscape occupies the middle-right with generous warm ivory unpainted negative space; pigment fades organically back into ivory at ALL outer edges, absolutely no rectangular frame. Palette is rich but low saturation: deep moss green, muted celadon, fog blue, warm ochre, clay, ivory paper close to #f2f0e8. Truly physical artist-grade wet-on-wet watercolor: visible pigment granulation, cauliflower blooms, dark pigment pooling along drying edges, soft bleeding between hues, layered transparent washes, broken dry-brush edges and subtle cotton paper texture. Delicate but visually substantial, expert painter's composition with a few dark confident brush gestures. Contemporary natural editorial art, intimate and cultured. Not a generic Chinese ink landscape, not a 3D render, not smooth digital gradients, not a flat vector image. No glossy highlights, no gold, no interface, no lettering, no icons. Deliver as a single clean web hero illustration.
+| Cover | Subject | Colour |
+| --- | --- | --- |
+| library | three stacked books and a database drum | sage and blue watercolor laid over the ink |
+| edge | two-wheeled robot with a camera mast | dusty-blue oil pastel, sand wash |
+| spco | erhu and bow, on a diagonal | ochre and clay watercolor |
+| health | seedling in a clay pot, three drops | clay and green oil pastel |
+| flower | two tulips and a daisy | rose, plum, ochre and sage watercolor |
+| statistics | hand-drawn histogram under a magnifying glass | blue and ochre watercolor |
+| notes | open spiral notebook and a pencil | sand wash, ochre and blue oil pastel |
 
-## Drawings and Go stones
+Watercolor is an SVG filter: displaced organic edge, low-frequency mottling, faint granulation and a darker drying rim. Oil pastel is thick hachure strokes broken up by a paper-tooth mask. Saturation stays low; backgrounds are transparent. Each drawing is fitted to the 1200 × 800 frame by measuring its painted pixels. In the dark theme the page inverts the covers' lightness (keeping hue), so they read as light ink on dark paper.
 
-The four `project-*.svg` thumbnails are original editorial drawings. `personal-mark.svg` is a manual vector tracing of the supplied logo image. The torn-paper footer edge comes from the user's SPCO site.
+## Handwriting and doodles
 
-The Go board uses real Three.js stones with soft contact shadows. They fall in sequence on entry; clicking the board replays the placement. Rendering stops once the stones settle.
+Notes are written in EMS Felix, a single-stroke font (SIL OFL) whose glyphs are pen centrelines, so they can be drawn in writing order rather than faded in. The doodles (boat, book, robotic arm, laurel, arrow) use the same Rough.js hand as the covers and are stroked in the current text colour, so they follow the theme. Everything is drawn once when it scrolls into view.
+
+## Drawings
+
+`personal-mark.svg` is a manual vector tracing of the supplied logo, used as the wordmark, the seal and the Next stop root (as a CSS mask so it takes the theme colour).
 
 ## References
 
-- [David Whyte Experience on Awwwards](https://www.awwwards.com/sites/david-whyte-experience): watercolor-led composition and space around the words.
-- [Watercolor effect demonstration](https://www.awwwards.com/inspiration/watercolor-effect-david-whyte-experience).
-- [Anthropic Engineering](https://www.anthropic.com/engineering): restrained editorial illustration.
-- [Anthropic Newsroom](https://www.anthropic.com/news): reading rhythm and hierarchy.
+- Awwwards-recognised portfolios: large confident type, generous margins, a typographic project index with a hover preview, one-time entrance motion, a dark/light switch, hand-drawn line doodles and handwritten margin notes.
+- [Anthropic Newsroom](https://www.anthropic.com/news): report layout (numbered contents, reading column, facts column, current-section bar), chart cards and captions.
 
 The site uses its own artwork and implementation, not reference-site assets or source code.

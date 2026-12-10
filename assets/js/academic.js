@@ -1,275 +1,233 @@
-/* Progressive enhancement: the academic content remains readable without JS or WebGL. */
+/* Academic page: language, light/dark theme, header and index, entrances, work preview, report route (#/work/<id>). */
 (() => {
-  'use strict';
+  const LANG_KEY = 'yyy-language';
+  const THEME_KEY = 'yyy-theme';
+  const TITLES = { en: 'Yu Yiyang — Academic', zh: 'Yu Yiyang — 学业' };
+  const html = document.documentElement;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let locale = 'en';
+  let openedInApp = false;
+  let returnFocus = null;
 
-  const $ = (selector, root = document) => root.querySelector(selector);
-  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const languageButton = $('[data-language-toggle]');
-  const menuButton = $('.menu-toggle');
-  const mobileNav = $('#mobile-nav');
-  const drawer = $('.footer-drawer');
-  const drawerHandle = $('.drawer-handle');
-  const drawerContent = $('#drawer-content');
-  const backdrop = $('.drawer-backdrop');
-  const dialog = $('#project-dialog');
-  let language = 'en';
-  let drawerOpen = false;
-  let mobileOpen = false;
-  let activeProject = null;
+  const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
+  const write = (key, value) => { try { localStorage.setItem(key, value); } catch { /* private mode: keep for this visit */ } };
 
-  const projects = window.ACADEMIC_PROJECTS;
-
-  function readPreference() {
-    try { return localStorage.getItem('yyy-language') === 'zh' ? 'zh' : 'en'; }
-    catch { return 'en'; }
-  }
-
-  function setLanguage(next, persist = true) {
-    language = next === 'zh' ? 'zh' : 'en';
-    document.documentElement.lang = language === 'zh' ? 'zh-Hans' : 'en';
-    $$('[data-en][data-zh]').forEach(element => {
-      element.textContent = element.dataset[language].replace(/\\n/g, '\n');
-    });
-    $$('[data-en-aria]').forEach(element => {
-      element.setAttribute('aria-label', element.getAttribute(`data-${language}-aria`));
-    });
-    $$('[data-en-title]').forEach(element => {
-      element.title = element.getAttribute(`data-${language}-title`);
-    });
-    $$('[data-language]').forEach(element => element.classList.toggle('is-active', element.dataset.language === language));
-    languageButton.setAttribute('aria-label', language === 'en' ? 'Switch to Chinese' : 'Switch to English');
-    updateMenuLabel();
-    document.title = language === 'zh' ? '学业与实践 — Yu Yiyang' : 'Academic & Work — Yu Yiyang';
-    if (persist) {
-      try { localStorage.setItem('yyy-language', language); } catch { /* Private / restricted storage still allows an in-page switch. */ }
+  /* ---------- Language ---------- */
+  function applyLanguage(next) {
+    locale = next === 'zh' ? 'zh' : 'en';
+    html.lang = locale === 'zh' ? 'zh-Hans' : 'en';
+    for (const node of document.querySelectorAll('[data-en][data-zh]')) node.textContent = node.dataset[locale];
+    for (const node of document.querySelectorAll('[data-en-aria]')) node.setAttribute('aria-label', locale === 'zh' ? node.dataset.zhAria : node.dataset.enAria);
+    for (const node of document.querySelectorAll('[data-en-title]')) node.setAttribute('title', locale === 'zh' ? node.dataset.zhTitle : node.dataset.enTitle);
+    for (const toggle of document.querySelectorAll('.site-header [data-language-toggle]')) {
+      toggle.setAttribute('aria-label', locale === 'zh' ? 'Switch to English' : '切换到中文');
+      for (const span of toggle.querySelectorAll('[data-language]')) span.classList.toggle('is-active', span.dataset.language === locale);
     }
-    if (activeProject) renderProject(activeProject);
-    requestAnimationFrame(() => window.ScrollTrigger?.refresh());
-  }
-
-  function updateMenuLabel() {
-    menuButton.setAttribute('aria-label', language === 'zh' ? (mobileOpen ? '关闭菜单' : '打开菜单') : (mobileOpen ? 'Close menu' : 'Open menu'));
-  }
-
-  function updateScrollLock() {
-    document.body.classList.toggle('has-overlay', drawerOpen || mobileOpen || dialog.open);
-  }
-
-  function setMobileMenu(open, returnFocus = false) {
-    mobileOpen = open;
-    mobileNav.hidden = !open;
-    menuButton.setAttribute('aria-expanded', String(open));
-    updateMenuLabel();
-    updateScrollLock();
-    if (returnFocus) menuButton.focus({ preventScroll: true });
-  }
-
-  function setDrawer(open, returnFocus = true) {
-    if (open) setMobileMenu(false);
-    drawerOpen = open;
-    drawer.classList.toggle('is-open', open);
-    drawerHandle.setAttribute('aria-expanded', String(open));
-    drawerContent.inert = !open;
-    drawerContent.setAttribute('aria-hidden', String(!open));
-    backdrop.hidden = !open;
-    $('#main').inert = open;
-    $('.site-header').inert = open;
-    updateScrollLock();
-    if (open) requestAnimationFrame(() => $('.drawer-email').focus({ preventScroll: true }));
-    else if (returnFocus) drawerHandle.focus({ preventScroll: true });
-  }
-
-  function renderProject(id) {
-    const project = projects[id];
-    if (!project) return;
-    const locale = language === 'zh' ? 1 : 0;
-    $('#dialog-title').textContent = project.title[locale];
-    const story = $('#dialog-story');
-    const report = window.ACADEMIC_REPORTS?.[id];
-    if (report && window.renderAcademicReport) {
-      window.renderAcademicReport(story, report, locale, id);
+    const reportId = window.AcademicReport?.openId;
+    if (reportId) {
+      window.AcademicReport.setLocale(locale);
+      document.title = `${window.ACADEMIC_PROJECTS[reportId].title[locale === 'zh' ? 1 : 0]} — Yu Yiyang`;
     } else {
-      story.replaceChildren(...project.story[locale].map(paragraph => {
-        const text = document.createElement('p');
-        text.textContent = paragraph;
-        return text;
-      }));
+      document.title = TITLES[locale];
     }
-    const links = $('#dialog-links');
-    links.replaceChildren(...project.links.map(link => {
-      const anchor = document.createElement('a');
-      anchor.href = link[2];
-      anchor.target = '_blank';
-      anchor.rel = 'noopener noreferrer';
-      anchor.className = 'text-link';
-      anchor.textContent = link[locale];
-      return anchor;
-    }));
-    (report?.downloads || []).forEach(download => {
-      const anchor = document.createElement('a');
-      anchor.href = download.href;
-      anchor.download = '';
-      anchor.className = 'text-link';
-      anchor.textContent = download.label[locale];
-      links.append(anchor);
-    });
+    updateThemeLabels();
+  }
+  function toggleLanguage() {
+    const next = locale === 'zh' ? 'en' : 'zh';
+    write(LANG_KEY, next);
+    applyLanguage(next);
   }
 
-  languageButton.addEventListener('click', () => setLanguage(language === 'en' ? 'zh' : 'en'));
-  menuButton.addEventListener('click', () => setMobileMenu(!mobileOpen));
-  $$('a', mobileNav).forEach(link => link.addEventListener('click', () => setMobileMenu(false)));
-  window.matchMedia('(min-width: 761px)').addEventListener('change', event => {
-    if (event.matches && mobileOpen) setMobileMenu(false);
+  /* ---------- Theme ---------- */
+  const theme = () => (html.dataset.theme === 'dark' ? 'dark' : 'light');
+  function updateThemeLabels() {
+    const dark = theme() === 'dark';
+    const label = locale === 'zh' ? (dark ? '切换到浅色' : '切换到深色') : (dark ? 'Switch to light theme' : 'Switch to dark theme');
+    for (const button of document.querySelectorAll('[data-theme-toggle]')) {
+      button.setAttribute('aria-label', label);
+      button.setAttribute('aria-pressed', String(dark));
+    }
+  }
+  function setTheme(next) {
+    html.dataset.theme = next;
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#121311' : '#f3f1ea');
+    updateThemeLabels();
+  }
+  function toggleTheme(origin) {
+    const next = theme() === 'dark' ? 'light' : 'dark';
+    write(THEME_KEY, next);
+    if (!document.startViewTransition || reduced.matches) { setTheme(next); return; }
+    /* The new theme opens as a circle from the button that was pressed. */
+    const box = origin?.getBoundingClientRect();
+    const x = box ? box.left + box.width / 2 : innerWidth - 40;
+    const y = box ? box.top + box.height / 2 : 32;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const transition = document.startViewTransition(() => setTheme(next));
+    transition.ready.then(() => {
+      html.animate({ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 750, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' });
+    }).catch(() => {});
+  }
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', event => {
+    if (!read(THEME_KEY)) setTheme(event.matches ? 'dark' : 'light');
   });
-  drawerHandle.addEventListener('click', () => setDrawer(!drawerOpen));
-  backdrop.addEventListener('click', () => setDrawer(false));
-  $$('[data-open-drawer]').forEach(link => link.addEventListener('click', event => {
+
+  /* ---------- Header, menu, side index ---------- */
+  const header = document.querySelector('.site-header');
+  const menuButton = document.querySelector('.menu-toggle');
+  const mobileNav = document.getElementById('mobile-nav');
+  const index = document.querySelector('.chapter-index');
+  const band = document.querySelector('.next');
+  const hero = document.querySelector('.hero');
+  const chapters = [...document.querySelectorAll('.chapter, .next')];
+  function setMenu(open) {
+    if (!menuButton || !mobileNav) return;
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute('aria-label', open ? (locale === 'zh' ? '关闭菜单' : 'Close menu') : (locale === 'zh' ? '打开菜单' : 'Open menu'));
+    mobileNav.hidden = !open;
+    html.classList.toggle('has-menu', open);
+    if (open) header.classList.remove('is-hidden');
+  }
+  menuButton?.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+  mobileNav?.addEventListener('click', event => { if (event.target.closest('a')) setMenu(false); });
+  window.matchMedia('(min-width: 821px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
+
+  let lastY = window.scrollY;
+  let ticking = false;
+  function onScroll() {
+    ticking = false;
+    const y = window.scrollY;
+    const headerHeight = header.offsetHeight;
+    if (!html.classList.contains('has-menu')) {
+      if (y > lastY + 4 && y > headerHeight * 2) header.classList.add('is-hidden');
+      else if (y < lastY - 4 || y < headerHeight) header.classList.remove('is-hidden');
+    }
+    lastY = y;
+    const bandTop = band ? band.getBoundingClientRect().top : Infinity;
+    header.classList.toggle('on-band', bandTop <= headerHeight / 2);
+    if (index) {
+      index.classList.toggle('is-shown', hero.getBoundingClientRect().bottom < innerHeight * 0.45);
+      index.classList.toggle('on-band', bandTop <= innerHeight / 2);
+      let current = null;
+      for (const chapter of chapters) if (chapter.getBoundingClientRect().top <= innerHeight * 0.45) current = chapter.id;
+      for (const link of index.querySelectorAll('a')) {
+        const on = link.dataset.chapter === current;
+        link.classList.toggle('is-active', on);
+        if (on) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+      }
+    }
+  }
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  window.addEventListener('resize', onScroll);
+  header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+
+  /* ---------- Entrances (content stays visible without JS or with reduced motion) ---------- */
+  if (!reduced.matches && 'IntersectionObserver' in window) {
+    html.classList.add('js-motion');
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
+    document.querySelectorAll('[data-reveal], .mask').forEach(node => observer.observe(node));
+    const start = () => requestAnimationFrame(() => html.classList.add('is-loaded'));
+    (document.fonts?.ready || Promise.resolve()).then(start);
+    setTimeout(start, 1200);
+  }
+
+  /* ---------- Work: a preview that follows the pointer ---------- */
+  const list = document.querySelector('.work-list');
+  const preview = document.querySelector('.work-preview');
+  if (list && preview) {
+    const img = preview.querySelector('img');
+    const target = { x: 0, y: 0 };
+    const pos = { x: 0, y: 0 };
+    let raf = 0;
+    let active = false;
+    const follow = () => {
+      pos.x += (target.x - pos.x) * 0.16;
+      pos.y += (target.y - pos.y) * 0.16;
+      preview.style.transform = `translate3d(${pos.x}px, ${pos.y}px, 0) scale(${active ? 1 : 0.92})`;
+      raf = Math.abs(target.x - pos.x) + Math.abs(target.y - pos.y) > 0.5 || active ? requestAnimationFrame(follow) : 0;
+    };
+    const place = event => {
+      const w = preview.offsetWidth;
+      const h = preview.offsetHeight;
+      target.x = Math.min(innerWidth - w - 16, event.clientX + 28);
+      target.y = Math.min(innerHeight - h - 16, Math.max(16, event.clientY - h / 2));
+    };
+    list.addEventListener('pointerover', event => {
+      if (!finePointer.matches || reduced.matches) return;
+      const row = event.target.closest('.work-row');
+      if (!row) return;
+      if (img.getAttribute('src') !== row.dataset.preview) img.src = row.dataset.preview;
+      place(event);
+      if (!active) { pos.x = target.x; pos.y = target.y; }
+      active = true;
+      preview.classList.add('is-on');
+      if (!raf) raf = requestAnimationFrame(follow);
+    });
+    list.addEventListener('pointermove', event => { if (active) place(event); });
+    list.addEventListener('pointerleave', () => { active = false; preview.classList.remove('is-on'); });
+  }
+
+  /* ---------- Report route ---------- */
+  const shell = [header, document.getElementById('main'), mobileNav, index].filter(Boolean);
+  function routeId() {
+    const match = location.hash.match(/^#\/work\/([a-z0-9-]+)$/);
+    return match && window.ACADEMIC_REPORTS?.[match[1]] ? match[1] : null;
+  }
+  function showReport(id) {
+    if (!window.AcademicReport || window.AcademicReport.openId === id) return;
+    if (!window.AcademicReport.openId) returnFocus = document.activeElement;
+    setMenu(false);
+    preview?.classList.remove('is-on');
+    if (!window.AcademicReport.open(id, locale)) return;
+    shell.forEach(node => { node.inert = true; });
+    updateThemeLabels();
+    document.title = `${window.ACADEMIC_PROJECTS[id].title[locale === 'zh' ? 1 : 0]} — Yu Yiyang`;
+  }
+  function hideReport() {
+    if (!window.AcademicReport?.openId) return;
+    const id = window.AcademicReport.openId;
+    window.AcademicReport.close();
+    shell.forEach(node => { node.inert = false; });
+    document.title = TITLES[locale];
+    const target = returnFocus && document.contains(returnFocus) ? returnFocus : document.querySelector(`[data-project="${id}"]`);
+    target?.focus({ preventScroll: false });
+    returnFocus = null;
+  }
+  function syncRoute() {
+    const id = routeId();
+    if (id) showReport(id); else hideReport();
+  }
+  window.addEventListener('hashchange', () => { openedInApp = true; syncRoute(); });
+  window.addEventListener('popstate', syncRoute);
+  document.addEventListener('report:close-request', () => {
+    if (openedInApp && history.state?.fromPage) { history.back(); return; }
+    history.replaceState(null, '', `${location.pathname}${location.search}#work`);
+    hideReport();
+  });
+  document.addEventListener('report:toggle-language', toggleLanguage);
+
+  document.addEventListener('click', event => {
+    const themeButton = event.target.closest('[data-theme-toggle]');
+    if (themeButton) { toggleTheme(themeButton); return; }
+    const link = event.target.closest('a[href^="#/work/"]');
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return;
+    const id = link.getAttribute('href').slice('#/work/'.length);
+    if (!window.ACADEMIC_REPORTS?.[id]) return;
     event.preventDefault();
-    setDrawer(true);
-  }));
-  $$('a', drawerContent).forEach(link => link.addEventListener('click', () => setDrawer(false, false)));
-
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      if (drawerOpen) setDrawer(false);
-      if (mobileOpen) setMobileMenu(false, true);
-    }
-    if (drawerOpen && event.key === 'Tab') {
-      const focusable = $$('button, a[href]', drawer);
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
-    }
+    if (link.dataset.nextReport) history.replaceState(history.state, '', `#/work/${id}`);
+    else { history.pushState({ fromPage: true }, '', `#/work/${id}`); openedInApp = true; }
+    showReport(id);
   });
 
-  $$('[data-project]').forEach(button => button.addEventListener('click', () => {
-    const id = button.dataset.project;
-    if (!projects[id]) return;
-    activeProject = id;
-    renderProject(id);
-    dialog.showModal();
-    dialog.scrollTop = 0;
-    updateScrollLock();
-    $('.dialog-close').focus({ preventScroll: true });
-  }));
-  $('.dialog-close').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('click', event => {
-    if (event.target !== dialog) return;
-    const bounds = dialog.getBoundingClientRect();
-    if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
-  });
-  dialog.addEventListener('close', () => { activeProject = null; updateScrollLock(); });
-  let refreshFrame = 0;
-  function refreshLayout() {
-    cancelAnimationFrame(refreshFrame);
-    refreshFrame = requestAnimationFrame(() => window.ScrollTrigger?.refresh());
-  }
-  $$('details').forEach(detail => detail.addEventListener('toggle', refreshLayout));
-  // Smooth only explicit navigation. Layout refreshes must read the real scroll position.
-  $$('a[href^="#"]:not([data-open-drawer])').forEach(link => link.addEventListener('click', event => {
-    const target = $(link.getAttribute('href'));
-    if (!target) return;
-    event.preventDefault();
-    const offset = $('.chapter-bar').offsetHeight + 30;
-    window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - offset, behavior: reducedMotion.matches ? 'instant' : 'smooth' });
-  }));
-
-  $$('[data-current-year]').forEach(element => { element.textContent = new Date().getFullYear(); });
-  setLanguage(readPreference(), false);
-
-  // Native scroll is retained. The chapter indicator also works without GSAP.
-  const chapterLinks = $$('.chapter-nav a');
-  const chapters = chapterLinks.map(link => $(link.getAttribute('href')));
-  let chapterFrame = 0;
-  function updateChapter() {
-    chapterFrame = 0;
-    let current = -1;
-    chapters.forEach((chapter, index) => { if (chapter.getBoundingClientRect().top < window.innerHeight * .42) current = index; });
-    chapterLinks.forEach((link, index) => {
-      link.classList.toggle('is-active', index === current);
-      if (index === current) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  }
-  window.addEventListener('scroll', () => { if (!chapterFrame) chapterFrame = requestAnimationFrame(updateChapter); }, { passive: true });
-  updateChapter();
-
-  function setupAnimations() {
-    const { gsap, ScrollTrigger, MotionPathPlugin } = window;
-    if (!gsap || !ScrollTrigger || !MotionPathPlugin) return;
-    gsap.registerPlugin(ScrollTrigger, MotionPathPlugin);
-    const media = gsap.matchMedia();
-
-    media.add('(prefers-reduced-motion: no-preference)', () => {
-      gsap.from('.hero-reveal', { y: 22, opacity: 0, duration: 1.05, stagger: .085, ease: 'power3.out', clearProps: 'transform,opacity' });
-      gsap.from('.hero-art', { opacity: 0, y: 15, duration: 1.5, delay: .1, ease: 'power2.out', clearProps: 'transform,opacity' });
-      $$('[data-reveal]').forEach(element => gsap.from(element, {
-        y: 25, opacity: 0, duration: .85, ease: 'power2.out', clearProps: 'transform,opacity',
-        scrollTrigger: { trigger: element, start: 'top 94%', once: true }
-      }));
-    });
-
-    media.add('(min-width: 1024px) and (min-height: 740px) and (prefers-reduced-motion: no-preference)', () => {
-      const section = $('#projects');
-      const viewport = $('.project-window');
-      const stage = $('.project-stage');
-      const track = $('.project-track');
-      const cards = $$('[data-project-card]');
-      const route = $('#project-path');
-      const phases = [.145, .365, .59, .825];
-      section.classList.add('has-motion');
-      const travel = () => Math.max(1200, 2600 - window.innerWidth + 250);
-      const sizeStage = () => { stage.style.height = `${viewport.offsetHeight + travel()}px`; };
-      sizeStage();
-      const motionPath = (start, end = start) => ({ path: route, align: route, alignOrigin: [.5, .5], autoRotate: false, start, end });
-      cards.forEach((card, index) => gsap.set(card, { motionPath: motionPath(phases[index]) }));
-
-      const timeline = gsap.timeline({
-        defaults: { ease: 'none' },
-        scrollTrigger: {
-          id: 'projects-gallery', trigger: stage, start: 'top 64px', end: () => `+=${travel()}`,
-          scrub: .5, invalidateOnRefresh: true, onRefreshInit: sizeStage
-        }
-      });
-      timeline.to(track, { x: () => -Math.max(0, 2600 - window.innerWidth + 70), duration: 1 }, 0);
-      cards.forEach((card, index) => timeline.to(card, { motionPath: motionPath(phases[index], phases[index] + .016), duration: 1 }, 0));
-      timeline.fromTo('.gallery-progress > span', { scaleX: .08 }, { scaleX: 1, duration: 1 }, 0);
-
-      // Tabbing to a card brings it into view, including cards outside the current crop.
-      const focusHandlers = cards.map((card, index) => {
-        const handler = () => {
-          const rect = card.getBoundingClientRect();
-          if (rect.left < 0 || rect.right > window.innerWidth) {
-            const trigger = timeline.scrollTrigger;
-            window.scrollTo({ top: trigger.start + (trigger.end - trigger.start) * index / (cards.length - 1), behavior: 'instant' });
-          }
-        };
-        card.addEventListener('focusin', handler);
-        return handler;
-      });
-      return () => {
-        section.classList.remove('has-motion');
-        stage.style.removeProperty('height');
-        cards.forEach((card, index) => card.removeEventListener('focusin', focusHandlers[index]));
-      };
-    });
-
-    document.fonts.ready.then(() => ScrollTrigger.refresh());
-    window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
-    const contentSize = new ResizeObserver(refreshLayout);
-    contentSize.observe($('#experience'));
-    contentSize.observe($('#education'));
-  }
-
-  setupAnimations();
-
-  // Local modules require HTTP. file:// keeps the watercolor image as a fallback.
-  if (location.protocol !== 'file:') {
-    import('./academic-scene.js').then(module => module.mountAcademicScene($('#hero-canvas'), reducedMotion))
-      .catch(() => { $('#hero-canvas').dataset.renderer = 'fallback'; });
-    import('./academic-go.js').then(module => module.mountGoScene($('#go-canvas'), reducedMotion))
-      .catch(() => { $('#go-canvas').dataset.renderer = 'fallback'; });
-  }
+  /* ---------- Start ---------- */
+  for (const toggle of document.querySelectorAll('.site-header [data-language-toggle]')) toggle.addEventListener('click', toggleLanguage);
+  for (const node of document.querySelectorAll('[data-current-year]')) node.textContent = String(new Date().getFullYear());
+  const stored = read(LANG_KEY);
+  const browserPrefersChinese = (navigator.language || '').toLowerCase().startsWith('zh');
+  applyLanguage(stored || (browserPrefersChinese ? 'zh' : 'en'));
+  onScroll();
+  syncRoute();
 })();

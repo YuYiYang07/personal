@@ -1,17 +1,18 @@
-/* A quiet, responsive map of future directions. No continuous animation loop. */
+/* Next stop: a quiet map of future directions. Lines draw outward from the centre once, then rest. */
 (() => {
-  const section = document.querySelector('.blueprint');
+  const section = document.querySelector('.next');
   if (!section) return;
-  const map = section.querySelector('.blueprint-map');
-  const svg = section.querySelector('.blueprint-lines');
-  const nodes = [...section.querySelectorAll('[data-blueprint]')];
-  const byKey = new Map(nodes.map(node => [node.dataset.blueprint, node]));
-  const note = document.querySelector('#blueprint-note');
+  const map = section.querySelector('.next-map');
+  const svg = section.querySelector('.next-lines');
+  const nodes = [...section.querySelectorAll('[data-node]')];
+  const byKey = new Map(nodes.map(node => [node.dataset.node, node]));
+  const note = document.getElementById('next-note');
   const title = note.querySelector('h3');
   const paragraph = note.querySelector('p');
   const closeButton = note.querySelector('button');
-  const compact = matchMedia('(max-width: 950px)');
-  const hover = matchMedia('(hover: hover) and (pointer: fine)');
+  const compact = window.matchMedia('(max-width: 950px)');
+  const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const copy = {
     next: ['A few directions I want to grow into: deeper research, more considered decisions, and a school life with room for expression and inner growth. The route can change as I learn.', '接下来，想把研究做深，把选择想清楚，也认真经营学校生活、表达和内在成长。方向先放在这里，路径可以边走边调整。'],
     research: ['I want to understand how machines perceive a scene, make sense of it and act within it. Reading papers and reproducing small experiments will help me turn that curiosity into questions I can work on.', '我想理解机器怎样感知场景、理解其中的意义，再在真实环境中行动。从读论文、复现小实验开始，慢慢把好奇心变成能够深入研究的问题。'],
@@ -34,87 +35,122 @@
     spiritual: ['Leave quiet time for reflection, reading and attention to my inner life. Revisit what I value, notice my emotions and try to meet myself and others with more patience.', '留出安静的时间，阅读、反思，关照内在的状态。重新梳理自己珍视的东西，觉察情绪，也练习更有耐心地对待自己和他人。'],
     movement: ['Keep badminton and running as a regular part of life. Improve technique and fitness gradually, make recovery part of the routine and enjoy being fully present in movement.', '让羽毛球和跑步继续成为生活的一部分。循序渐进地练技术、积累体能，把恢复也纳入日常，享受投入运动时的专注。']
   };
-  let active = null, pinned = false, timer = 0, frame = 0, restoringFocus = false;
-  const locale = () => document.documentElement.lang.startsWith('zh') ? 1 : 0;
+  let active = null;
+  let pinned = false;
+  let timer = 0;
+  let frame = 0;
+  let restoringFocus = false;
+  const zh = () => document.documentElement.lang.startsWith('zh');
+
   function bounds(node) {
-    const r = node.getBoundingClientRect(), m = map.getBoundingClientRect();
-    return {x:r.x-m.x+r.width/2,y:r.y-m.y+r.height/2,w:r.width,h:r.height};
+    const r = node.getBoundingClientRect();
+    const m = map.getBoundingClientRect();
+    return { x: r.x - m.x + r.width / 2, y: r.y - m.y + r.height / 2, w: r.width, h: r.height };
   }
-  function edge(a,b) {
-    const dx=b.x-a.x,dy=b.y-a.y;
-    const start=Math.min((a.w/2+10)/Math.max(Math.abs(dx),.001),(a.h/2+8)/Math.max(Math.abs(dy),.001));
-    const end=Math.min((b.w/2+10)/Math.max(Math.abs(dx),.001),(b.h/2+8)/Math.max(Math.abs(dy),.001));
-    return `M${a.x+dx*start} ${a.y+dy*start} L${b.x-dx*end} ${b.y-dy*end}`;
+  function edge(a, b) {
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const start = Math.min((a.w / 2 + 10) / Math.max(Math.abs(dx), 0.001), (a.h / 2 + 8) / Math.max(Math.abs(dy), 0.001));
+    const end = Math.min((b.w / 2 + 10) / Math.max(Math.abs(dx), 0.001), (b.h / 2 + 8) / Math.max(Math.abs(dy), 0.001));
+    return `M${a.x + dx * start} ${a.y + dy * start} L${b.x - dx * end} ${b.y - dy * end}`;
   }
   function draw() {
-    frame=0;
+    frame = 0;
     svg.setAttribute('viewBox', `0 0 ${map.clientWidth} ${map.clientHeight}`);
     svg.replaceChildren();
-    nodes.filter(n=>n.dataset.parent).forEach(node=>{
-      const parent=byKey.get(node.dataset.parent),a=bounds(parent),b=bounds(node);
-      const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-      const trunk=node.dataset.parent==='next';
-      path.dataset.child=node.dataset.blueprint;
-      if(trunk)path.classList.add('blueprint-trunk');
-      path.setAttribute('d',compact.matches&&trunk ? `M${a.x-a.w/2-9} ${a.y} H8 V${b.y} H${b.x-b.w/2-10}` : edge(a,b));
+    for (const node of nodes) {
+      if (!node.dataset.parent) continue;
+      const parent = byKey.get(node.dataset.parent);
+      const a = bounds(parent);
+      const b = bounds(node);
+      const trunk = node.dataset.parent === 'next';
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.dataset.child = node.dataset.node;
+      if (trunk) path.classList.add('trunk');
+      path.setAttribute('d', compact.matches && trunk ? `M${a.x - a.w / 2 - 9} ${a.y} H8 V${b.y} H${b.x - b.w / 2 - 10}` : edge(a, b));
       svg.append(path);
-    });
-    highlight();positionNote();
+      path.style.setProperty('--len', String(Math.ceil(path.getTotalLength()) + 2));
+    }
+    highlight();
+    positionNote();
   }
-  function scheduleDraw(){cancelAnimationFrame(frame);frame=requestAnimationFrame(draw);}
-  function highlight(){
-    const chain=new Set();let current=active;
-    while(current){chain.add(current.dataset.blueprint);current=byKey.get(current.dataset.parent);}
-    svg.querySelectorAll('path').forEach(p=>p.classList.toggle('is-active',chain.has(p.dataset.child)));
-    nodes.forEach(n=>{
-      n.classList.toggle('is-active',n===active);n.setAttribute('aria-expanded',String(n===active));
-      if(n===active)n.setAttribute('aria-describedby','blueprint-note-text');
-      else n.removeAttribute('aria-describedby');
-    });
+  const scheduleDraw = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); };
+
+  function highlight() {
+    const chain = new Set();
+    let current = active;
+    while (current) { chain.add(current.dataset.node); current = byKey.get(current.dataset.parent); }
+    svg.querySelectorAll('path').forEach(p => p.classList.toggle('is-active', chain.has(p.dataset.child)));
+    for (const n of nodes) {
+      n.classList.toggle('is-active', n === active);
+      n.setAttribute('aria-expanded', String(n === active));
+      if (n === active) n.setAttribute('aria-describedby', 'next-note-text'); else n.removeAttribute('aria-describedby');
+    }
   }
-  function positionNote(){
-    if(!active||note.hidden)return;
-    const r=active.getBoundingClientRect();
-    if(r.bottom<65||r.top>innerHeight-60){hide();return;}
-    const w=note.offsetWidth,h=note.offsetHeight;
-    const x=Math.min(innerWidth-w-16,Math.max(16,r.left+r.width/2-w/2));
-    const below=r.bottom+13;
-    const y=below+h<innerHeight-72 ? below : Math.max(72,r.top-h-13);
-    note.style.left=`${x}px`;note.style.top=`${y}px`;
+  function positionNote() {
+    if (!active || note.hidden || compact.matches) return;
+    const r = active.getBoundingClientRect();
+    if (r.bottom < 40 || r.top > innerHeight - 40) { hide(); return; }
+    const w = note.offsetWidth;
+    const h = note.offsetHeight;
+    const x = Math.min(innerWidth - w - 16, Math.max(16, r.left + r.width / 2 - w / 2));
+    const below = r.bottom + 14;
+    const y = below + h < innerHeight - 24 ? below : Math.max(24, r.top - h - 14);
+    note.style.left = `${x}px`;
+    note.style.top = `${y}px`;
   }
-  function show(node){
-    clearTimeout(timer);active=node;
-    title.textContent=node.querySelector('[data-en]')?.textContent||node.textContent;
-    paragraph.textContent=copy[node.dataset.blueprint][locale()];
-    closeButton.setAttribute('aria-label',locale()?'关闭说明':'Close note');
-    note.hidden=false;highlight();positionNote();
+  function show(node) {
+    clearTimeout(timer);
+    active = node;
+    title.textContent = node.textContent.trim();
+    paragraph.textContent = copy[node.dataset.node][zh() ? 1 : 0];
+    closeButton.setAttribute('aria-label', zh() ? '关闭说明' : 'Close note');
+    note.lang = zh() ? 'zh-Hans' : 'en';
+    note.hidden = false;
+    highlight();
+    positionNote();
   }
-  function hide(returnFocus=false){
-    clearTimeout(timer);const previous=active;active=null;pinned=false;note.hidden=true;highlight();
-    if(returnFocus&&previous){restoringFocus=true;previous.focus({preventScroll:true});restoringFocus=false;}
+  function hide(returnFocus = false) {
+    clearTimeout(timer);
+    const previous = active;
+    active = null;
+    pinned = false;
+    note.hidden = true;
+    highlight();
+    if (returnFocus && previous) { restoringFocus = true; previous.focus({ preventScroll: true }); restoringFocus = false; }
   }
-  function later(){clearTimeout(timer);if(!pinned)timer=setTimeout(()=>hide(),200);}
-  nodes.forEach(node=>{
-    node.setAttribute('aria-controls','blueprint-note');node.setAttribute('aria-haspopup','dialog');node.setAttribute('aria-expanded','false');
-    node.addEventListener('pointerenter',()=>{if(hover.matches&&!pinned)show(node);});
-    node.addEventListener('pointerleave',later);
-    node.addEventListener('focus',()=>{if(!restoringFocus){pinned=false;show(node);}});
-    node.addEventListener('blur',()=>{if(!note.contains(document.activeElement))later();});
-    node.addEventListener('click',()=>{if(active===node&&pinned){hide();return;}pinned=true;show(node);});
-  });
-  note.addEventListener('pointerenter',()=>clearTimeout(timer));
-  note.addEventListener('pointerleave',later);
-  note.addEventListener('focusin',()=>clearTimeout(timer));
-  note.addEventListener('focusout',()=>{if(!note.contains(document.activeElement))later();});
-  closeButton.addEventListener('click',()=>hide(true));
-  document.addEventListener('pointerdown',event=>{if(!note.hidden&&!note.contains(event.target)&&!event.target.closest('[data-blueprint]'))hide();});
-  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!note.hidden){event.preventDefault();hide(true);}});
-  window.addEventListener('scroll',positionNote,{passive:true});
-  const observer=new ResizeObserver(scheduleDraw);observer.observe(map);
-  new MutationObserver(()=>{if(active)show(active);scheduleDraw();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
-  new MutationObserver(()=>{if(document.body.classList.contains('has-overlay'))hide();}).observe(document.body,{attributes:true,attributeFilter:['class']});
-  document.fonts.ready.then(scheduleDraw);compact.addEventListener('change',scheduleDraw);
-  section.classList.add('blueprint-ready');
-  const reveal=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){section.classList.add('is-seen');reveal.disconnect();}},{threshold:.06});reveal.observe(section);
+  const later = () => { clearTimeout(timer); if (!pinned) timer = setTimeout(() => hide(), 220); };
+
+  for (const node of nodes) {
+    node.setAttribute('aria-controls', 'next-note');
+    node.setAttribute('aria-haspopup', 'dialog');
+    node.setAttribute('aria-expanded', 'false');
+    node.addEventListener('pointerenter', () => { if (hover.matches && !pinned) show(node); });
+    node.addEventListener('pointerleave', later);
+    node.addEventListener('focus', () => { if (!restoringFocus) { pinned = false; show(node); } });
+    node.addEventListener('blur', () => { if (!note.contains(document.activeElement)) later(); });
+    node.addEventListener('click', () => { if (active === node && pinned) { hide(); return; } pinned = true; show(node); });
+  }
+  note.addEventListener('pointerenter', () => clearTimeout(timer));
+  note.addEventListener('pointerleave', later);
+  note.addEventListener('focusin', () => clearTimeout(timer));
+  note.addEventListener('focusout', () => { if (!note.contains(document.activeElement)) later(); });
+  closeButton.addEventListener('click', () => hide(true));
+  document.addEventListener('pointerdown', event => { if (!note.hidden && !note.contains(event.target) && !event.target.closest('[data-node]')) hide(); });
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && !note.hidden) { event.preventDefault(); hide(true); } });
+  window.addEventListener('scroll', positionNote, { passive: true });
+  new ResizeObserver(scheduleDraw).observe(map);
+  new MutationObserver(() => { if (active) show(active); scheduleDraw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  new MutationObserver(() => { if (document.documentElement.classList.contains('has-report')) hide(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+  document.fonts?.ready.then(scheduleDraw);
+  compact.addEventListener('change', scheduleDraw);
+
   draw();
+  if (!reduced.matches && 'IntersectionObserver' in window) {
+    section.classList.add('can-draw');
+    const seen = new IntersectionObserver(entries => {
+      if (entries.some(e => e.isIntersecting)) { section.classList.add('is-seen'); seen.disconnect(); }
+    }, { threshold: 0.18 });
+    seen.observe(map);
+  }
 })();
