@@ -31,6 +31,7 @@
   --r0:#f0dccd;--r1:#e8c3a8;--r2:#dea283;--r3:#cf7f5a;--r4:#b65d35;--r5:#8a3c1c;
   --tip-bg:#1b1d1a;--tip-ink:#f3f1ea;
   --img-dim:none;
+  --cover-bg:#f7f5ef;
 
   --serif:Lora,'Noto Serif SC','Songti SC',STSong,SimSun,serif;
   --sans:Inter,'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
@@ -66,7 +67,8 @@
   --grid:rgba(235,231,220,.1);--axis:rgba(235,231,220,.3);
   --r0:#3a2a21;--r1:#5a3523;--r2:#7f4327;--r3:#a9552d;--r4:#d07448;--r5:#f0a27a;
   --tip-bg:#ebe7dc;--tip-ink:#121311;
-  --img-dim:brightness(.88) contrast(1.02)
+  --img-dim:brightness(.88) contrast(1.02);
+  --cover-bg:#1c1d1a
 }
 
 *,*::before,*::after{box-sizing:border-box}

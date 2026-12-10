@@ -1,2 +1,5 @@
 # Local screenshots from visual verification.
 .preview/
+
+# Build-time tools (npm install)
+node_modules/

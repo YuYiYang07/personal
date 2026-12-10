@@ -26,7 +26,6 @@
     zoom: ['Open full size', '查看大图'],
     closeImage: ['Close image', '关闭图片']
   };
-  const TINTS = { library: '#d4d8c4', edge: '#c8d4d2', spco: '#dcd2b8', health: '#d8bba9' };
 
   let root = null;
   let state = { id: null, locale: 'en', sections: [], frame: 0 };
@@ -246,9 +245,8 @@
     article.appendChild(head);
     if (project.art) {
       const art = el('div', 'r-art');
-      art.style.setProperty('--tint', TINTS[id] || '#dedcd2');
       const img = el('img');
-      img.src = project.art; img.alt = ''; img.width = 600; img.height = 400;
+      img.src = project.art; img.alt = ''; img.width = 1200; img.height = 800;
       art.appendChild(img);
       article.appendChild(art);
     }
