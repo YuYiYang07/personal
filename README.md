@@ -1,8 +1,25 @@
 # Personal website
 
+网站现在只有三个页面：
+
+| 页面 | 文件 | 状态 |
+| --- | --- | --- |
+| Academic | `academic.html` | 本次重做 |
+| Personal | `about.html` | 保持原样，之后单独重做 |
+| another_me | — | 预告入口，暂未上线（自己微调的 LLM） |
+
+`index.html` 只做跳转：根地址转到 `academic.html`，并保留百度站点验证标签。`projects.html`、`skills.html` 已删除；`sitemap.xml` 只列 Academic 与 Personal。
+
 ## Academic
 
-当前重构页为 `academic.html`。Lora 用于个人叙述与正文，Inter 用于导航、项目标题和操作。首屏仅保留姓名、短句和一个入口；七个项目详情使用可独立滚动的双语技术报告，包含架构图、实际项目画面、实验记录与设计分析。
+排版参照 Anthropic Newsroom 的阅读节奏：Inter 用于标题、导航与界面，Lora 用于正文与个人叙述。页面依次为简介（右侧事实栏）、项目选集（一个主项目、三张插图卡片、三行索引）、经历 / 教育 / 荣誉，以及简单的联系页脚。没有滚动劫持；进入视口时只有轻微的淡入，减少动态效果时直接显示。
+
+每个项目点开是一篇完整报告（地址 `#/work/<id>`，可直接分享、可用浏览器后退关闭）：
+
+- 居中的标题与导语，左侧带编号的目录，中间阅读栏，右侧项目信息（时间、角色、团队、工具、链接、数据下载）。
+- 滚动后顶部出现当前章节条，点击可跳到任意章节；顶部细线显示阅读进度。
+- 图表用 JS 现场绘制自真实数据：折线图从左往右画出（前端有一个点跟着走），环形图转一整圈同时展开，柱状图从基线生长，热力图逐列出现，查询耗时的点沿对数轴滑到目标位置。每张图都能悬停看数值、切换视图、展开数据表，部分可下载原始数据。
+- 宽幅 ERD 可点开原尺寸查看。Escape 依次关闭大图、章节菜单和报告。
 
 ### 本地预览
 
@@ -12,49 +29,32 @@
 npm.cmd run dev
 ```
 
-打开 http://127.0.0.1:4173/academic.html 。也可以运行 `node scripts/serve.mjs`。
-
-使用本地服务器可看到完整 WebGL 效果。直接打开 HTML 时保留静态绘画和棋盘；常规页面交互仍由本地脚本提供。
+打开 http://127.0.0.1:4173/ （即 `academic.html`）。
 
 ### 文件组织
 
-- `academic.html`：页面内容与双语短文案。
-- `assets/css/site.css`：本地 Lora / Inter 字体、配色、导航与抽屉页脚。
-- `assets/css/academic.css`：本页布局、排版、绘画表面、响应式及打印样式。
-- `assets/js/academic-content.js`：项目资料、简短叙述回退与目的地链接。
-- `assets/js/academic-reports.js`：七篇双语项目报告；`academic-report.js` 负责报告、图表页签和原图入口的渲染。
-- `assets/js/academic-library-report.js`：Data Engineering 的扩展设计报告，包含两套完整 ERD、真实数据可视化与物化聚合研究。
-- `assets/css/academic-report.css`：详情报告的阅读排版、固定关闭操作与响应式样式。
-- `assets/reports/`：真实项目截图、保存的训练记录、实验图表和重绘的技术示意图。
-- `assets/js/academic.js`：语言切换、展开层、项目弹窗、抽屉和 GSAP 项目曲线滚动。
-- `assets/js/academic-scene.js`：水彩显现与鼠标湿边效果。
-- `assets/js/academic-go.js`：三枚棋子的顺序落子；点击棋盘重播。
-- `assets/js/academic-blueprint.js`、`assets/css/academic-blueprint.css`：未来蓝图关系网、关键词说明与响应式布局。
-- `assets/images/watercolor-*.webp`：首屏山水、教育草叶、项目林地、收尾海岸四张独立绘画。
-- `assets/vendor/`、`assets/fonts/`：固定版本的本地依赖和字体、许可说明。
+- `academic.html`：页面结构与中英文文案（`data-en` / `data-zh`）。
+- `assets/css/site.css`：本地 Lora / Inter 字体、颜色变量、页头、手机菜单、页脚。
+- `assets/css/academic.css`：简介、项目选集、经历与响应式布局。
+- `assets/css/academic-report.css`：报告页与图表样式。
+- `assets/js/academic.js`：语言切换（`localStorage` 键 `yyy-language`）、手机菜单、淡入、报告路由与焦点管理。
+- `assets/js/academic-content.js`：项目信息（类别、时间、角色、团队、工具、链接、插图）。
+- `assets/js/academic-reports.js`：七篇双语报告，按段落 / 数字 / 图表 / 图片 / 表格 / 代码块组织。
+- `assets/js/academic-report.js`：报告渲染、目录、当前章节条、大图查看。
+- `assets/js/academic-charts.js`：动画图表（折线、环形、柱状、对数哑铃图、日历热力图）与数字递增。
+- `assets/js/academic-chart-data.js`：由 `node scripts/build-chart-data.mjs` 从 `assets/reports/` 下的 CSV / JSON 生成，请勿手改。
+- `assets/reports/`：项目截图、notebook 原始输出、训练记录、技术示意图。
+- `assets/images/`：Logo 与四张项目插图。
+- `assets/vendor/gsap.min.js`、`assets/fonts/`：本地依赖与字体及许可。
 
-采用独立 CSS，方便后续页面复用字体、配色和抽屉。保持原生 HTML / CSS / JS，无构建框架。
+保持原生 HTML / CSS / JS，无构建框架。
 
-### 布局与动效
+### 内容
 
-项目画廊由正常文档布局中的 CSS sticky 容器承托，GSAP 只控制沿曲线移动。展开教育或经历会重新测量滚动位置，不将项目区固定到上一节。窄屏、低视口及减少动态效果模式使用普通网格或纵向卡片。
+只保留能对上原始材料的内容：新加坡理工学院应用人工智能与分析专业（2025.04 — 2028.04 预计）、cGPA 3.97/4.00、2026 年 3—4 月杭州金扬智能科技实习、2026 年 5 月院长荣誉榜，以及七个项目。更早的学校经历、2018 / 2023 年的奖项、CCA 积分、附加证书和“未来蓝图”已移除。
 
-水彩与棋子在静止、离开视口或后台状态下停止不必要的连续渲染。WebGL 不可用时保留静态图片与棋盘。
+图表数字的来源、实验条件和边界见 [report-sources.md](docs/report-sources.md)；视觉方向见 [art-direction.md](docs/art-direction.md)。
 
-页面收尾改为 `Next / 展望` 关系网，中心为 `Next stop. / 下一站：`，替换原 Beyond 与 Say hello 两段。五个方向为研究、思维与决策、学校、表达和生命；默认仅显示关键词，悬停或聚焦打开对应的中英文简短说明，点击可保持展开，Escape 或关闭按钮收起。手机使用纵向分支和点击卡片。连线在尺寸或语言变化时重新测量，保留独立的抽屉页脚。
+### 验证
 
-### 内容与美术
-
-新增资料来自用户提供的截图：cGPA 3.97/4.00、59 CCA 积分、实习、完整教育经历、三个荣誉及新增项目。学习笔记保留 Goh An Jun 的来源署名；探索性的技术工作没有改写成已部署成果。
-
-美术来源、生成方式、完整提示词及参考网站见 [art-direction.md](docs/art-direction.md)。原有首页、About 等页面保留；another_me 仍为预告入口。
-
-项目报告的来源、实验条件、数据边界及图表重建方式见 [report-sources.md](docs/report-sources.md)。WRO 和花卉 CNN 曲线使用原始训练记录；界面截图与 notebook 输出来自实际项目。
-
-Data Engineering 报告另提供 OLTP／OLAP ERD 的适应宽度、2×／4× 放大和图内滚动；通过目录跳到数据模型、分析结果、物化视图与刷新设计。柱状图、环形饼图、日历热力图和聚合反例由归档数据重算；查询耗时与存储图来自个人提交报告中的原始结果截图。
-
-### 本次验证
-
-Chrome 实测七个项目的中英文弹窗、Escape 关闭、抽屉、手机菜单、棋子重播及经历反复展开后的画廊位置。320、390、768、1024、1440px 宽度在两种语言下均无横向溢出；检查了减少动态效果、WebGL 回退与四张水彩的实际加载。浏览器无控制台错误。
-
-报告改版额外通过 42 项项目／语言／尺寸组合检查；验证图表页签的点击与键盘切换、关闭后焦点返回、底部滚动时关闭按钮可见、22 个图像与数据资源可访问。另实测中文 320／390px 排版、完整动效模式下经历展开后的项目入口，以及原尺寸图片打开。
+Chromium 中检查了 1440 / 1280 / 768 / 390 px 宽度、中英文、报告打开 / Escape / 浏览器后退前进 / 下一个项目 / 报告内切换语言 / 直接打开报告链接、大图、数据表、减少动态效果，以及每种图表的动画中间帧与最终状态。各宽度均无横向溢出，控制台无错误。
