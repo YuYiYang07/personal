@@ -1,111 +1,193 @@
 <!DOCTYPE html>
-<html lang="en"><head>
+<html lang="en">
+<head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f2f0e8">
-  <meta name="description" content="Yu Yiyang — Applied AI &amp; Analytics, Singapore Polytechnic. AI, robotics, selected projects and a little art.">
-  <title>Academic &amp; Work — Yu Yiyang</title>
+  <meta name="theme-color" content="#f3f1ea">
+  <meta name="description" content="Yu Yiyang — Applied AI &amp; Analytics at Singapore Polytechnic. Projects in data engineering, computer vision, web design and machine learning, each written up with the data behind it.">
+  <link rel="canonical" href="https://yuyiyang.me/academic.html">
+  <title>Yu Yiyang — Academic</title>
   <link rel="icon" href="assets/images/personal-mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/lora-latin-variable.woff2" as="font" type="font/woff2" crossorigin="">
-  <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin="">
+  <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/lora-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/css/academic.css">
   <link rel="stylesheet" href="assets/css/academic-report.css">
-  <link rel="stylesheet" href="assets/css/academic-blueprint.css">
-  <script defer="" src="assets/vendor/gsap.min.js"></script>
-  <script defer="" src="assets/vendor/ScrollTrigger.min.js"></script>
-  <script defer="" src="assets/vendor/MotionPathPlugin.min.js"></script>
-  <script defer="" src="assets/js/academic-content.js"></script>
-  <script defer="" src="assets/js/academic-reports.js"></script>
-  <script defer="" src="assets/js/academic-library-report.js"></script>
-  <script defer="" src="assets/js/academic-report.js"></script>
-  <script defer="" src="assets/js/academic.js"></script>
-  <script defer="" src="assets/js/academic-blueprint.js"></script>
+  <script defer src="assets/vendor/gsap.min.js"></script>
+  <script defer src="assets/js/academic-content.js"></script>
+  <script defer src="assets/js/academic-reports.js"></script>
+  <script defer src="assets/js/academic-chart-data.js"></script>
+  <script defer src="assets/js/academic-charts.js"></script>
+  <script defer src="assets/js/academic-report.js"></script>
+  <script defer src="assets/js/academic.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-en="Skip to content" data-zh="跳至正文">Skip to content</a>
 
   <header class="site-header">
-    <a class="wordmark" href="index.html" aria-label="Yu Yiyang — home"><img src="assets/images/personal-mark.svg" width="32" height="34" alt=""><span>yiyang<span class="wordmark-dot">.</span></span></a>
-    <nav class="site-nav" aria-label="Main navigation" data-en-aria="Main navigation" data-zh-aria="主导航">
-      <a class="nav-current" href="academic.html" aria-current="page" data-en="Academic" data-zh="学业">Academic</a>
-      <a href="about.html" data-en="Personal" data-zh="关于">Personal</a>
-      <span class="nav-future" title="Coming later" data-en-title="Coming later" data-zh-title="即将到来">another_me<span class="future-dot" aria-hidden="true"></span></span>
-    </nav>
-    <div class="header-tools">
-      <button class="language-toggle" type="button" aria-label="Switch to Chinese" data-language-toggle=""><span lang="en" data-language="en" class="is-active">En</span><span class="language-divider" aria-hidden="true">/</span><span lang="zh-Hans" data-language="zh">中</span></button>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" data-en-aria="Open menu" data-zh-aria="打开菜单"><span></span><span></span></button>
+    <div class="wrap header-inner">
+      <a class="wordmark" href="academic.html" aria-label="Yu Yiyang — Academic"><img src="assets/images/personal-mark.svg" width="26" height="28" alt=""><span>yiyang<span class="wordmark-dot">.</span></span></a>
+      <nav class="site-nav" aria-label="Main" data-en-aria="Main" data-zh-aria="主导航">
+        <a href="academic.html" aria-current="page" data-en="Academic" data-zh="学业">Academic</a>
+        <a href="about.html" data-en="Personal" data-zh="个人">Personal</a>
+        <span class="nav-soon" aria-disabled="true" title="Coming later" data-en-title="Coming later" data-zh-title="即将上线">another_me <small data-en="soon" data-zh="即将">soon</small></span>
+      </nav>
+      <div class="header-tools">
+        <button class="language-toggle" type="button" aria-label="切换到中文" data-language-toggle><span lang="en" data-language="en" class="is-active">En</span><span aria-hidden="true">/</span><span lang="zh-Hans" data-language="zh">中</span></button>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span></button>
+      </div>
     </div>
   </header>
 
-  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" data-en-aria="Mobile navigation" data-zh-aria="移动导航" hidden="">
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile" data-en-aria="Mobile" data-zh-aria="移动导航" hidden>
     <a href="academic.html" aria-current="page" data-en="Academic" data-zh="学业">Academic</a>
-    <a href="about.html" data-en="Personal" data-zh="关于">Personal</a>
-    <span>another_me <small data-en="Coming later" data-zh="即将到来">Coming later</small></span>
-    <a href="#contact" data-open-drawer="" data-en="Get in touch ↗" data-zh="联系我 ↗">Get in touch ↗</a>
+    <a href="about.html" data-en="Personal" data-zh="个人">Personal</a>
+    <span class="nav-soon" aria-disabled="true">another_me <small data-en="soon" data-zh="即将">soon</small></span>
+    <a href="#contact" data-en="Get in touch" data-zh="联系我">Get in touch</a>
   </nav>
 
   <main id="main">
-  <section class="hero page-width" id="intro" aria-labelledby="hero-title">
-    
-    <div class="hero-main"><div class="hero-copy"><h1 id="hero-title"><span class="hero-reveal" data-en="Yu Yiyang." data-zh="Yu Yiyang.">Yu Yiyang.</span><em class="hero-reveal" data-en="Curious by nature." data-zh="懿想天开 . 洋帆启航">Curious by nature.</em></h1><div class="hero-actions hero-reveal"><a class="hero-explore" href="#projects"><span data-en="Explore my work" data-zh="看看我的作品">Explore my work</span></a></div></div>
-      <figure class="hero-art watercolor-frame" data-en-aria="An interactive watercolor landscape of green hills and a blue river" data-zh-aria="可交互的水彩山丘与河流" aria-label="An interactive watercolor landscape of green hills and a blue river"><img class="wash-fallback" src="assets/images/watercolor-landscape.webp" width="1536" height="1024" alt="" fetchpriority="high"><div class="hero-canvas" id="hero-canvas" aria-hidden="true"></div></figure>
-    </div>
-    
-  </section>
-  <div class="chapter-bar"><nav class="page-width chapter-nav" aria-label="On this page" data-en-aria="On this page" data-zh-aria="页面章节"><a href="#education"><span data-en="Education" data-zh="教育">Education</span></a><a href="#experience"><span data-en="Experience" data-zh="职业">Experience</span></a><a href="#projects"><span data-en="Work" data-zh="项目">Work</span></a><a href="#recognition"><span data-en="Recognition" data-zh="荣誉">Recognition</span></a><a href="#vision"><span data-en="Next" data-zh="展望">Next</span></a></nav></div>
-  <section class="education section-space" id="education" aria-labelledby="education-title"><div class="page-width section-grid"><div class="section-heading" data-reveal=""><h2 id="education-title" data-en="Education." data-zh="教育经历。">Education.</h2><div class="go-study"><button class="go-replay" type="button" aria-label="Replay the Go stones" data-en-aria="Replay the Go stones" data-zh-aria="重播落子动画"><svg class="go-fallback" viewBox="0 0 320 270" fill="none" aria-hidden="true"><path d="M42 50 241 33 281 209 82 235Z M49 80 248 63M56 112 255 95M64 144 263 127M72 176 271 159M79 206 278 189M76 47 116 232M109 44 149 228M142 42 182 224M175 39 215 220M209 36 249 215" stroke="#78836d" opacity=".4"></path><ellipse cx="146" cy="131" rx="20" ry="14" fill="#314336"></ellipse><ellipse cx="184" cy="157" rx="20" ry="14" fill="#faf8ed" stroke="#cccbb9"></ellipse><ellipse cx="208" cy="96" rx="20" ry="14" fill="#314336"></ellipse></svg><span id="go-canvas" aria-hidden="true"></span></button></div></div>
-  <div class="education-content" data-reveal=""><article class="education-entry"><div class="entry-topline"><span class="small-label" data-en="APR 2025 — APR 2028 · EXPECTED" data-zh="2025.04 — 2028.04">APR 2025 — APR 2028</span><span class="location-note">Singapore</span></div><h3 data-en="Singapore Polytechnic" data-zh="新加坡理工学院">Singapore Polytechnic</h3><p class="entry-subtitle" data-en="Diploma in Applied AI &amp; Analytics" data-zh="高二 · 人工智能与数据科学专业">Diploma in Applied AI &amp; Analytics</p><div class="education-facts"><div class="gpa-fact"><strong>3.97<span>/4.00</span></strong><span>cGPA</span></div><div class="certificate-fact"><span class="small-label" data-en="ADDITIONAL CERTIFICATE" data-zh="附加证书">ADDITIONAL CERTIFICATE</span><p data-en="Embedded AIOT x 5G comm" data-zh="嵌入式AIOT与5G通信工程 辅修文凭证书">Embedded AI · IoT · 5G</p><p data-en="NETS Paytech API Workshop Certificate" data-zh="NETS支付科技工坊API工程师证书">NETS Paytech API Workshop Certificate</p><p data-en="Public Speaking" data-zh="公共演讲证书">Public Speaking Training Certificate</p></div></div><div class="education-meta"><span data-en="71 CCA points" data-zh="71 CCA 积分">71 CCA points</span></div></article><details class="record-details"><summary><span data-en="Earlier education" data-zh="更早的教育经历">Earlier education</span><span class="details-plus" aria-hidden="true">+</span></summary><div class="record-details-body"><article class="earlier-school"><p class="small-label" data-en="SEP 2023 — OCT 2024" data-zh="2022.03 — 2024.10">SEP 2023 — OCT 2024</p><h3 data-en="Hangzhou Greentown Yuhua SSIP" data-zh="杭州绿城育华高级中学国际部">Hangzhou Greentown Yuhua · SSIP</h3><p class="school-note" data-en="Cambridge–Singapore GCE O-Level · Top 2 in class" data-zh="初三-初四 赴新加坡中考总分14">Cambridge–Singapore GCE O-Level · Top 2 in class</p><p class="school-detail" data-en="Academic representative; peer tutoring, debate, and cultural-event planning. Group creativity prize in poetry writing and recital." data-zh="学习委员，从未低于年段前5。参与学业辅导、辩论及文化活动策划；获得诗歌创作与朗诵团体创意奖。">Academic representative; peer tutoring, debate, and cultural-event planning. Group creativity prize in poetry writing and recital.</p></article><article class="earlier-school"><p class="small-label" data-en="SEP 2020 — JUN 2023" data-zh="2020.09 — 2023.06">SEP 2020 — JUN 2023</p><h3 data-en="Shaoxing Keqiao Experimental Junior School" data-zh="绍兴市柯桥区实验中学">Shaoxing Keqiao Experimental Junior School</h3><p class="school-note" data-en="high school entry exam: 578" data-zh="初一-初二 中考自学578分">Zhejiang Zhongkao · 578</p><p class="school-detail" data-en="Academic representative. 20+ medals across visual arts, sport, music and public speaking, including 3+ golds and one silver. These competitions represented external academies and training institutions." data-zh="学习委员。在省级/市级比赛中，于美术、体育、音乐与演讲领域获得 20 余枚奖牌，含至少 3 金、1 银。(相关比赛代表校外培训机构参赛)">Academic representative. 20+ medals across visual arts, sport, music and public speaking, including 3+ golds and one silver. These competitions represented external academies and training institutions.</p></article><article class="earlier-school"><p class="small-label" data-en="SEP 2014 — JUN 2020" data-zh="2014.09 — 2020.06">SEP 2014 — JUN 2018</p><h3 data-en="Shaoxing Jishan Primary School" data-zh="绍兴市蕺山小学教育集团">Shaoxing Jishan Primary School</h3><p class="school-note" data-en="primary 1- Primary 4" data-zh="小一 - 小四">Badminton school team · Class monitor for 8 semesters</p><p class="school-detail" data-en="badminton school team; monitor for all 4 years; 200 m: 1st; 400 m: 4th; long jump: 3rd. 10+ awards and certificates in calligraphy, erhu and English speaking. Student Union, head of Discipline &amp; Regulation." data-zh=" 班长/中队长 8学期; 羽毛球校队; 体育、书法、二胡、英语演讲累计 10 余项奖牌及证书；大队/学生会纪检部副部长">200 m: 1st; 400 m: 4th; long jump: 3rd. 10+ awards and certificates in calligraphy, erhu and English speaking. Student Union, head of Discipline &amp; Regulation.</p></article></div></details></div></div></section>
-  <section class="experience section-space page-width" id="experience" aria-labelledby="experience-title"><div class="section-top" data-reveal=""><div><h2 id="experience-title" data-en="Experience." data-zh="职业经历。">Experience.</h2></div></div><div class="experience-list"><details class="experience-row" data-reveal=""><summary><span class="record-date" data-en="MAR — APR 2026" data-zh="2026.03 — 04">MAR — APR 2026</span><span class="role-info"><span class="role-title" data-en="Artificial Intelligence Intern" data-zh="人工智能实习生">Artificial Intelligence Intern</span><span class="role-place" data-en="Hangzhou Jinyang Technology" data-zh="杭州金扬智能科技有限公司">Hangzhou Jinyang Technology</span></span><span class="role-brief" data-en="Teaching systems &amp; robotics" data-zh="智能教学与机器人">Teaching systems &amp; robotics</span><span class="details-plus" aria-hidden="true">+</span></summary><div class="experience-body"><h3 data-en="Teaching, made accessible." data-zh="人工智能基础课程编写。">Teaching, made accessible.</h3><p data-en="Authored the Python 3 and machine-learning teaching modules for an intelligent learning platform, including Word lessons and Jupyter notebooks for learners as young as secondary school." data-zh="负责智能教学平台的 Python 3 与机器学习模块，编写 Word 讲义和 Jupyter notebooks，整合进智能学习平台，已被浙江多所高校计算机系采纳和使用">Authored the Python 3 and machine-learning teaching modules for an intelligent learning platform, including Word lessons and Jupyter notebooks for learners as young as secondary school.</p><h3 data-en="A voice-controlled robotic arm." data-zh="语音控制AI机械臂。">A voice-controlled robotic arm.</h3><ul><li data-en="Resolved ROS 1 / ROS 2 packaging conflicts and ch341 microphone-array driver issues." data-zh="解决 ROS 1 / ROS 2 包冲突，以及阻碍麦克风阵列通信的 ch341 驱动问题。">Resolved ROS 1 / ROS 2 packaging conflicts and ch341 microphone-array driver issues.</li><li data-en="Explored LLM-based intent handling and CLIP for combined vision and voice input." data-zh="探索用 LLM 处理意图，并实验性尝试 CLIP 视觉与语音多模态输入。">Explored LLM-based intent handling and CLIP for combined vision and voice input.</li><li data-en="Documented the node architecture and development conventions for the next engineer." data-zh="为后续工程师撰写节点架构和开发规范交接文档。">Documented the node architecture and development conventions for the next engineer.</li></ul></div></details></div></section>
-  <section class="projects section-space" id="projects" aria-labelledby="projects-title"><div class="page-width"><div class="section-top" data-reveal=""><div><h2 id="projects-title" data-en="Selected work." data-zh="项目选集。">Selected work.</h2></div></div></div><div class="project-stage"><div class="project-window"><div class="projects-wash" aria-hidden="true"></div><div class="project-track">
-  <svg class="ink-map" viewBox="0 0 2600 580" fill="none" aria-hidden="true"><defs><filter id="ink-roughness" x="-5%" y="-45%" width="110%" height="190%"><feTurbulence type="fractalNoise" baseFrequency="0.013 0.033" numOctaves="3" seed="8" result="noise"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="noise" scale="18" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter></defs><path class="ink-underlay" d="M-90 480 C200 490 210 310 570 310 S940 430 1250 340 S1590 220 1820 285 S2190 300 2690 210" stroke="#7e9178" stroke-width="115" opacity=".2" filter="url(#ink-roughness)"></path><path id="project-path" d="M-90 480 C200 490 210 310 570 310 S940 430 1250 340 S1590 220 1820 285 S2190 300 2690 210" stroke="#748465" stroke-opacity=".27" stroke-width="1"></path></svg>
-  <article class="project-card" data-project-card=""><div class="project-art art-library"><img src="assets/images/project-library.svg" width="600" height="400" alt="" loading="lazy" decoding="async"></div><div class="project-card-body"><h3 data-en="Library data pipeline" data-zh="图书馆数据工程">Library data pipeline</h3><p data-en="6 tables. ~15,000 records. One pipeline." data-zh="6 张源表，约 15,000 条记录。">6 tables. ~15,000 records. One pipeline.</p><div class="card-bottom"><button class="project-open" type="button" data-project="library"><span data-en="View project" data-zh="查看项目">View project</span></button></div></div></article>
-<article class="project-card" data-project-card=""><div class="project-art art-edge"><img src="assets/images/project-edge.svg" width="600" height="400" alt="" loading="lazy" decoding="async"></div><div class="project-card-body"><h3 data-en="EV3 × Jetson" data-zh="EV3 × Jetson">EV3 × Jetson</h3><p data-en="Vision and control, working together." data-zh="让视觉与控制协同。">Vision and control, working together.</p><div class="card-bottom"><button class="project-open" type="button" data-project="edge"><span data-en="View project" data-zh="查看项目">View project</span></button></div></div></article>
-<article class="project-card" data-project-card=""><div class="project-art art-spco"><img src="assets/images/project-spco.svg" width="600" height="400" alt="" loading="lazy" decoding="async"></div><div class="project-card-body"><h3 data-en="SP Chinese Orchestra" data-zh="新加坡理工华乐团">SP Chinese Orchestra</h3><p data-en="An online home for the orchestra." data-zh="为共同的旋律，留一处空间。">An online home for the orchestra.</p><div class="card-bottom"><button class="project-open" type="button" data-project="spco"><span data-en="View project" data-zh="查看项目">View project</span></button></div></div></article>
-<article class="project-card" data-project-card=""><div class="project-art art-health"><img src="assets/images/project-health.svg" width="600" height="400" alt="" loading="lazy" decoding="async"></div><div class="project-card-body"><h3 data-en="A game for good habits" data-zh="把好习惯，变成游戏">A game for good habits</h3><p data-en="Small steps. A reason to come back." data-zh="每一小步，都值得再来。">Small steps. A reason to come back.</p><div class="card-bottom"><button class="project-open" type="button" data-project="health"><span data-en="View project" data-zh="查看项目">View project</span></button></div></div></article></div><div class="project-navigation page-width"><div class="gallery-progress" aria-hidden="true"><span></span></div></div></div></div>
-  <details class="project-index page-width"><summary><span data-en="All projects" data-zh="全部项目">All projects</span><span><span>07</span><span class="details-plus" aria-hidden="true">+</span></span></summary><div class="index-rows"><button type="button" data-project="library"><span>01</span><span data-en="Library data pipeline" data-zh="图书馆数据工程">Library data pipeline</span><span>DATA ENGINEERING</span><span aria-hidden="true">↗</span></button><button type="button" data-project="edge"><span>02</span><span data-en="EV3 × Jetson" data-zh="EV3 × Jetson">EV3 × Jetson</span><span>ROBOTICS</span><span aria-hidden="true">↗</span></button><button type="button" data-project="spco"><span>03</span><span data-en="SP Chinese Orchestra" data-zh="新加坡理工华乐团">SP Chinese Orchestra</span><span>WEB DESIGN</span><span aria-hidden="true">↗</span></button><button type="button" data-project="health"><span>04</span><span data-en="A game for good habits" data-zh="把好习惯，变成游戏">A game for good habits</span><span>FULL-STACK</span><span aria-hidden="true">↗</span></button><button type="button" data-project="notes"><span>05</span><span data-en="Computing notes" data-zh="计算机学习笔记">Computing notes</span><span>OPEN SOURCE</span><span aria-hidden="true">↗</span></button><button type="button" data-project="flower"><span>06</span><span data-en="Flower classification CNN" data-zh="花卉图像分类 CNN">Flower classification CNN</span><span>DEEP LEARNING</span><span aria-hidden="true">↗</span></button><button type="button" data-project="statistics"><span>07</span><span data-en="Statistical analysis" data-zh="统计分析">Statistical analysis</span><span>DATA</span><span aria-hidden="true">↗</span></button></div></details></section>
-  <section class="recognition section-space page-width" id="recognition" aria-labelledby="recognition-title"><div class="section-top" data-reveal=""><div><h2 id="recognition-title" data-en="Recognition." data-zh="荣誉。">Recognition.</h2></div></div><div class="awards-list" data-reveal=""><article class="award-row"><span class="award-year">2026</span><div><h3 data-en="Director’s Honour Roll" data-zh="院长荣誉榜">Director’s Honour Roll</h3><p data-en="School of Computing · Top 10% cGPA · AY25/26" data-zh="新加坡理工学院 计算机系 学年绩点前10%">School of Computing · Top 10% cGPA · AY25/26</p></div><span class="award-month" data-en="MAY" data-zh="5 月">MAY</span></article><article class="award-row"><span class="award-year">2023</span><div><h3 data-en="English Dubbing · Gold" data-zh="配音(英文)金奖">English Dubbing · Gold</h3><p data-en="Hangzhou · City / regional competition" data-zh="杭州 · 市／区级赛事">Hangzhou · City / regional competition</p></div><span class="award-month" data-en="OCT" data-zh="10 月">OCT</span></article><article class="award-row"><span class="award-year">2018</span><div><h3 data-en="Chinese Language Olympics · 10th" data-zh="语文阅读竞赛第十名">Chinese Language Olympics · 10th</h3><p data-en="YuWen News Cup · City / regional finals" data-zh="语文报杯 · 市／区级决赛">YuWen News Cup · City / regional finals</p></div><span class="award-month" data-en="JAN" data-zh="1 月">JAN</span></article></div></section>
-  <section class="blueprint" id="vision" aria-labelledby="blueprint-title">
-    <h2 class="blueprint-title" id="blueprint-title" data-en="A blueprint for what comes next" data-zh="未来展望与个人成长蓝图">A blueprint for what comes next</h2>
-    <div class="blueprint-map">
-      <svg class="blueprint-lines" aria-hidden="true"></svg>
-      <button class="blueprint-node blueprint-root" type="button" data-blueprint="next" style="--x:48.5;--y:49;--my:60"><img src="assets/images/personal-mark.svg" width="40" height="47" alt=""><span data-en="Next stop." data-zh="下一站：">Next stop.</span></button>
-      <button class="blueprint-node blueprint-branch" type="button" data-blueprint="research" data-parent="next" style="--x:27;--y:24;--my:200"><span data-en="Research" data-zh="研究">Research</span></button>
-      <button class="blueprint-node blueprint-leaf" type="button" data-blueprint="vision" data-parent="research" style="--x:11;--y:12;--mx:17;--my:278"><span data-en="Computer vision &amp; 3D splatting" data-zh="计算机视觉与溅射场景重建">Computer vision &amp; 3D splatting</span></button>
-      <button class="blueprint-node blueprint-leaf" type="button" data-blueprint="multimodal" data-parent="research" style="--x:10;--y:31;--mx:50;--my:300"><span data-en="Multimodality &amp; semantics" data-zh="多模态与语义化">Multimodality &amp; semantics</span></button>
-      <button class="blueprint-node blueprint-leaf" type="button" data-blueprint="embodied" data-parent="research" style="--x:36;--y:10;--mx:83;--my:278"><span data-en="Embodied AI" data-zh="具身智能">Embodied AI</span></button>
-      <button class="blueprint-node blueprint-branch" type="button" data-blueprint="judgement" data-parent="next" style="--x:70;--y:20;--my:380"><span data-en="Thinking &amp; decisions" data-zh="思维与决策">Thinking &amp; decisions</span></button>
-      <button class="blueprint-node blueprint-leaf" type="button" data-blueprint="efficiency" data-parent="judgement" style="--x:60;--y:9;--mx:17;--my:458"><span data-en="Efficiency" data-zh="高效性">Efficiency</span></button>
-      <button class="blueprint-node blueprint-leaf" type="button" data-blueprint="sustainability" data-parent="judgement" style="--x:86;--y:10;--mx:50;--my:480"><span data-en="Sustainability" data-zh="可持续性与系统性">Sustainability</span></button>
-      <button class="blueprint-node blueprint-leaf" type="button" data-blueprint="prudence" data-parent="judgement" style="--x:91;--y:29;--mx:83;--my:458"><span data-en="Prudence" data-zh="审慎性与批判性">Prudence</span></button>
-      <button class="blueprint-node blueprint-branch" type="button" data-blueprint="school" data-parent="next" style="--x:77;--y:61;--my:560"><span data-en="School" data-zh="学校">School</span></button>
-      <button class="blueprint-node blueprint-leaf" type="button" data-blueprint="gpa" data-parent="school" style="--x:93;--y:49;--mx:17;--my:638"><span data-en="GPA" data-zh="绩点">GPA</span></button>
-      <button class="blueprint-node blueprint-leaf" type="button" data-blueprint="internships" data-parent="school" style="--x:94;--y:69;--mx:50;--my:660"><span data-en="Internships" data-zh="实习">Internships</span></button>
-      <button class="blueprint-node blueprint-leaf" type="button" data-blueprint="clubs" data-parent="school" style="--x:80;--y:85;--mx:83;--my:638"><span data-en="Clubs &amp; societies" data-zh="社团">Clubs &amp; societies</span></button>
-      <button class="blueprint-node blueprint-branch" type="button" data-blueprint="expression" data-parent="next" style="--x:37;--y:80;--my:740"><span data-en="Expression" data-zh="表达">Expression</span></button>
-      <button class="blueprint-node blueprint-leaf" type="button" data-blueprint="writing" data-parent="expression" style="--x:19;--y:89;--mx:17;--my:818"><span data-en="Writing" data-zh="写作">Writing</span></button>
-      <button class="blueprint-node blueprint-leaf" type="button" data-blueprint="media" data-parent="expression" style="--x:51;--y:93;--mx:50;--my:840"><span data-en="Content creation" data-zh="自媒体">Content creation</span></button>
-      <button class="blueprint-node blueprint-leaf" type="button" data-blueprint="music" data-parent="expression" style="--x:24;--y:70;--mx:83;--my:818"><span data-en="Music" data-zh="音乐">Music</span></button>
-      <button class="blueprint-node blueprint-branch" type="button" data-blueprint="life" data-parent="next" style="--x:20;--y:56;--my:920"><span data-en="Life" data-zh="生命">Life</span></button>
-      <button class="blueprint-node blueprint-leaf" type="button" data-blueprint="spiritual" data-parent="life" style="--x:8;--y:49;--mx:28;--my:1000"><span data-en="Spiritual practice" data-zh="灵修">Spiritual practice</span></button>
-      <button class="blueprint-node blueprint-leaf" type="button" data-blueprint="movement" data-parent="life" style="--x:9;--y:69;--mx:72;--my:1000"><span data-en="Movement" data-zh="运动">Movement</span></button>
-    </div>
-  </section>
-</main>
+    <section class="intro wrap" aria-labelledby="intro-title">
+      <div class="intro-main">
+        <p class="eyebrow" data-en="Applied AI &amp; Analytics · Singapore Polytechnic" data-zh="应用人工智能与分析 · 新加坡理工学院">Applied AI &amp; Analytics · Singapore Polytechnic</p>
+        <h1 id="intro-title"><span class="intro-name">Yu Yiyang</span> <span class="intro-motto" data-en="Curious by nature." data-zh="懿想天开，洋帆启航。">Curious by nature.</span></h1>
+        <p class="intro-lede" data-en="I study applied AI and analytics in Singapore. These are the projects I have built so far, each written up with the evidence behind it: the training logs, the query timings, the design decisions and their limits." data-zh="我在新加坡学习应用人工智能与分析。这里是我目前做过的项目，每一个都附上了背后的证据：训练记录、查询耗时、设计取舍，以及它们的边界。">I study applied AI and analytics in Singapore. These are the projects I have built so far, each written up with the evidence behind it: the training logs, the query timings, the design decisions and their limits.</p>
+      </div>
+      <dl class="intro-facts">
+        <div><dt data-en="Studying" data-zh="就读">Studying</dt><dd data-en="Diploma in Applied AI &amp; Analytics, 2025 — 2028" data-zh="应用人工智能与分析专业文凭，2025 — 2028">Diploma in Applied AI &amp; Analytics, 2025 — 2028</dd></div>
+        <div><dt>cGPA</dt><dd>3.97 <span class="muted">/ 4.00</span></dd></div>
+        <div><dt data-en="Most recently" data-zh="最近">Most recently</dt><dd data-en="AI intern, Hangzhou Jinyang Technology" data-zh="人工智能实习生，杭州金扬智能科技">AI intern, Hangzhou Jinyang Technology</dd></div>
+        <div><dt data-en="Contact" data-zh="联系">Contact</dt><dd><a href="mailto:YIYANG.25@ichat.sp.edu.sg">YIYANG.25@ichat.sp.edu.sg</a></dd></div>
+      </dl>
+    </section>
 
-  <div class="drawer-backdrop" data-close-drawer="" hidden=""></div>
-  <aside class="blueprint-note" id="blueprint-note" role="dialog" aria-modal="false" aria-labelledby="blueprint-note-title" aria-describedby="blueprint-note-text" hidden>
-    <button class="blueprint-note-close" type="button" aria-label="Close note">×</button>
-    <h3 id="blueprint-note-title"></h3><p id="blueprint-note-text"></p>
-  </aside>
-  <footer class="footer-drawer" id="contact">
-    <button class="drawer-handle" type="button" aria-expanded="false" aria-controls="drawer-content"><span class="drawer-invitation"><span class="drawer-chevron" aria-hidden="true">⌃</span><span data-en="Keep in touch" data-zh="保持联系">Keep in touch</span></span></button>
-    <div class="drawer-content" id="drawer-content" inert="" aria-hidden="true"><div class="drawer-grid"><div class="drawer-intro"><p class="drawer-title" data-en="Keep in touch." data-zh="保持联系。">Keep in touch.</p><a class="drawer-email" href="mailto:YIYANG.25@ichat.sp.edu.sg">YIYANG.25@ichat.sp.edu.sg ↗</a></div><div class="drawer-column"><p class="small-label" data-en="ELSEWHERE" data-zh="别处见">ELSEWHERE</p><a href="https://github.com/YUYIYANG07" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a><a href="https://www.instagram.com/yuhyyang2007/" target="_blank" rel="noopener noreferrer">Instagram <span>↗</span></a><a href="https://space.bilibili.com/2114156894" target="_blank" rel="noopener noreferrer">Bilibili <span>↗</span></a></div><div class="drawer-column"><p class="small-label" data-en="TAKE ANOTHER LOOK" data-zh="再逛一逛">TAKE ANOTHER LOOK</p><a href="#intro" data-en="Back to the beginning" data-zh="回到开头">Back to the beginning</a><a href="#projects" data-en="Selected work" data-zh="项目选集">Selected work</a><a href="about.html" data-en="Personal" data-zh="关于">Personal</a></div></div><div class="drawer-bottom"><span>YU WITH YOU</span><span>© <span data-current-year="">2026</span> YUYIYANG</span></div></div>
+    <section class="work wrap" id="work" aria-labelledby="work-title">
+      <div class="section-head" data-reveal>
+        <h2 id="work-title" data-en="Selected work" data-zh="项目选集">Selected work</h2>
+        <p class="section-note" data-en="7 projects · each opens a full report" data-zh="7 个项目 · 点开是完整报告">7 projects · each opens a full report</p>
+      </div>
+
+      <a class="feature" href="#/work/library" data-project="library" data-reveal>
+        <span class="tile" style="--tint:#d4d8c4"><img src="assets/images/project-library.svg" width="600" height="400" alt=""></span>
+        <span class="feature-text">
+          <span class="eyebrow" data-en="Data engineering · Jul 2026 — present" data-zh="数据工程 · 2026.07 — 至今">Data engineering · Jul 2026 — present</span>
+          <span class="feature-title" data-en="Library data pipeline" data-zh="图书馆数据工程">Library data pipeline</span>
+          <span class="feature-summary" data-en="From a six-table loan database to a star-schema warehouse, and a study of which answers are worth precomputing." data-zh="从六张表的借阅数据库，到星型数据仓库，再研究哪些答案值得预先算好。">From a six-table loan database to a star-schema warehouse, and a study of which answers are worth precomputing.</span>
+          <span class="feature-figures">
+            <span><strong>12,343</strong> <span data-en="completed loans" data-zh="笔已完成借阅">completed loans</span></span>
+            <span><strong>×2,632</strong> <span data-en="faster genre query" data-zh="类别查询加速">faster genre query</span></span>
+          </span>
+          <span class="read-more" data-en="Read the report" data-zh="阅读报告">Read the report</span>
+        </span>
+      </a>
+
+      <div class="cards">
+        <a class="card" href="#/work/edge" data-project="edge" data-reveal>
+          <span class="tile" style="--tint:#c8d4d2"><img src="assets/images/project-edge.svg" width="600" height="400" alt="" loading="lazy" decoding="async"></span>
+          <span class="eyebrow" data-en="Robotics · Jun — Sep 2025" data-zh="机器人 · 2025.06 — 09">Robotics · Jun — Sep 2025</span>
+          <span class="card-title" data-en="EV3 × Jetson for WRO 2025" data-zh="EV3 × Jetson：WRO 2025">EV3 × Jetson for WRO 2025</span>
+          <span class="card-summary" data-en="A LEGO robot split across two computers: a Jetson Nano that sees, and an EV3 that moves." data-zh="一台由两台计算机协作的 LEGO 机器人：Jetson Nano 负责看，EV3 负责动。">A LEGO robot split across two computers: a Jetson Nano that sees, and an EV3 that moves.</span>
+        </a>
+        <a class="card" href="#/work/spco" data-project="spco" data-reveal>
+          <span class="tile" style="--tint:#dcd2b8"><img src="assets/images/project-spco.svg" width="600" height="400" alt="" loading="lazy" decoding="async"></span>
+          <span class="eyebrow" data-en="Web design" data-zh="网站设计">Web design</span>
+          <span class="card-title" data-en="SP Chinese Orchestra website" data-zh="新加坡理工华乐团官网">SP Chinese Orchestra website</span>
+          <span class="card-summary" data-en="An online home for the orchestra I play erhu in." data-zh="为我拉二胡的乐团，做一个线上的家。">An online home for the orchestra I play erhu in.</span>
+        </a>
+        <a class="card" href="#/work/health" data-project="health" data-reveal>
+          <span class="tile" style="--tint:#d8bba9"><img src="assets/images/project-health.svg" width="600" height="400" alt="" loading="lazy" decoding="async"></span>
+          <span class="eyebrow" data-en="Full-stack · Nov 2025 — Feb 2026" data-zh="全栈应用 · 2025.11 — 2026.02">Full-stack · Nov 2025 — Feb 2026</span>
+          <span class="card-title" data-en="GoodFarm: a game for good habits" data-zh="GoodFarm：把好习惯变成游戏">GoodFarm: a game for good habits</span>
+          <span class="card-summary" data-en="Healthy routines as challenges and rewards. The interesting part is what happens when a write fails." data-zh="把健康习惯变成挑战和奖励；更有意思的是写入失败之后发生了什么。">Healthy routines as challenges and rewards. The interesting part is what happens when a write fails.</span>
+        </a>
+      </div>
+
+      <ul class="list" data-reveal>
+        <li><a href="#/work/flower" data-project="flower">
+          <span class="eyebrow" data-en="Deep learning" data-zh="深度学习">Deep learning</span>
+          <span class="list-title" data-en="Flower classification CNN" data-zh="花卉图像分类 CNN">Flower classification CNN</span>
+          <span class="list-summary" data-en="Near-perfect training accuracy was the problem, not the result." data-zh="几乎完美的训练准确率，是问题而不是结果。">Near-perfect training accuracy was the problem, not the result.</span>
+          <span class="list-arrow" aria-hidden="true">→</span>
+        </a></li>
+        <li><a href="#/work/statistics" data-project="statistics">
+          <span class="eyebrow" data-en="Data analysis" data-zh="数据分析">Data analysis</span>
+          <span class="list-title" data-en="Reading salary distributions" data-zh="读懂薪资分布">Reading salary distributions</span>
+          <span class="list-summary" data-en="What job-posting data can show, and what a geographic label cannot explain." data-zh="招聘数据能说明什么，地理标签又解释不了什么。">What job-posting data can show, and what a geographic label cannot explain.</span>
+          <span class="list-arrow" aria-hidden="true">→</span>
+        </a></li>
+        <li><a href="#/work/notes" data-project="notes">
+          <span class="eyebrow" data-en="Open knowledge · Mar 2026 — present" data-zh="知识分享 · 2026.03 — 至今">Open knowledge · Mar 2026 — present</span>
+          <span class="list-title" data-en="Computing notes" data-zh="计算机学习笔记">Computing notes</span>
+          <span class="list-summary" data-en="Learning in the open, forked from Goh An Jun’s notes with credit kept." data-zh="公开学习；Fork 自 Goh An Jun 的笔记，保留署名。">Learning in the open, forked from Goh An Jun’s notes with credit kept.</span>
+          <span class="list-arrow" aria-hidden="true">→</span>
+        </a></li>
+      </ul>
+    </section>
+
+    <section class="record wrap" aria-label="Experience, education and recognition" data-en-aria="Experience, education and recognition" data-zh-aria="经历、教育与荣誉">
+      <div class="record-group" id="experience" data-reveal>
+        <h2 class="record-label" data-en="Experience" data-zh="实习经历">Experience</h2>
+        <article class="record-item">
+          <p class="record-date" data-en="Mar — Apr 2026" data-zh="2026.03 — 04">Mar — Apr 2026</p>
+          <div class="record-main">
+            <h3 data-en="Artificial Intelligence Intern" data-zh="人工智能实习生">Artificial Intelligence Intern</h3>
+            <p class="record-place" data-en="Hangzhou Jinyang Technology" data-zh="杭州金扬智能科技有限公司">Hangzhou Jinyang Technology</p>
+            <div class="record-body">
+              <h4 data-en="Teaching material" data-zh="教学内容">Teaching material</h4>
+              <p data-en="Wrote the Python 3 and machine-learning teaching modules for an intelligent learning platform: Word lessons and Jupyter notebooks for learners as young as secondary school." data-zh="为智能教学平台编写 Python 3 与机器学习教学模块，包括 Word 讲义和 Jupyter notebooks，面向最低中学阶段的学习者。">Wrote the Python 3 and machine-learning teaching modules for an intelligent learning platform: Word lessons and Jupyter notebooks for learners as young as secondary school.</p>
+              <h4 data-en="A voice-controlled robotic arm" data-zh="语音控制机械臂">A voice-controlled robotic arm</h4>
+              <ul>
+                <li data-en="Resolved ROS 1 / ROS 2 packaging conflicts and ch341 microphone-array driver issues." data-zh="解决 ROS 1 / ROS 2 包冲突，以及阻碍麦克风阵列通信的 ch341 驱动问题。">Resolved ROS 1 / ROS 2 packaging conflicts and ch341 microphone-array driver issues.</li>
+                <li data-en="Explored LLM-based intent handling and CLIP for combined vision and voice input." data-zh="探索用 LLM 处理意图，并实验性尝试 CLIP 视觉与语音多模态输入。">Explored LLM-based intent handling and CLIP for combined vision and voice input.</li>
+                <li data-en="Documented the node architecture and development conventions for the next engineer." data-zh="为后续工程师撰写节点架构和开发规范交接文档。">Documented the node architecture and development conventions for the next engineer.</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="record-group" id="education" data-reveal>
+        <h2 class="record-label" data-en="Education" data-zh="教育">Education</h2>
+        <article class="record-item">
+          <p class="record-date" data-en="Apr 2025 — Apr 2028 (expected)" data-zh="2025.04 — 2028.04（预计）">Apr 2025 — Apr 2028 (expected)</p>
+          <div class="record-main">
+            <h3 data-en="Singapore Polytechnic" data-zh="新加坡理工学院">Singapore Polytechnic</h3>
+            <p class="record-place" data-en="Diploma in Applied AI &amp; Analytics · School of Computing" data-zh="应用人工智能与分析专业文凭 · 计算机学院">Diploma in Applied AI &amp; Analytics · School of Computing</p>
+            <p class="record-figure"><strong>3.97</strong> <span>/ 4.00 cGPA</span></p>
+          </div>
+        </article>
+      </div>
+
+      <div class="record-group" id="recognition" data-reveal>
+        <h2 class="record-label" data-en="Recognition" data-zh="荣誉">Recognition</h2>
+        <article class="record-item">
+          <p class="record-date" data-en="May 2026" data-zh="2026.05">May 2026</p>
+          <div class="record-main">
+            <h3 data-en="Director’s Honour Roll" data-zh="院长荣誉榜">Director’s Honour Roll</h3>
+            <p class="record-place" data-en="School of Computing · top 10% cGPA · AY2025/26" data-zh="计算机学院 · 学年绩点前 10% · 2025/26 学年">School of Computing · top 10% cGPA · AY2025/26</p>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="contact">
+    <div class="wrap footer-inner">
+      <div class="footer-main">
+        <p class="footer-title" data-en="Get in touch." data-zh="保持联系。">Get in touch.</p>
+        <a class="footer-email" href="mailto:YIYANG.25@ichat.sp.edu.sg">YIYANG.25@ichat.sp.edu.sg</a>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://github.com/YUYIYANG07" target="_blank" rel="noopener noreferrer">GitHub ↗</a></li>
+        <li><a href="https://www.instagram.com/yuhyyang2007/" target="_blank" rel="noopener noreferrer">Instagram ↗</a></li>
+        <li><a href="https://space.bilibili.com/2114156894" target="_blank" rel="noopener noreferrer">Bilibili ↗</a></li>
+      </ul>
+      <div class="footer-bottom">
+        <span>© <span data-current-year>2026</span> Yu Yiyang</span>
+        <nav aria-label="Footer" data-en-aria="Footer" data-zh-aria="页脚导航"><a href="academic.html" data-en="Academic" data-zh="学业">Academic</a><a href="about.html" data-en="Personal" data-zh="个人">Personal</a></nav>
+      </div>
+    </div>
   </footer>
-
-  <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title"><div class="dialog-toolbar"><button class="dialog-close" type="button" aria-label="Close project" data-en-aria="Close project" data-zh-aria="关闭项目"><span data-en="Close" data-zh="关闭">Close</span><span class="close-mark" aria-hidden="true">×</span></button></div><div class="dialog-inner"><h2 id="dialog-title"></h2><div class="dialog-story" id="dialog-story"></div><div class="dialog-links" id="dialog-links"></div></div></dialog>
-  <noscript><style>.language-toggle,.menu-toggle,.project-open,.project-index,.footer-drawer{display:none}.site-nav{display:flex!important}.chapter-bar{position:static}</style><p class="no-script-note">The page is readable without JavaScript. Interactive project details and the contact drawer need JavaScript. <a href="mailto:YIYANG.25@ichat.sp.edu.sg">Email Yiyang ↗</a></p></noscript>
-
-
-
-</body></html>
+  <noscript><style>.language-toggle,.menu-toggle{display:none}</style></noscript>
+</body>
+</html>

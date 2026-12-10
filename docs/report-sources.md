@@ -1,17 +1,27 @@
 # Project report sources
 
-The academic project dialogs use original project materials inspected on 2026-09-18. Reference article screenshots supplied by the author guided typography and layout only; their text and benchmark numbers are not project evidence.
+The academic project reports use original project materials inspected on 2026-09-18. Reference article screenshots supplied by the author guided typography and layout only; their text and benchmark numbers are not project evidence.
 
 ## Presentation and maintenance
 
-- `assets/js/academic-reports.js`: bilingual report copy, figure captions, sources and downloads.
-- `assets/js/academic-report.js`: semantic report renderer, accessible figure tabs and full-size image links.
-- `assets/css/academic-report.css`: scoped reading layout, internal modal scrolling and sticky close control.
+- `assets/js/academic-reports.js`: bilingual report copy as ordered blocks (paragraphs, headline numbers, charts, figures, tables, code), captions, sources and downloads. All seven reports, including Library, live here.
+- `assets/js/academic-report.js`: full-page report renderer (contents, current-section bar, facts column, full-size image viewer).
+- `assets/js/academic-charts.js`: interactive, animated SVG charts drawn in the browser. Every chart view reads `window.ACADEMIC_CHART_DATA`; nothing is plotted from hand-entered or simulated values.
+- `node scripts/build-chart-data.mjs`: regenerates `assets/js/academic-chart-data.js` from `wro-training.csv`, `flower-training.json` and `library-evidence.json`. Run it whenever those files change.
 - `assets/reports/`: published diagrams, authentic screenshots, notebook outputs and extracted training records.
-- `node scripts/build-report-diagrams.mjs`: rebuild nine editable SVG diagrams from the documented project structures. Slightly irregular outlines are intentional; these are explanatory reconstructions, not screenshots of software.
-- `python scripts/build-report-plots.py`: rebuild four scientific SVG plots from the committed CSV/JSON. Requires Matplotlib; does not train a model. Plot coordinates are measured values, not hand-drawn or synthetic data.
+- `node scripts/build-report-diagrams.mjs`: rebuild seven editable SVG diagrams from the documented project structures. Slightly irregular outlines are intentional; these are explanatory reconstructions, not screenshots of software.
 
-Generated SVGs embed the locally licensed Inter font so exported figures retain their typography. Body text remains Lora in the reading interface. Figure dimensions are declared in the report data to reserve space before lazy-loaded images arrive.
+Generated SVGs embed the locally licensed Inter font so exported figures retain their typography. Figure dimensions are declared in the report data to reserve space before lazy-loaded images arrive.
+
+The browser charts replaced the earlier Matplotlib SVGs (`build-report-plots.py`, `build-library-plots.py`), which were removed. Chart views and their sources:
+
+| View | Data |
+| --- | --- |
+| `wro-map`, `wro-loss` | `wro-training.csv`: mAP@0.5, mAP@0.5:0.95, train / val box loss per epoch |
+| `flower-val`, `flower-gap` | `flower-training.json`: validation accuracy, and training minus validation accuracy, per epoch for cells 52 and 71 |
+| `library-genres`, `library-returns`, `library-calendar` | `library-evidence.json`: completed loans by genre, on-time / late returns, loans per calendar day by month and weekday |
+| `library-queries`, `library-storage` | `library-evidence.json` benchmark: the transcribed SHOW PROFILES and DATA_LENGTH observations below (log axis for time) |
+| `library-distinct` | `library-evidence.json`: exact vs summed monthly distinct titles |
 
 Source paths below identify the local material used for verification. They are not needed to serve the site. Only selected public-facing evidence was copied, not whole repositories, credentials or machine configuration.
 
@@ -19,7 +29,7 @@ Source paths below identify the local material used for verification. They are n
 
 Source root: `D:/Singapore_Polytechnic/year2_sem1/DENG/CA2`.
 
-Expanded on 2026-09-19 into a design study in `assets/js/academic-library-report.js`. The operational schema is supplied course material, as identified in `OLTP_create.sql`; it is not attributed to the author as an original design. `DW_create.sql` credits the author's warehouse design. Both full ERDs use the final DDL field names, types, keys and relationships. Earlier screenshots in `erd_reasons.docx` explain the rationale but contain some superseded names; the final DDL takes precedence.
+Expanded on 2026-09-19 into a design study (now the `library` entry of `assets/js/academic-reports.js`). The operational schema is supplied course material, as identified in `OLTP_create.sql`; it is not attributed to the author as an original design. `DW_create.sql` credits the author's warehouse design. Both full ERDs use the final DDL field names, types, keys and relationships. Earlier screenshots in `erd_reasons.docx` explain the rationale but contain some superseded names; the final DDL takes precedence.
 
 The warehouse uses a completed-loan grain, decimal duration and event-time age. Member history is Type 2-ready; `DW_insert.sql` currently joins the current member version. Future historical reporting needs both captured versions and event-time joins. Date_Dim covers 2020–2030; the analytical heatmap's denominator is restricted to the 2020–2025 observation period.
 
@@ -60,10 +70,10 @@ Technical semantics were checked against primary documentation: [MySQL 8.0 view 
 ```powershell
 python scripts/extract-library-evidence.py --source 'D:/Singapore_Polytechnic/year2_sem1/DENG/CA2'
 node scripts/build-library-diagrams.mjs
-python scripts/build-library-plots.py
+node scripts/build-chart-data.mjs
 ```
 
-Only the first step needs the local source project. The diagram and plot builders consume the committed aggregate JSON, use embedded Inter and require Node / Python with Matplotlib respectively. Four SVG design diagrams and six scientific figures are generated. Quantitative geometry is kept exact; the hand-drawn treatment is confined to diagram outlines.
+Only the first step needs the local source project. The diagram builder and chart-data builder consume the committed aggregate JSON. Four SVG design diagrams are generated; the six quantitative views are drawn in the browser from the generated chart data. Quantitative geometry is exact; the hand-drawn treatment is confined to diagram outlines.
 
 ## WRO robot and detector
 
