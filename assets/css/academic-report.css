@@ -1,0 +1,156 @@
+/* A reading surface inside the existing project dialog. Main-page styling is unchanged. */
+.project-dialog {
+  --report-paper: #f8f6ef;
+  width: min(1080px, calc(100% - 48px));
+  max-height: calc(100dvh - 48px);
+  background: var(--report-paper);
+  border: 1px solid #deded2;
+  border-radius: 5px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: #a5ac9c transparent;
+  scroll-behavior: auto;
+  scroll-padding-top: 72px;
+}
+.project-dialog::backdrop { background: #2931288c; backdrop-filter: blur(8px); }
+.project-dialog .dialog-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 58px;
+  padding: 8px 19px;
+  background: var(--report-paper);
+}
+.project-dialog .dialog-close {
+  position: static;
+  display: flex;
+  gap: 12px;
+  width: auto;
+  height: 38px;
+  padding-inline: 12px;
+  border: 0;
+  border-radius: 3px;
+  font: 12px var(--sans);
+}
+.dialog-close .close-mark { font-size: 23px; font-weight: 300; }
+.project-dialog .dialog-inner { padding: 20px 56px 55px; }
+.project-dialog h2 {
+  max-width: 740px;
+  margin: 0 auto;
+  font: 450 clamp(28px, 3.1vw, 40px)/1.2 var(--sans);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.project-dialog .dialog-story { margin-top: 25px; }
+.project-dialog .report-lead,
+.project-dialog .report-prose {
+  max-width: 740px;
+  margin-inline: auto;
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.9;
+  color: #343c31;
+  overflow-wrap: break-word;
+}
+.project-dialog .report-lead { font-size: 22px; line-height: 1.6; color: var(--ink); }
+.project-dialog .report-section { margin-top: 55px; }
+.project-dialog .report-heading {
+  max-width: 740px;
+  margin: 0 auto 18px;
+  font: 550 20px/1.45 var(--sans);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+.project-dialog .report-prose + .report-prose { margin-top: 20px; }
+.project-dialog .report-prose:last-child:not(:first-child) { margin-bottom: 0; }
+.project-dialog .report-figures,
+.project-dialog .report-chart { margin-block: 30px; }
+.project-dialog .report-figure { margin: 0; min-width: 0; }
+.report-image-link { display: block; cursor: zoom-in; }
+.report-image-link img { display: block; width: 100%; height: auto; }
+.report-figure figcaption {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 18px;
+  row-gap: 5px;
+  padding-top: 13px;
+  font: 12px/1.65 var(--sans);
+  color: #5b6455;
+}
+.report-caption { grid-column: 1; }
+.report-figure-source { font: 10px/1.7 var(--sans); color: #737b6b; overflow-wrap: anywhere; }
+.report-figure figcaption .report-figure-source { grid-column: 1; }
+.report-view { grid-column: 2; grid-row: 1; align-self: start; border-bottom: 1px solid #a5ac9c; white-space: nowrap; font-size: 11px; }
+.report-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.report-gallery .report-image-link { background: white; }
+.report-gallery .report-image-link img { aspect-ratio: 1; object-fit: contain; }
+.report-tabs { display: flex; gap: 24px; border-bottom: 1px solid #cbd0c2; margin-bottom: 20px; }
+.report-tab {
+  position: relative;
+  padding: 10px 0 14px;
+  font: 500 13px/1.5 var(--sans);
+  color: #737b6b;
+  text-align: left;
+}
+.report-tab[aria-selected="true"] { color: var(--ink); }
+.report-tab[aria-selected="true"]::after { content: ''; position: absolute; height: 2px; background: var(--ink); inset: auto 0 -1px; }
+.report-panel[hidden] { display: none; }
+.report-contents { max-width: 740px; margin: 28px auto 0; display: flex; flex-wrap: wrap; gap: 12px 25px; padding-block: 17px; border-block: 1px solid #d8dccf; }
+.report-contents button { padding: 0; font: 12px/1.7 var(--sans); color: #526149; border-bottom: 1px solid transparent; }
+.report-contents button:hover { border-color: currentColor; }
+.report-zoom-controls { display: flex; align-items: center; gap: 7px; padding-block: 10px; border-bottom: 1px solid #d8dccf; }
+.report-zoom-button { padding: 6px 12px; font: 11px/1.5 var(--sans); border: 1px solid transparent; border-radius: 3px; }
+.report-zoom-button[aria-pressed="true"] { border-color: #b4bda9; background: #e6eadd; }
+.report-zoom-help { margin-left: auto; font: 10px/1.5 var(--sans); color: #737b6b; }
+.report-zoom-viewport { overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #a5ac9c transparent; }
+.report-zoom-viewport.is-magnified { max-height: 72dvh; }
+.report-zoom-viewport .report-image-link { max-width: none; }
+.report-zoom-viewport img { max-width: none; }
+.report-references a { text-decoration: underline; text-underline-offset: 3px; }
+.report-panel:focus-visible { outline-offset: 6px; }
+.report-code { max-width: 740px; margin: 30px auto; }
+.report-code pre {
+  padding: 24px;
+  overflow-x: auto;
+  background: #eceee4;
+  border-left: 2px solid #8b9c7b;
+  font: 12px/1.85 ui-monospace, Consolas, monospace;
+  tab-size: 2;
+}
+.report-code figcaption { margin-top: 8px; }
+.report-table-wrap { max-width: 740px; margin: 30px auto; }
+.report-table { width: 100%; border-collapse: collapse; text-align: left; font: 12px/1.8 var(--sans); }
+.report-table th, .report-table td { border-bottom: 1px solid #d8dccf; padding: 14px 15px 14px 0; vertical-align: top; }
+.report-table thead th { color: #526149; font-weight: 550; border-top: 1px solid #adb8a1; }
+.report-table tbody th { width: 34%; font-weight: 500; }
+.report-table td { color: #596250; }
+.report-sources { max-width: 740px; margin: 45px auto 0; padding-block: 20px; border-block: 1px solid #d8dccf; font: 12px/1.8 var(--sans); }
+.report-sources summary { cursor: pointer; width: fit-content; }
+.report-sources ul { padding-left: 18px; margin-top: 12px; color: #737b6b; }
+.report-sources li { padding-block: 3px; overflow-wrap: anywhere; }
+.project-dialog .dialog-links { max-width: 740px; margin: 25px auto 0; gap: 18px 30px; }
+.project-dialog .dialog-links a { font: 12px/1.8 var(--sans); }
+:lang(zh) .project-dialog h2 { font-size: clamp(27px, 3vw, 37px); line-height: 1.5; letter-spacing: -.025em; }
+:lang(zh) .project-dialog .report-prose { line-height: 2.05; }
+@media (max-width: 760px) {
+  .project-dialog { width: calc(100% - 20px); max-height: calc(100dvh - 20px); }
+  .project-dialog .dialog-toolbar { min-height: 50px; padding: 5px 8px; }
+  .project-dialog .dialog-inner { padding: 12px 22px 32px; }
+  .project-dialog .report-lead { font-size: 19px; }
+  .project-dialog .report-prose { font-size: 15px; line-height: 1.9; }
+  .project-dialog .report-heading { font-size: 18px; }
+  .project-dialog .report-section { margin-top: 37px; }
+  .report-gallery { grid-template-columns: 1fr; gap: 26px; }
+  .report-tabs { gap: 20px; }
+  .report-tab { font-size: 12px; }
+  .report-figure figcaption { grid-template-columns: 1fr; }
+  .report-view { grid-column: 1; grid-row: 3; justify-self: start; }
+  .report-code pre { padding: 17px; font-size: 11px; }
+  .report-table { font-size: 11px; }
+  .report-table th, .report-table td { padding-right: 10px; overflow-wrap: anywhere; }
+}

@@ -1,0 +1,1112 @@
+{
+  "provenance": {
+    "dataset": "OLTP_insert.sql, completed loans only",
+    "sha256": "da47f70b70cbdad35984d3c9c70790d9a9c01c86e6a2d08155c85886525f15f9",
+    "method": "Offline reconstruction from archived INSERT rows; durations rounded to 2 decimals as in Loan_Fact. No live server queried.",
+    "period": [
+      "2020-01-01",
+      "2025-12-31"
+    ]
+  },
+  "source_counts": {
+    "Book": 500,
+    "BookCopy": 1265,
+    "Loan": 12344,
+    "Member": 301,
+    "MembershipTier": 4,
+    "Staff": 51
+  },
+  "completed_loans": 12343,
+  "open_loans": 1,
+  "genres": [
+    {
+      "genre": "Research Journal",
+      "loans": 2093,
+      "late": 185,
+      "duration_days": 19384.89
+    },
+    {
+      "genre": "Children",
+      "loans": 1873,
+      "late": 150,
+      "duration_days": 16089.2
+    },
+    {
+      "genre": "Science",
+      "loans": 1849,
+      "late": 163,
+      "duration_days": 15944.84
+    },
+    {
+      "genre": "Young Adult",
+      "loans": 1217,
+      "late": 104,
+      "duration_days": 10709.42
+    },
+    {
+      "genre": "Data Engineering",
+      "loans": 1168,
+      "late": 81,
+      "duration_days": 10195.72
+    },
+    {
+      "genre": "Computer Science",
+      "loans": 1006,
+      "late": 79,
+      "duration_days": 9091.39
+    },
+    {
+      "genre": "Artificial Intelligence",
+      "loans": 923,
+      "late": 74,
+      "duration_days": 8261.61
+    },
+    {
+      "genre": "Fiction",
+      "loans": 880,
+      "late": 70,
+      "duration_days": 7344.41
+    },
+    {
+      "genre": "Business",
+      "loans": 789,
+      "late": 86,
+      "duration_days": 7044.11
+    },
+    {
+      "genre": "History",
+      "loans": 545,
+      "late": 53,
+      "duration_days": 4780.57
+    }
+  ],
+  "returns": {
+    "on_time": 11298,
+    "late": 1045
+  },
+  "borrow_month_weekday_counts": [
+    [
+      25,
+      19,
+      18,
+      20,
+      24,
+      168,
+      196
+    ],
+    [
+      25,
+      19,
+      26,
+      25,
+      24,
+      157,
+      203
+    ],
+    [
+      21,
+      42,
+      30,
+      27,
+      28,
+      235,
+      210
+    ],
+    [
+      29,
+      38,
+      28,
+      33,
+      34,
+      198,
+      226
+    ],
+    [
+      35,
+      37,
+      34,
+      43,
+      27,
+      247,
+      237
+    ],
+    [
+      50,
+      52,
+      54,
+      47,
+      44,
+      256,
+      293
+    ],
+    [
+      38,
+      55,
+      33,
+      54,
+      45,
+      272,
+      284
+    ],
+    [
+      40,
+      48,
+      48,
+      47,
+      45,
+      361,
+      372
+    ],
+    [
+      57,
+      62,
+      52,
+      46,
+      47,
+      341,
+      340
+    ],
+    [
+      63,
+      59,
+      48,
+      77,
+      73,
+      379,
+      433
+    ],
+    [
+      70,
+      81,
+      65,
+      83,
+      61,
+      601,
+      609
+    ],
+    [
+      309,
+      309,
+      352,
+      201,
+      203,
+      974,
+      1022
+    ]
+  ],
+  "calendar_month_weekday_days": [
+    [
+      27,
+      26,
+      27,
+      26,
+      27,
+      26,
+      27
+    ],
+    [
+      24,
+      24,
+      24,
+      25,
+      24,
+      25,
+      24
+    ],
+    [
+      27,
+      27,
+      27,
+      26,
+      26,
+      26,
+      27
+    ],
+    [
+      25,
+      26,
+      26,
+      26,
+      26,
+      26,
+      25
+    ],
+    [
+      27,
+      26,
+      26,
+      26,
+      27,
+      27,
+      27
+    ],
+    [
+      26,
+      26,
+      26,
+      26,
+      25,
+      25,
+      26
+    ],
+    [
+      26,
+      26,
+      27,
+      27,
+      27,
+      27,
+      26
+    ],
+    [
+      27,
+      27,
+      26,
+      26,
+      26,
+      27,
+      27
+    ],
+    [
+      26,
+      26,
+      26,
+      26,
+      26,
+      25,
+      25
+    ],
+    [
+      26,
+      26,
+      26,
+      27,
+      27,
+      27,
+      27
+    ],
+    [
+      26,
+      26,
+      26,
+      25,
+      25,
+      26,
+      26
+    ],
+    [
+      26,
+      27,
+      27,
+      27,
+      27,
+      26,
+      26
+    ]
+  ],
+  "borrow_month_weekday_daily_rates": [
+    [
+      0.926,
+      0.731,
+      0.667,
+      0.769,
+      0.889,
+      6.462,
+      7.259
+    ],
+    [
+      1.042,
+      0.792,
+      1.083,
+      1.0,
+      1.0,
+      6.28,
+      8.458
+    ],
+    [
+      0.778,
+      1.556,
+      1.111,
+      1.038,
+      1.077,
+      9.038,
+      7.778
+    ],
+    [
+      1.16,
+      1.462,
+      1.077,
+      1.269,
+      1.308,
+      7.615,
+      9.04
+    ],
+    [
+      1.296,
+      1.423,
+      1.308,
+      1.654,
+      1.0,
+      9.148,
+      8.778
+    ],
+    [
+      1.923,
+      2.0,
+      2.077,
+      1.808,
+      1.76,
+      10.24,
+      11.269
+    ],
+    [
+      1.462,
+      2.115,
+      1.222,
+      2.0,
+      1.667,
+      10.074,
+      10.923
+    ],
+    [
+      1.481,
+      1.778,
+      1.846,
+      1.808,
+      1.731,
+      13.37,
+      13.778
+    ],
+    [
+      2.192,
+      2.385,
+      2.0,
+      1.769,
+      1.808,
+      13.64,
+      13.6
+    ],
+    [
+      2.423,
+      2.269,
+      1.846,
+      2.852,
+      2.704,
+      14.037,
+      16.037
+    ],
+    [
+      2.692,
+      3.115,
+      2.5,
+      3.32,
+      2.44,
+      23.115,
+      23.423
+    ],
+    [
+      11.885,
+      11.444,
+      13.037,
+      7.444,
+      7.519,
+      37.462,
+      39.308
+    ]
+  ],
+  "weekend_loans": 8614,
+  "zero_loan_days": 602,
+  "year_counts": {
+    "2020": 460,
+    "2021": 565,
+    "2022": 756,
+    "2023": 1041,
+    "2024": 1725,
+    "2025": 7796
+  },
+  "counterexamples": [
+    {
+      "genre": "Business",
+      "base_mean_days": 8.9279,
+      "mean_of_monthly_means_days": 8.7039,
+      "sum_over_count_days": 8.9279,
+      "distinct_titles": 37,
+      "sum_monthly_distinct_titles": 479
+    },
+    {
+      "genre": "Research Journal",
+      "base_mean_days": 9.2618,
+      "mean_of_monthly_means_days": 9.2007,
+      "sum_over_count_days": 9.2618,
+      "distinct_titles": 96,
+      "sum_monthly_distinct_titles": 1265
+    }
+  ],
+  "schemas": {
+    "oltp": {
+      "MembershipTier": {
+        "fields": [
+          {
+            "name": "TierID",
+            "type": "CHAR(10)",
+            "nullable": false
+          },
+          {
+            "name": "TierName",
+            "type": "VARCHAR(20)",
+            "nullable": false
+          },
+          {
+            "name": "TierLevel",
+            "type": "INT",
+            "nullable": false
+          },
+          {
+            "name": "BorrowLimit",
+            "type": "INT",
+            "nullable": false
+          }
+        ],
+        "primary": [
+          "TierID"
+        ],
+        "foreign": [],
+        "unique": []
+      },
+      "Member": {
+        "fields": [
+          {
+            "name": "MemberID",
+            "type": "CHAR(10)",
+            "nullable": false
+          },
+          {
+            "name": "Name",
+            "type": "VARCHAR(100)",
+            "nullable": false
+          },
+          {
+            "name": "Contact",
+            "type": "VARCHAR(100)",
+            "nullable": false
+          },
+          {
+            "name": "DOB",
+            "type": "DATE",
+            "nullable": false
+          },
+          {
+            "name": "Gender",
+            "type": "CHAR(1)",
+            "nullable": false
+          },
+          {
+            "name": "Occupation",
+            "type": "VARCHAR(50)",
+            "nullable": true
+          },
+          {
+            "name": "RegistrationDatetime",
+            "type": "DATETIME",
+            "nullable": false
+          },
+          {
+            "name": "TierID",
+            "type": "CHAR(10)",
+            "nullable": false
+          }
+        ],
+        "primary": [
+          "MemberID"
+        ],
+        "foreign": [
+          {
+            "fields": [
+              "TierID"
+            ],
+            "table": "MembershipTier",
+            "references": [
+              "TierID"
+            ]
+          }
+        ],
+        "unique": []
+      },
+      "Staff": {
+        "fields": [
+          {
+            "name": "StaffID",
+            "type": "CHAR(10)",
+            "nullable": false
+          },
+          {
+            "name": "Name",
+            "type": "VARCHAR(100)",
+            "nullable": false
+          },
+          {
+            "name": "Contact",
+            "type": "VARCHAR(100)",
+            "nullable": false
+          },
+          {
+            "name": "Gender",
+            "type": "CHAR(1)",
+            "nullable": false
+          },
+          {
+            "name": "EmploymentType",
+            "type": "VARCHAR(20)",
+            "nullable": false
+          },
+          {
+            "name": "StartDate",
+            "type": "DATE",
+            "nullable": false
+          },
+          {
+            "name": "Department",
+            "type": "VARCHAR(50)",
+            "nullable": false
+          },
+          {
+            "name": "DOB",
+            "type": "DATE",
+            "nullable": false
+          }
+        ],
+        "primary": [
+          "StaffID"
+        ],
+        "foreign": [],
+        "unique": []
+      },
+      "Book": {
+        "fields": [
+          {
+            "name": "BookID",
+            "type": "CHAR(10)",
+            "nullable": false
+          },
+          {
+            "name": "Title",
+            "type": "VARCHAR(200)",
+            "nullable": false
+          },
+          {
+            "name": "Author",
+            "type": "VARCHAR(100)",
+            "nullable": false
+          },
+          {
+            "name": "Genre",
+            "type": "VARCHAR(50)",
+            "nullable": false
+          },
+          {
+            "name": "MinTierID",
+            "type": "CHAR(5)",
+            "nullable": false
+          }
+        ],
+        "primary": [
+          "BookID"
+        ],
+        "foreign": [
+          {
+            "fields": [
+              "MinTierID"
+            ],
+            "table": "MembershipTier",
+            "references": [
+              "TierID"
+            ]
+          }
+        ],
+        "unique": []
+      },
+      "BookCopy": {
+        "fields": [
+          {
+            "name": "BookID",
+            "type": "CHAR(10)",
+            "nullable": false
+          },
+          {
+            "name": "CopySeqNo",
+            "type": "INT",
+            "nullable": false
+          },
+          {
+            "name": "Status",
+            "type": "VARCHAR(20)",
+            "nullable": false
+          }
+        ],
+        "primary": [
+          "BookID",
+          "CopySeqNo"
+        ],
+        "foreign": [
+          {
+            "fields": [
+              "BookID"
+            ],
+            "table": "Book",
+            "references": [
+              "BookID"
+            ]
+          }
+        ],
+        "unique": []
+      },
+      "Loan": {
+        "fields": [
+          {
+            "name": "MemberID",
+            "type": "CHAR(10)",
+            "nullable": false
+          },
+          {
+            "name": "StaffID",
+            "type": "CHAR(10)",
+            "nullable": false
+          },
+          {
+            "name": "BookID",
+            "type": "CHAR(10)",
+            "nullable": false
+          },
+          {
+            "name": "CopySeqNo",
+            "type": "INT",
+            "nullable": false
+          },
+          {
+            "name": "StartDatetime",
+            "type": "DATETIME",
+            "nullable": false
+          },
+          {
+            "name": "DueDate",
+            "type": "DATE",
+            "nullable": false
+          },
+          {
+            "name": "ReturnDatetime",
+            "type": "DATETIME",
+            "nullable": true
+          }
+        ],
+        "primary": [
+          "MemberID",
+          "BookID",
+          "CopySeqNo",
+          "StartDatetime"
+        ],
+        "foreign": [
+          {
+            "fields": [
+              "MemberID"
+            ],
+            "table": "Member",
+            "references": [
+              "MemberID"
+            ]
+          },
+          {
+            "fields": [
+              "StaffID"
+            ],
+            "table": "Staff",
+            "references": [
+              "StaffID"
+            ]
+          },
+          {
+            "fields": [
+              "BookID",
+              "CopySeqNo"
+            ],
+            "table": "BookCopy",
+            "references": [
+              "BookID",
+              "CopySeqNo"
+            ]
+          }
+        ],
+        "unique": []
+      }
+    },
+    "olap": {
+      "Date_Dim": {
+        "fields": [
+          {
+            "name": "Date_SK",
+            "type": "INT UNSIGNED",
+            "nullable": false
+          },
+          {
+            "name": "Full_Date",
+            "type": "DATE",
+            "nullable": false
+          },
+          {
+            "name": "Day_Of_Month",
+            "type": "TINYINT UNSIGNED",
+            "nullable": false
+          },
+          {
+            "name": "Month",
+            "type": "TINYINT UNSIGNED",
+            "nullable": false
+          },
+          {
+            "name": "Year",
+            "type": "SMALLINT UNSIGNED",
+            "nullable": false
+          },
+          {
+            "name": "Quarter",
+            "type": "TINYINT UNSIGNED",
+            "nullable": false
+          },
+          {
+            "name": "Day_Of_Week",
+            "type": "TINYINT UNSIGNED",
+            "nullable": false
+          },
+          {
+            "name": "Is_Weekend",
+            "type": "BOOLEAN",
+            "nullable": false
+          }
+        ],
+        "primary": [
+          "Date_SK"
+        ],
+        "foreign": [],
+        "unique": [
+          [
+            "Full_Date"
+          ]
+        ]
+      },
+      "Staff_Dim": {
+        "fields": [
+          {
+            "name": "Staff_SK",
+            "type": "INT UNSIGNED",
+            "nullable": false
+          },
+          {
+            "name": "Staff_ID",
+            "type": "CHAR(10)",
+            "nullable": false
+          },
+          {
+            "name": "Name",
+            "type": "VARCHAR(100)",
+            "nullable": false
+          },
+          {
+            "name": "Gender",
+            "type": "CHAR(1)",
+            "nullable": false
+          },
+          {
+            "name": "Employment_Type",
+            "type": "VARCHAR(20)",
+            "nullable": false
+          },
+          {
+            "name": "Department",
+            "type": "VARCHAR(50)",
+            "nullable": false
+          }
+        ],
+        "primary": [
+          "Staff_SK"
+        ],
+        "foreign": [],
+        "unique": [
+          [
+            "Staff_ID"
+          ]
+        ]
+      },
+      "BookCopy_Dim": {
+        "fields": [
+          {
+            "name": "BookCopy_SK",
+            "type": "INT UNSIGNED",
+            "nullable": false
+          },
+          {
+            "name": "Book_ID",
+            "type": "CHAR(10)",
+            "nullable": false
+          },
+          {
+            "name": "Copy_ID",
+            "type": "INT UNSIGNED",
+            "nullable": false
+          },
+          {
+            "name": "Title",
+            "type": "VARCHAR(200)",
+            "nullable": false
+          },
+          {
+            "name": "Author",
+            "type": "VARCHAR(100)",
+            "nullable": false
+          },
+          {
+            "name": "Genre",
+            "type": "VARCHAR(50)",
+            "nullable": false
+          },
+          {
+            "name": "Min_Tier_ID",
+            "type": "CHAR(10)",
+            "nullable": false
+          }
+        ],
+        "primary": [
+          "BookCopy_SK"
+        ],
+        "foreign": [],
+        "unique": [
+          [
+            "Book_ID",
+            "Copy_ID"
+          ]
+        ]
+      },
+      "Member_Dim": {
+        "fields": [
+          {
+            "name": "Member_SK",
+            "type": "INT UNSIGNED",
+            "nullable": false
+          },
+          {
+            "name": "Member_ID",
+            "type": "CHAR(10)",
+            "nullable": false
+          },
+          {
+            "name": "Name",
+            "type": "VARCHAR(100)",
+            "nullable": false
+          },
+          {
+            "name": "Tier_ID",
+            "type": "CHAR(10)",
+            "nullable": false
+          },
+          {
+            "name": "Tier_Level",
+            "type": "TINYINT UNSIGNED",
+            "nullable": false
+          },
+          {
+            "name": "Tier_Name",
+            "type": "VARCHAR(20)",
+            "nullable": false
+          },
+          {
+            "name": "Occupation",
+            "type": "VARCHAR(50)",
+            "nullable": true
+          },
+          {
+            "name": "Gender",
+            "type": "CHAR(1)",
+            "nullable": false
+          },
+          {
+            "name": "Date_Joined",
+            "type": "DATE",
+            "nullable": false
+          },
+          {
+            "name": "DOB",
+            "type": "DATE",
+            "nullable": false
+          },
+          {
+            "name": "Start_Date",
+            "type": "DATE",
+            "nullable": false
+          },
+          {
+            "name": "End_Date",
+            "type": "DATE",
+            "nullable": false
+          },
+          {
+            "name": "Current_Flag",
+            "type": "CHAR(1)",
+            "nullable": false
+          }
+        ],
+        "primary": [
+          "Member_SK"
+        ],
+        "foreign": [],
+        "unique": [
+          [
+            "Member_ID",
+            "Start_Date"
+          ]
+        ]
+      },
+      "Loan_Fact": {
+        "fields": [
+          {
+            "name": "Loan_SK",
+            "type": "INT UNSIGNED",
+            "nullable": false
+          },
+          {
+            "name": "Member_SK",
+            "type": "INT UNSIGNED",
+            "nullable": false
+          },
+          {
+            "name": "Staff_SK",
+            "type": "INT UNSIGNED",
+            "nullable": false
+          },
+          {
+            "name": "BookCopy_SK",
+            "type": "INT UNSIGNED",
+            "nullable": false
+          },
+          {
+            "name": "Borrow_Date_SK",
+            "type": "INT UNSIGNED",
+            "nullable": false
+          },
+          {
+            "name": "Member_Age_At_Loan",
+            "type": "TINYINT UNSIGNED",
+            "nullable": false
+          },
+          {
+            "name": "Is_Late_Return",
+            "type": "BOOLEAN",
+            "nullable": false
+          },
+          {
+            "name": "Late_Days",
+            "type": "SMALLINT UNSIGNED",
+            "nullable": false
+          },
+          {
+            "name": "Loan_Duration_Days",
+            "type": "DECIMAL(6,2)",
+            "nullable": false
+          },
+          {
+            "name": "Is_Lost",
+            "type": "BOOLEAN",
+            "nullable": false
+          },
+          {
+            "name": "Borrow_Datetime",
+            "type": "DATETIME",
+            "nullable": false
+          },
+          {
+            "name": "Return_Datetime",
+            "type": "DATETIME",
+            "nullable": false
+          }
+        ],
+        "primary": [
+          "Loan_SK"
+        ],
+        "foreign": [
+          {
+            "fields": [
+              "Member_SK"
+            ],
+            "table": "Member_Dim",
+            "references": [
+              "Member_SK"
+            ]
+          },
+          {
+            "fields": [
+              "Staff_SK"
+            ],
+            "table": "Staff_Dim",
+            "references": [
+              "Staff_SK"
+            ]
+          },
+          {
+            "fields": [
+              "BookCopy_SK"
+            ],
+            "table": "BookCopy_Dim",
+            "references": [
+              "BookCopy_SK"
+            ]
+          },
+          {
+            "fields": [
+              "Borrow_Date_SK"
+            ],
+            "table": "Date_Dim",
+            "references": [
+              "Date_SK"
+            ]
+          }
+        ],
+        "unique": [
+          [
+            "BookCopy_SK",
+            "Borrow_Datetime"
+          ]
+        ]
+      }
+    }
+  },
+  "benchmark": {
+    "source": "CA2_individual_template.docx, embedded SHOW PROFILES screenshot (image11.png)",
+    "engine": "MySQL 8.0.43",
+    "fact_rows": 789952,
+    "replication_factor": 64,
+    "conditions": "Archived single server-side observations; warm buffer pool, one machine, no concurrent load. Not rerun for the website.",
+    "queries": [
+      {
+        "query": "Q5 / Genre popularity",
+        "base_ms": 1234.16825,
+        "aggregate_ms": 0.469
+      },
+      {
+        "query": "Q8 / Late-return rate",
+        "base_ms": 1097.81475,
+        "aggregate_ms": 0.352
+      },
+      {
+        "query": "Q2 / Weekday distribution",
+        "base_ms": 411.0455,
+        "aggregate_ms": 0.36375
+      }
+    ],
+    "storage": {
+      "source": "Report image12.png, DATA_LENGTH / 1024 / 1024, rounded to two decimals; excludes indexes",
+      "fact_data_mib": 46.56,
+      "genre_data_mib": 0.02,
+      "weekday_data_mib": 0.02,
+      "genre_rows": 10,
+      "weekday_rows": 7,
+      "fact_table_rows_estimate": 787384
+    }
+  }
+}
