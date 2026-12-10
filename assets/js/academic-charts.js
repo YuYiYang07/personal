@@ -6,9 +6,12 @@
  * Palette validated with the dataviz validator against #faf9f4: clay #c8653b, blue #356fa8, olive #6b8f3a. */
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
-  const C = { s1: '#c8653b', s2: '#356fa8', s3: '#6b8f3a', ink: '#1d211e', ink2: '#3a4038', muted: '#6a6f64', grid: 'rgba(29,33,30,.1)', axis: 'rgba(29,33,30,.32)', surface: '#faf9f4' };
-  /* Sequential clay ramp, light to dark, for the calendar heatmap. */
-  const RAMP = ['#f3e6db', '#ebcbb4', '#e0a888', '#d0825d', '#b65d35', '#8a3c1c'];
+  /* Colours are CSS variables (site.css), so the charts follow the light/dark theme without redrawing.
+   * Light series: #c8653b, #356fa8, #6b8f3a on #faf9f4. Dark series: #d9774c, #4f95d6, #86a84e on #1c1d1a. Both pass the validator. */
+  const C = { s1: 'var(--s1)', s2: 'var(--s2)', s3: 'var(--s3)', ink: 'var(--ink)', ink2: 'var(--ink-2)', muted: 'var(--muted)', grid: 'var(--grid)', axis: 'var(--axis)', surface: 'var(--card)' };
+  /* Sequential clay ramp for the calendar heatmap: near the surface for few loans, strongest for many. */
+  const RAMP = ['var(--r0)', 'var(--r1)', 'var(--r2)', 'var(--r3)', 'var(--r4)', 'var(--r5)'];
+  const PAINT = new Set(['fill', 'stroke']);
   let uid = 0;
 
   const t = (pair, locale) => Array.isArray(pair) ? pair[locale === 'zh' ? 1 : 0] : pair;
@@ -20,7 +23,12 @@
 
   function svgEl(name, attrs = {}, parent) {
     const node = document.createElementNS(NS, name);
-    for (const [key, value] of Object.entries(attrs)) if (value !== undefined && value !== null) node.setAttribute(key, value);
+    for (const [key, value] of Object.entries(attrs)) {
+      if (value === undefined || value === null) continue;
+      /* var() is not allowed in SVG presentation attributes, so paint goes through style. */
+      if (PAINT.has(key) && String(value).startsWith('var(')) node.style.setProperty(key, value);
+      else node.setAttribute(key, value);
+    }
     if (parent) parent.appendChild(node);
     return node;
   }
