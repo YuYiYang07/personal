@@ -160,7 +160,6 @@
       const row = event.target.closest('.work-row');
       if (!row) return;
       if (img.getAttribute('src') !== row.dataset.preview) img.src = row.dataset.preview;
-      preview.style.setProperty('--tint', row.dataset.tint || '#ddd');
       place(event);
       if (!active) { pos.x = target.x; pos.y = target.y; }
       active = true;

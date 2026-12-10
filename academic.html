@@ -31,6 +31,8 @@
   <script defer src="assets/js/academic-report.js"></script>
   <script defer src="assets/js/academic.js"></script>
   <script defer src="assets/js/academic-next.js"></script>
+  <script defer src="assets/js/academic-hand-data.js"></script>
+  <script defer src="assets/js/academic-hand.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-en="Skip to content" data-zh="跳至正文">Skip to content</a>
@@ -81,8 +83,10 @@
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
       <p class="hero-eyebrow reveal-line"><span data-en="Applied AI &amp; Analytics — Singapore Polytechnic" data-zh="应用人工智能与分析 — 新加坡理工学院">Applied AI &amp; Analytics — Singapore Polytechnic</span></p>
+      <p class="hero-hello"><span class="hand" data-hand="hello, I'm" data-hand-delay="1000"></span></p>
       <h1 class="hero-name" id="hero-title"><span class="reveal-line"><span>Yu Yiyang</span></span></h1>
       <p class="hero-motto reveal-line"><span>Curious by nature.</span></p>
+      <span class="doodle hero-boat" data-doodle="boat" data-hand-delay="1700"></span>
       <div class="hero-inscription" lang="zh-Hans">
         <p aria-label="懿想天开，洋帆启航"><span>懿</span><span>想</span><span>天</span><span>开</span><span class="pause"></span><span>洋</span><span>帆</span><span>启</span><span>航</span></p>
         <span class="seal" aria-hidden="true"><span class="mark"></span></span>
@@ -94,6 +98,7 @@
         <header class="chapter-head">
           <span class="chapter-num">01</span>
           <div class="mask"><h2 id="education-title" data-en="Education." data-zh="教育经历。">Education.</h2></div>
+          <span class="doodle chapter-doodle" data-doodle="book"></span>
         </header>
         <div class="chapter-body">
           <article class="entry edu" data-reveal>
@@ -101,9 +106,29 @@
               <p class="entry-date" data-en="Apr 2025 — Apr 2028" data-zh="2025.04 — 2028.04">Apr 2025 — Apr 2028</p>
               <h3 data-en="Singapore Polytechnic" data-zh="新加坡理工学院">Singapore Polytechnic</h3>
               <p class="entry-sub" data-en="Diploma in Applied AI &amp; Analytics" data-zh="应用人工智能与分析专业">Diploma in Applied AI &amp; Analytics</p>
+              <p class="entry-minor" data-en="Certificate in Embedded AI, IoT &amp; 5G Communications" data-zh="嵌入式 AIoT 与 5G 通信工程辅修证书">Certificate in Embedded AI, IoT &amp; 5G Communications</p>
             </div>
-            <p class="edu-gpa"><span class="edu-gpa-n">3.97</span><span class="edu-gpa-l">cGPA / 4.00</span></p>
+            <p class="edu-gpa"><span class="edu-gpa-n">3.94</span><span class="edu-gpa-l">cGPA / 4.00</span><span class="hand gpa-note" data-hand="so far"></span></p>
           </article>
+          <div class="activities" data-reveal>
+            <p class="activities-head"><span data-en="Activities &amp; societies" data-zh="课外活动与社团">Activities &amp; societies</span><span class="activities-cca" data-en="71 CCA points" data-zh="71 CCA 积分">71 CCA points</span></p>
+            <ul class="activities-list">
+              <li>
+                <h4 data-en="SP Chinese Orchestra" data-zh="新加坡理工华乐团">SP Chinese Orchestra</h4>
+                <p class="activities-role" data-en="Erhu I Principal · Quartermaster" data-zh="二胡首席 · 乐器管理员">Erhu I Principal · Quartermaster</p>
+                <p class="activities-note" data-en="Built the club’s website, keeps track of instruments in spreadsheets designed with EERD and 3NF, and plays some of the solos." data-zh="为乐团做了官网；用 EERD 和 3NF 设计表格管理乐器与资产；担任部分独奏。">Built the club’s website, keeps track of instruments in spreadsheets designed with EERD and 3NF, and plays some of the solos.</p>
+              </li>
+              <li>
+                <h4 data-en="SP Robotics, Innovation &amp; Technology Club" data-zh="新加坡理工机器人与创新科技社">SP Robotics, Innovation &amp; Technology Club</h4>
+                <p class="activities-role" data-en="Competition member · WRO 2025" data-zh="竞赛队员 · WRO 2025">Competition member · WRO 2025</p>
+                <p class="activities-note" data-en="Represented Singapore Polytechnic; the only team to combine computer vision with two communicating controllers." data-zh="代表新加坡理工学院参赛；唯一同时使用计算机视觉与双控制器通信的队伍。">Represented Singapore Polytechnic; the only team to combine computer vision with two communicating controllers.</p>
+              </li>
+              <li>
+                <h4 data-en="School of Computing Open House" data-zh="计算机学院开放日">School of Computing Open House</h4>
+                <p class="activities-role" data-en="Speaker · 2026" data-zh="演讲嘉宾 · 2026">Speaker · 2026</p>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -113,6 +138,7 @@
         <header class="chapter-head">
           <span class="chapter-num">02</span>
           <div class="mask"><h2 id="experience-title" data-en="Experience." data-zh="职业经历。">Experience.</h2></div>
+          <span class="doodle chapter-doodle" data-doodle="arm"></span>
         </header>
         <div class="chapter-body">
           <article class="entry" data-reveal>
@@ -133,16 +159,17 @@
         <header class="chapter-head">
           <span class="chapter-num">03</span>
           <div class="mask"><h2 id="work-title" data-en="Selected work." data-zh="项目选集。">Selected work.</h2></div>
+          <span class="chapter-note"><span class="hand" data-hand="pick one"></span><span class="doodle" data-doodle="arrow"></span></span>
         </header>
         <div class="chapter-body">
           <ol class="work-list">
-            <li data-reveal><a class="work-row" href="#/work/library" data-project="library" data-preview="assets/images/project-library.svg" data-tint="#d4d8c4"><span class="work-num">01</span><span class="work-title" data-en="Library data pipeline" data-zh="图书馆数据工程">Library data pipeline</span><span class="work-cat" data-en="Data engineering" data-zh="数据工程">Data engineering</span></a></li>
-            <li data-reveal><a class="work-row" href="#/work/edge" data-project="edge" data-preview="assets/images/project-edge.svg" data-tint="#c8d4d2"><span class="work-num">02</span><span class="work-title">EV3 × Jetson</span><span class="work-cat" data-en="Robotics" data-zh="机器人">Robotics</span></a></li>
-            <li data-reveal><a class="work-row" href="#/work/spco" data-project="spco" data-preview="assets/images/project-spco.svg" data-tint="#dcd2b8"><span class="work-num">03</span><span class="work-title" data-en="SP Chinese Orchestra" data-zh="新加坡理工华乐团">SP Chinese Orchestra</span><span class="work-cat" data-en="Web design" data-zh="网站设计">Web design</span></a></li>
-            <li data-reveal><a class="work-row" href="#/work/health" data-project="health" data-preview="assets/images/project-health.svg" data-tint="#d8bba9"><span class="work-num">04</span><span class="work-title">GoodFarm</span><span class="work-cat" data-en="Full-stack" data-zh="全栈">Full-stack</span></a></li>
-            <li data-reveal><a class="work-row" href="#/work/flower" data-project="flower" data-preview="assets/reports/flower-notebook-67.png" data-tint="#ffffff"><span class="work-num">05</span><span class="work-title" data-en="Flower classification" data-zh="花卉图像分类">Flower classification</span><span class="work-cat" data-en="Deep learning" data-zh="深度学习">Deep learning</span></a></li>
-            <li data-reveal><a class="work-row" href="#/work/statistics" data-project="statistics" data-preview="assets/reports/statistics-notebook-113.png" data-tint="#ffffff"><span class="work-num">06</span><span class="work-title" data-en="Salary distributions" data-zh="薪资分布">Salary distributions</span><span class="work-cat" data-en="Data analysis" data-zh="数据分析">Data analysis</span></a></li>
-            <li data-reveal><a class="work-row" href="#/work/notes" data-project="notes" data-preview="assets/reports/notes-workflow.svg" data-tint="#f8f6ef"><span class="work-num">07</span><span class="work-title" data-en="Computing notes" data-zh="计算机学习笔记">Computing notes</span><span class="work-cat" data-en="Open knowledge" data-zh="知识分享">Open knowledge</span></a></li>
+            <li data-reveal><a class="work-row" href="#/work/library" data-project="library" data-preview="assets/images/covers/library.webp"><span class="work-num">01</span><span class="work-thumb" aria-hidden="true"><img src="assets/images/covers/library.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><span class="work-title" data-en="Library data pipeline" data-zh="图书馆数据工程">Library data pipeline</span><span class="work-cat" data-en="Data engineering" data-zh="数据工程">Data engineering</span></a></li>
+            <li data-reveal><a class="work-row" href="#/work/edge" data-project="edge" data-preview="assets/images/covers/edge.webp"><span class="work-num">02</span><span class="work-thumb" aria-hidden="true"><img src="assets/images/covers/edge.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><span class="work-title">EV3 × Jetson</span><span class="work-cat" data-en="Robotics" data-zh="机器人">Robotics</span></a></li>
+            <li data-reveal><a class="work-row" href="#/work/spco" data-project="spco" data-preview="assets/images/covers/spco.webp"><span class="work-num">03</span><span class="work-thumb" aria-hidden="true"><img src="assets/images/covers/spco.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><span class="work-title" data-en="SP Chinese Orchestra" data-zh="新加坡理工华乐团">SP Chinese Orchestra</span><span class="work-cat" data-en="Web design" data-zh="网站设计">Web design</span></a></li>
+            <li data-reveal><a class="work-row" href="#/work/health" data-project="health" data-preview="assets/images/covers/health.webp"><span class="work-num">04</span><span class="work-thumb" aria-hidden="true"><img src="assets/images/covers/health.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><span class="work-title">GoodFarm</span><span class="work-cat" data-en="Full-stack" data-zh="全栈">Full-stack</span></a></li>
+            <li data-reveal><a class="work-row" href="#/work/flower" data-project="flower" data-preview="assets/images/covers/flower.webp"><span class="work-num">05</span><span class="work-thumb" aria-hidden="true"><img src="assets/images/covers/flower.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><span class="work-title" data-en="Flower classification" data-zh="花卉图像分类">Flower classification</span><span class="work-cat" data-en="Deep learning" data-zh="深度学习">Deep learning</span></a></li>
+            <li data-reveal><a class="work-row" href="#/work/statistics" data-project="statistics" data-preview="assets/images/covers/statistics.webp"><span class="work-num">06</span><span class="work-thumb" aria-hidden="true"><img src="assets/images/covers/statistics.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><span class="work-title" data-en="Salary distributions" data-zh="薪资分布">Salary distributions</span><span class="work-cat" data-en="Data analysis" data-zh="数据分析">Data analysis</span></a></li>
+            <li data-reveal><a class="work-row" href="#/work/notes" data-project="notes" data-preview="assets/images/covers/notes.webp"><span class="work-num">07</span><span class="work-thumb" aria-hidden="true"><img src="assets/images/covers/notes.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></span><span class="work-title" data-en="Computing notes" data-zh="计算机学习笔记">Computing notes</span><span class="work-cat" data-en="Open knowledge" data-zh="知识分享">Open knowledge</span></a></li>
           </ol>
         </div>
       </div>
@@ -154,6 +181,7 @@
         <header class="chapter-head">
           <span class="chapter-num">04</span>
           <div class="mask"><h2 id="recognition-title" data-en="Recognition." data-zh="荣誉。">Recognition.</h2></div>
+          <span class="doodle chapter-doodle" data-doodle="laurel"></span>
         </header>
         <div class="chapter-body">
           <ol class="awards">
@@ -188,6 +216,7 @@
         <button class="node node-leaf" type="button" data-node="music" data-parent="expression" style="--x:24;--y:70;--mx:83;--my:818"><span data-en="Music" data-zh="音乐">Music</span></button>
         <button class="node node-branch" type="button" data-node="life" data-parent="next" style="--x:20;--y:56;--my:920"><span data-en="Life" data-zh="生命">Life</span></button>
         <button class="node node-leaf" type="button" data-node="spiritual" data-parent="life" style="--x:8;--y:49;--mx:28;--my:1000"><span data-en="Spiritual practice" data-zh="灵修">Spiritual practice</span></button>
+        <span class="hand next-hand" data-hand="to be continued..."></span>
         <button class="node node-leaf" type="button" data-node="movement" data-parent="life" style="--x:9;--y:69;--mx:72;--my:1000"><span data-en="Movement" data-zh="运动">Movement</span></button>
       </div>
 
@@ -201,7 +230,7 @@
           <li><a href="https://www.instagram.com/yuhyyang2007/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
           <li><a href="https://space.bilibili.com/2114156894" target="_blank" rel="noopener noreferrer">Bilibili</a></li>
         </ul>
-        <div class="band-footer-bottom"><span>Yu with you</span><span>© <span data-current-year>2026</span> Yu Yiyang</span></div>
+        <div class="band-footer-bottom"><span class="hand footer-hand" data-hand="Yu with you"></span><span>© <span data-current-year>2026</span> Yu Yiyang</span></div>
       </footer>
     </section>
   </main>

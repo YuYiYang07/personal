@@ -38,7 +38,7 @@
 .r-title{margin-top:16px;font:650 clamp(36px,5.2vw,66px)/1.04 var(--sans);letter-spacing:-.035em;text-wrap:balance;outline:none}
 .r-lead{max-width:36em;margin:24px auto 0;font:400 clamp(19px,1.7vw,22px)/1.55 var(--serif);color:var(--ink-2);text-wrap:pretty}
 :lang(zh-Hans) .r-lead{line-height:1.8}
-.r-art{position:relative;width:min(100% - 2 * var(--gutter),1080px);aspect-ratio:21 / 8;margin:0 auto clamp(48px,6vw,80px);overflow:hidden;border-radius:12px;background:var(--tint)}
+.r-art{position:relative;width:min(100% - 2 * var(--gutter),1080px);aspect-ratio:21 / 9;margin:0 auto clamp(48px,6vw,80px);overflow:hidden;border-radius:12px;background:var(--cover-bg)}
 .r-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 
 /* Grid */
@@ -82,7 +82,7 @@
 .r-figure.is-narrow{max-width:620px}
 .r-frame{position:relative;display:block;width:100%;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--card)}
 .r-frame img{display:block;width:100%;height:auto;filter:var(--img-dim)}
-.r-art img,.r-lightbox-scroll img{filter:var(--img-dim)}
+.r-lightbox-scroll img{filter:var(--img-dim)}
 button.r-frame{cursor:zoom-in;text-align:left}
 .r-zoom-hint{position:absolute;right:12px;bottom:12px;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--tip-bg) 85%,transparent);color:var(--tip-ink);font-size:12.5px;opacity:.88;transition:opacity .2s ease}
 button.r-frame:hover .r-zoom-hint,button.r-frame:focus-visible .r-zoom-hint{opacity:1}

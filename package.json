@@ -8,5 +8,9 @@
   },
   "engines": {
     "node": ">=18"
+  },
+  "devDependencies": {
+    "hersheytext": "^2.0.0",
+    "roughjs": "^4.6.6"
   }
 }

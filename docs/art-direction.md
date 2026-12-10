@@ -27,13 +27,33 @@ Motion is used once per element and never hijacks scrolling. The hero name and m
 
 Series colours were checked with the dataviz palette validator. Light, on `#faf9f4`: clay `#c8653b`, blue `#356fa8`, olive `#6b8f3a`. Dark, on `#1c1d1a`: clay `#d9774c`, blue `#4f95d6`, olive `#86a84e`. All checks pass in both. Charts read these as CSS variables, so they follow the theme without redrawing. Text never takes a series colour. Lines are 2px with ringed end markers and direct labels; bars are at most 24px thick with a 4px rounded data end; gridlines are solid hairlines; every chart has hover values and a data table. The calendar heatmap uses one clay ramp per theme, running from near the surface (few loans) to strongest (many).
 
+## Covers
+
+Seven covers in one hand, drawn by `scripts/draw-covers.mjs` with Rough.js: ink outlines with a slight double stroke, hatching (排线) on shadow sides and cross-hatching for texture, then colour in one of two media.
+
+| Cover | Subject | Colour |
+| --- | --- | --- |
+| library | three stacked books and a database drum | sage and blue watercolor laid over the ink |
+| edge | two-wheeled robot with a camera mast | dusty-blue oil pastel, sand wash |
+| spco | erhu and bow, on a diagonal | ochre and clay watercolor |
+| health | seedling in a clay pot, three drops | clay and green oil pastel |
+| flower | two tulips and a daisy | rose, plum, ochre and sage watercolor |
+| statistics | hand-drawn histogram under a magnifying glass | blue and ochre watercolor |
+| notes | open spiral notebook and a pencil | sand wash, ochre and blue oil pastel |
+
+Watercolor is an SVG filter: displaced organic edge, low-frequency mottling, faint granulation and a darker drying rim. Oil pastel is thick hachure strokes broken up by a paper-tooth mask. Saturation stays low; backgrounds are transparent. Each drawing is fitted to the 1200 × 800 frame by measuring its painted pixels. In the dark theme the page inverts the covers' lightness (keeping hue), so they read as light ink on dark paper.
+
+## Handwriting and doodles
+
+Notes are written in EMS Felix, a single-stroke font (SIL OFL) whose glyphs are pen centrelines, so they can be drawn in writing order rather than faded in. The doodles (boat, book, robotic arm, laurel, arrow) use the same Rough.js hand as the covers and are stroked in the current text colour, so they follow the theme. Everything is drawn once when it scrolls into view.
+
 ## Drawings
 
-The four `project-*.svg` thumbnails are original editorial line drawings on their own tints; the work preview and report headers reuse them. `personal-mark.svg` is a manual vector tracing of the supplied logo, used as the wordmark, the seal and the Next stop root (as a CSS mask so it takes the theme colour).
+`personal-mark.svg` is a manual vector tracing of the supplied logo, used as the wordmark, the seal and the Next stop root (as a CSS mask so it takes the theme colour).
 
 ## References
 
-- Awwwards-recognised portfolios: large confident type, generous margins, a typographic project index with a hover preview, one-time entrance motion, a dark/light switch.
+- Awwwards-recognised portfolios: large confident type, generous margins, a typographic project index with a hover preview, one-time entrance motion, a dark/light switch, hand-drawn line doodles and handwritten margin notes.
 - [Anthropic Newsroom](https://www.anthropic.com/news): report layout (numbered contents, reading column, facts column, current-section bar), chart cards and captions.
 
 The site uses its own artwork and implementation, not reference-site assets or source code.

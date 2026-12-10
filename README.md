@@ -14,9 +14,11 @@
 
 顺序保持原来的设计：首屏 → 教育 → 职业 → 项目 → 荣誉 → 下一站（Next stop）。这一版的原则是少放元素、多留白，排版优先，文字能短就短。
 
-- 首屏只有一行专业、姓名、英文短句，以及右上角竖排的“懿想天开 洋帆启航”和一枚印章。加载时文字从遮罩里升起，竖排的字逐个出现。
+- 首屏只有一行专业、姓名、英文短句，以及右上角竖排的“懿想天开 洋帆启航”和一枚印章。加载时文字从遮罩里升起，竖排的字逐个出现，随后手写的 “hello, I'm” 一笔一笔写出来，右侧画出一只小帆船（呼应“洋帆启航”）。
+- 手写体与线描小画：各章节标题下有极简黑白线描（书、机械臂、月桂枝），绩点旁写着 “so far”，项目旁写着 “pick one”，下一站写着 “to be continued...”，页脚是手写的 “Yu with you”。它们进入视口时按笔画顺序画出，减少动态效果时直接显示。
 - 教育、职业：左边是章节号和衬线标题（滚动时固定在左侧），右边是内容。绩点用大号衬线数字。
-- 项目：七个项目排成一列大字索引。鼠标悬停时，其余几行会变淡，项目插图跟着指针出现；点击打开完整报告。
+- 项目：七个项目排成一列大字索引。鼠标悬停时，其余几行会变淡，项目封面跟着指针出现；手机上每行右侧显示小封面。点击打开完整报告。
+- 项目封面：七张手绘封面（钢笔线条 + 排线，配水彩或油画棒，低饱和度，透明背景），由 `scripts/draw-covers.mjs` 生成。深色模式下封面以“深底浅线”显示。
 - 荣誉：恢复原来的年份大字 + 细线排版，三项荣誉都在，细线进入视口时会从左往右画出。
 - 下一站：恢复原来的关系图，改成暖墨色底，顶部是撕纸边。进入视口时连线从中心向外画开，悬停或点击可以看说明。联系方式放在这一段的底部。
 - 右侧有一列很小的章节索引（01—05），只在宽屏显示。页头往下滚动时收起，往上滚动时出现。
@@ -28,6 +30,16 @@
 - 滚动后顶部出现当前章节条，点击可跳到任意章节；顶部细线显示阅读进度。
 - 图表用 JS 现场绘制自真实数据：折线图从左往右画出（前端有一个点跟着走），环形图转一整圈同时展开，柱状图从基线生长，热力图逐列出现，查询耗时的点沿对数轴滑到目标位置。每张图都能悬停看数值、切换视图、展开数据表，部分可下载原始数据。
 - 宽幅 ERD 可点开原尺寸查看。Escape 依次关闭大图、章节菜单和报告。
+
+### 重新生成插画与手写数据（可选）
+
+```powershell
+npm.cmd install                     # 只装构建工具：roughjs、hersheytext
+node scripts/draw-covers.mjs        # 七张封面；需要 Playwright + Chromium
+node scripts/build-hand.mjs         # 手写字形子集 + 线描小画
+```
+
+手写体是 EMS Felix 单线字体（SIL OFL，许可见 `assets/fonts/EMS-FELIX-LICENSE.txt`）。封面原本想从 Unsplash 找图，但 Unsplash 拦截了这台云端机器的访问，所以全部改为代码手绘。
 
 ### 本地预览
 
@@ -47,20 +59,22 @@ npm.cmd run dev
 - `assets/css/academic-report.css`：报告页与图表样式。
 - `assets/js/academic.js`：语言（`yyy-language`）与主题（`yyy-theme`）切换、页头与章节索引、进场动画、项目悬停预览、报告路由与焦点管理。
 - `assets/js/academic-next.js`：“下一站”关系图的连线、说明浮层和手机竖排布局。
+- `assets/js/academic-hand.js`：把手写短句和线描小画渲染成 SVG，并按笔画顺序画出；数据在 `academic-hand-data.js`（由 `node scripts/build-hand.mjs` 生成）。
+- `assets/images/covers/`：七张项目封面（WebP，1200 × 800，透明背景），由 `node scripts/draw-covers.mjs` 生成。
 - `assets/js/academic-content.js`：项目信息（类别、时间、角色、团队、工具、链接、插图）。
 - `assets/js/academic-reports.js`：七篇双语报告，按段落 / 数字 / 图表 / 图片 / 表格 / 代码块组织。
 - `assets/js/academic-report.js`：报告渲染、目录、当前章节条、大图查看。
 - `assets/js/academic-charts.js`：动画图表（折线、环形、柱状、对数哑铃图、日历热力图）与数字递增。
 - `assets/js/academic-chart-data.js`：由 `node scripts/build-chart-data.mjs` 从 `assets/reports/` 下的 CSV / JSON 生成，请勿手改。
 - `assets/reports/`：项目截图、notebook 原始输出、训练记录、技术示意图。
-- `assets/images/`：Logo、四张项目插图、撕纸边（来自 SPCO 项目）。
+- `assets/images/`：Logo、撕纸边（来自 SPCO 项目）和 `covers/`。
 - `assets/vendor/gsap.min.js`、`assets/fonts/`：本地依赖与字体及许可。
 
 保持原生 HTML / CSS / JS，无构建框架。
 
 ### 内容
 
-保留：新加坡理工学院应用人工智能与分析专业（2025.04 — 2028.04 预计）、cGPA 3.97/4.00、2026 年 3—4 月杭州金扬智能科技实习、三项荣誉（2026 院长荣誉榜、2023 英文配音金奖、2018 语文报杯第十名）、七个项目和“下一站”。更早的学校经历、CCA 积分和附加证书没有放回。实习介绍压缩成两句。
+保留：新加坡理工学院应用人工智能与分析专业（2025.04 — 2028.04 预计）、cGPA 3.94/4.00、嵌入式 AIoT 与 5G 通信工程辅修证书、71 CCA 积分与三项课外活动、2026 年 3—4 月杭州金扬智能科技实习、三项荣誉（2026 院长荣誉榜、2023 英文配音金奖、2018 语文报杯第十名）、七个项目和“下一站”。更早的学校经历没有放回。实习介绍压缩成两句。
 
 图表数字的来源、实验条件和边界见 [report-sources.md](docs/report-sources.md)；视觉方向见 [art-direction.md](docs/art-direction.md)。
 

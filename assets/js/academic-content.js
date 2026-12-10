@@ -11,7 +11,7 @@ window.ACADEMIC_PROJECTS = {
     role: ['Team lead · warehouse design', '团队负责人 · 数据仓库设计'],
     team: ['4 people', '4 人'],
     stack: ['Python', 'Pandas', 'MySQL 8', 'MongoDB', 'AWS EC2'],
-    art: 'assets/images/project-library.svg',
+    art: 'assets/images/covers/library.webp',
     links: []
   },
   edge: {
@@ -22,7 +22,7 @@ window.ACADEMIC_PROJECTS = {
     role: ['Vision training · controller link', '视觉训练 · 控制器通信'],
     team: ['With Haotian and An Jun', '与 Haotian、An Jun 合作'],
     stack: ['Python', 'YOLO', 'Jetson Nano', 'EV3', 'Shell', 'SCP'],
-    art: 'assets/images/project-edge.svg',
+    art: 'assets/images/covers/edge.webp',
     links: [['Source code', '项目源码', 'https://github.com/YuYiYang07/WRO2025_ComputerSC'], ['Project website', '项目网站', 'https://spcomputersc.vercel.app']]
   },
   spco: {
@@ -31,7 +31,7 @@ window.ACADEMIC_PROJECTS = {
     summary: ['An online home for the orchestra I play erhu in.', '为我拉二胡的乐团，做一个线上的家。'],
     role: ['Design & development', '设计与开发'],
     stack: ['HTML', 'CSS', 'JavaScript', 'Three.js', 'GSAP'],
-    art: 'assets/images/project-spco.svg',
+    art: 'assets/images/covers/spco.webp',
     links: [['Visit website', '访问网站', 'https://sgpolyco.vercel.app']]
   },
   health: {
@@ -41,10 +41,11 @@ window.ACADEMIC_PROJECTS = {
     summary: ['Healthy routines as challenges and rewards. The interesting part is what happens when a write fails.', '把健康习惯变成挑战和奖励；更有意思的是写入失败之后发生了什么。'],
     role: ['Full-stack developer', '全栈开发'],
     stack: ['Node.js', 'Express', 'MySQL', 'JWT', 'MVC'],
-    art: 'assets/images/project-health.svg',
+    art: 'assets/images/covers/health.webp',
     links: [['Video demo', '视频演示', 'https://www.youtube.com/watch?v=DEmrnIdOZjw']]
   },
   flower: {
+    art: 'assets/images/covers/flower.webp',
     category: ['Deep learning', '深度学习'],
     title: ['Flower classification CNN', '花卉图像分类 CNN'],
     summary: ['Near-perfect training accuracy was the problem, not the result.', '几乎完美的训练准确率，是问题而不是结果。'],
@@ -52,6 +53,7 @@ window.ACADEMIC_PROJECTS = {
     links: []
   },
   statistics: {
+    art: 'assets/images/covers/statistics.webp',
     category: ['Data analysis', '数据分析'],
     title: ['Reading salary distributions', '读懂薪资分布'],
     summary: ['What job-posting data can show, and what a geographic label cannot explain.', '招聘数据能说明什么，地理标签又解释不了什么。'],
@@ -59,6 +61,7 @@ window.ACADEMIC_PROJECTS = {
     links: []
   },
   notes: {
+    art: 'assets/images/covers/notes.webp',
     category: ['Open knowledge', '知识分享'],
     period: ['Mar 2026 — present', '2026.03 — 至今'],
     title: ['Computing notes', '计算机学习笔记'],

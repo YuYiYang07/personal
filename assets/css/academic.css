@@ -32,6 +32,24 @@
 .js-motion.is-loaded .hero-inscription p span:nth-child(9){transition-delay:1.5s}
 .js-motion.is-loaded .seal{transition-delay:1.75s}
 
+/* ---------- Handwriting and doodles (drawn by academic-hand.js) ---------- */
+.hand,.doodle{display:inline-block;line-height:0}
+.hand svg,.doodle svg{display:block;width:auto;height:100%;overflow:visible}
+.doodle svg{width:100%;height:auto}
+.hand path,.doodle path{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.hero-hello{font-size:clamp(64px,12.6vw,198px);line-height:0;margin:clamp(12px,1.6vw,22px) 0 -.1em 1.72em;color:var(--accent)}
+.hero-hello .hand{height:.34em;transform:rotate(-6deg);transform-origin:0 100%}
+.hero-hello path{stroke-width:2.2}
+.hero-boat{position:absolute;right:clamp(40px,9vw,150px);bottom:clamp(88px,15vh,170px);width:clamp(120px,11.5vw,178px);color:var(--ink-2)}
+.chapter-doodle{display:block;width:clamp(96px,8.6vw,128px);margin-top:clamp(36px,4vw,56px);color:var(--muted)}
+.chapter-note{display:flex;align-items:flex-end;gap:2px;margin-top:clamp(30px,3vw,44px);color:var(--accent)}
+.chapter-note .hand{height:34px;transform:rotate(-4deg)}
+.chapter-note .doodle{width:86px;transform:translateY(16px) rotate(6deg)}
+.gpa-note{height:30px;margin-top:10px;color:var(--accent);transform:rotate(-5deg)}
+.next-hand{position:absolute;right:3%;bottom:-2%;height:40px;color:var(--band-2);transform:rotate(-4deg)}
+.footer-hand{height:24px;color:var(--band-muted);text-transform:none}
+.footer-hand path{stroke-width:1.3}
+
 /* ---------- Chapters ---------- */
 .chapter{padding-top:clamp(120px,15vw,230px)}
 .chapter-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,2vw,32px)}
@@ -50,6 +68,16 @@
 .entry-notes{margin-top:clamp(28px,3vw,40px);padding:0;list-style:none;font:400 16px/1.7 var(--serif);color:var(--muted)}
 .entry-notes li+li{margin-top:6px}
 .edu{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
+.entry-minor{margin-top:6px;font-size:13.5px;color:var(--muted)}
+.activities{margin-top:clamp(72px,8vw,112px)}
+.activities-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:14px;font-size:13px;color:var(--muted)}
+.activities-cca{font-variant-numeric:tabular-nums}
+.activities-list{margin:0;padding:0;list-style:none}
+.activities-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 32px;padding:22px 0;border-top:1px solid var(--line)}
+.activities-list li:last-child{border-bottom:1px solid var(--line)}
+.activities-list h4{font:500 18px/1.35 var(--sans);letter-spacing:-.015em}
+.activities-role{grid-column:1;font-size:13px;color:var(--muted)}
+.activities-note{grid-column:2;grid-row:1 / 3;font:400 15px/1.65 var(--serif);color:var(--ink-2)}
 .edu-gpa{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
 .edu-gpa-n{font:400 clamp(72px,8.4vw,132px)/.82 var(--serif);letter-spacing:-.045em}
 .edu-gpa-l{margin-top:12px;font-size:12px;letter-spacing:.06em;color:var(--muted)}
@@ -66,9 +94,18 @@
   .work-list:hover .work-row:hover,.work-row:focus-visible{opacity:1}
   .work-row:hover .work-title{transform:translateX(14px)}
 }
-.work-preview{position:fixed;left:0;top:0;z-index:30;width:clamp(240px,22vw,340px);aspect-ratio:3 / 2;overflow:hidden;border-radius:6px;background:var(--tint,#ddd);pointer-events:none;opacity:0;transform:translate3d(-999px,-999px,0) scale(.92);transition:opacity .35s ease,scale .45s var(--ease);will-change:transform}
+.work-preview{position:fixed;left:0;top:0;z-index:30;width:clamp(260px,24vw,380px);aspect-ratio:3 / 2;overflow:hidden;border-radius:6px;background:var(--cover-bg);box-shadow:0 18px 40px rgba(0,0,0,.12);pointer-events:none;opacity:0;transform:translate3d(-999px,-999px,0) scale(.92);transition:opacity .35s ease,scale .45s var(--ease);will-change:transform}
 .work-preview.is-on{opacity:1}
-.work-preview img{display:block;width:100%;height:100%;object-fit:cover;filter:var(--img-dim)}
+.work-preview img{display:block;width:100%;height:100%;object-fit:contain}
+.work-thumb{display:none}
+/* Covers are ink on a transparent ground; in the dark theme they print as light ink on dark. */
+:root[data-theme="dark"] .work-preview img,:root[data-theme="dark"] .work-thumb img,:root[data-theme="dark"] .r-art img{filter:invert(.9) hue-rotate(180deg) saturate(.9) brightness(.96)}
+@media (hover:none),(max-width:820px){
+  .work-row{grid-template-columns:30px minmax(0,1fr) 72px}
+  .work-thumb{display:block;grid-column:3;grid-row:1 / 3;align-self:center;width:72px;aspect-ratio:3 / 2;overflow:hidden;border-radius:4px;background:var(--cover-bg)}
+  .work-thumb img{display:block;width:100%;height:100%;object-fit:contain}
+  .work-cat{grid-column:2;text-align:left}
+}
 
 /* ---------- Recognition ---------- */
 .awards{margin:0;padding:0;list-style:none}
@@ -111,7 +148,7 @@
 .next{position:relative;margin-top:clamp(150px,17vw,260px);padding-top:clamp(72px,8vw,120px);background:var(--band);color:var(--band-ink);isolation:isolate}
 .next::before{content:'';position:absolute;left:0;right:0;top:-12px;height:14px;background:url('../images/paper-torn-edge.png') center bottom / 100% 100% no-repeat;pointer-events:none}
 :root[data-theme="dark"] .next::before{opacity:.28}
-.next::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.8'/%3E%3C/svg%3E"),radial-gradient(60% 50% at 50% 46%,rgba(227,154,114,.5),transparent 70%)}
+/* No grain: the band stays a clean, flat ink. */
 .next-map{position:relative;width:min(100% - 2 * var(--gutter),1380px);height:clamp(620px,52vw,780px);margin-inline:auto}
 .next-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .next-lines path{fill:none;stroke:var(--band-ink);stroke-width:1;opacity:.17;transition:stroke .3s ease,opacity .3s ease}
@@ -157,6 +194,7 @@
 
 /* ---------- Smaller screens ---------- */
 @media (max-width:1100px){
+  .chapter-index{display:none}
   .chapter-head{grid-column:1 / 5}
   .chapter-body{grid-column:5 / 13}
 }
@@ -172,6 +210,8 @@
 @media (max-width:820px){
   .chapter{padding-top:clamp(96px,22vw,140px)}
   .chapter-head{position:static;grid-column:1 / -1;margin-bottom:40px}
+  .chapter-doodle{display:none}
+  .chapter-note{margin-top:18px}
   .chapter-body{grid-column:1 / -1}
   .hero-motto{margin-left:0}
 }
@@ -181,9 +221,14 @@
   .hero-inscription{top:28px}
   .hero-inscription p{font-size:15px}
   .edu{flex-direction:column;align-items:flex-start}
+  .activities-list li{grid-template-columns:1fr}
+  .activities-note{grid-column:1;grid-row:auto;margin-top:8px}
   .edu-gpa{align-items:flex-start;text-align:left}
-  .work-row{grid-template-columns:30px minmax(0,1fr);row-gap:4px}
-  .work-cat{grid-column:2;text-align:left}
+  .hero-boat{left:0;right:auto;bottom:auto;top:clamp(96px,20vh,190px);width:108px}
+  .hero-hello{margin-left:.2em}
+  .hero-hello path{stroke-width:1.7}
+  .next-hand{right:auto;left:20px;bottom:-30px;height:32px}
+  .work-row{row-gap:4px}
   .award{grid-template-columns:64px minmax(0,1fr)}
   .award-month{display:none}
   .band-footer{grid-template-columns:1fr}
