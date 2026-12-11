@@ -1,0 +1,76 @@
+/* Personal: the reel (a stack of drawings on paper), its side view with the ages, the speed-up and the room.
+ * Builds on site.css (fonts, tokens, header) and drawer.css (footer). */
+/* Calligraphy for the ages in Chinese: Ma Shan Zheng for the numerals, LXGW WenKai TC for 歲 (both SIL OFL,
+ * subset to these characters). A licensed Zhao Mengfu face can replace them in --brush. */
+@font-face{font-family:'Ma Shan Zheng';src:url('../fonts/ma-shan-zheng-numerals.woff2') format('woff2');font-display:swap}
+@font-face{font-family:'LXGW WenKai TC';src:url('../fonts/lxgw-wenkai-tc-sui.woff2') format('woff2');font-display:swap}
+:root{--brush:'Ma Shan Zheng','LXGW WenKai TC','Kaiti TC','STKaiti',serif;--stage:#e8e3d7;--stage-2:#ded7c7;--leaf:#f0e7d3;--leaf-edge:rgba(110,90,60,.32);--leaf-shadow:rgba(40,30,15,.28);--set:rgba(214,170,96,.55)}
+:root[data-theme="dark"]{--stage:#0c0c0b;--stage-2:#151513;--leaf-edge:rgba(0,0,0,.55);--leaf-shadow:rgba(0,0,0,.6);--set:rgba(236,196,120,.6)}
+
+body.pp{background:var(--stage)}
+.pp .site-header{position:fixed;left:0;right:0;top:0;background:transparent}
+
+/* ---------- the reel ---------- */
+.reel{position:relative}
+.reel-stage{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 52%,var(--stage-2),var(--stage));touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+.reel-stage.is-dragging{cursor:grabbing}
+.stack-scene{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 50%}
+.stack{--w:min(78vw,calc((100dvh - var(--header) - 120px) * 1.5));position:absolute;left:50%;top:calc(50% + var(--header) / 2 - 18px);width:var(--w);height:calc(var(--w) / 1.5);transform-style:preserve-3d;will-change:transform}
+.leaf{position:absolute;inset:0;background:var(--leaf);box-shadow:0 0 0 .6px var(--leaf-edge);transform-origin:50% 50%;will-change:transform}
+.leaf[hidden]{display:none}
+.leaf canvas{display:block;width:100%;height:100%}
+.leaf::after{content:'';position:absolute;inset:0;background:#000;opacity:var(--dim,0);pointer-events:none;transition:opacity .35s ease}
+.leaf.is-front{box-shadow:0 0 0 .6px var(--leaf-edge),0 40px 80px -40px var(--leaf-shadow)}
+.leaf.is-set{box-shadow:0 0 0 .6px var(--leaf-edge),0 0 0 1.5px var(--set)}
+
+.reel-brace{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.age-panel{position:absolute;right:clamp(24px,5vw,88px);top:50%;width:min(30vw,420px);transform:translateY(-44%);opacity:0;pointer-events:none;transition:opacity .45s ease,transform .6s var(--ease)}
+.is-revealed .age-panel{opacity:1;transform:translateY(-50%)}
+.age-years{font:500 12px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.age-num{margin-top:6px;line-height:.9}
+.age-en{font:650 clamp(96px,11vw,176px)/.88 var(--sans);letter-spacing:-.055em}
+.age-zh{display:none;font:400 clamp(84px,9.5vw,150px)/1 var(--brush);letter-spacing:.02em}
+.age-zh .sui{font-family:'LXGW WenKai TC',var(--brush);font-size:.62em;margin-left:.04em}
+html[lang="zh-Hans"] .age-en{display:none}
+html[lang="zh-Hans"] .age-zh{display:inline}
+.age-title{margin-top:clamp(18px,2vw,28px);font:400 15px/1.5 var(--deco);letter-spacing:-.02em;color:var(--ink)}
+.age-text{margin-top:10px;max-width:40ch;font:400 13px/1.8 var(--deco);letter-spacing:-.025em;word-spacing:-.06em;color:var(--ink-2)}
+.age-panel.is-changing{opacity:.15!important;transition-duration:.15s}
+
+.reel-caption{position:absolute;left:var(--gutter);bottom:calc(var(--tab) + 22px);font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.reel-hint{position:absolute;right:var(--gutter);bottom:calc(var(--tab) + 18px);display:flex;gap:18px;align-items:center;font:400 12px/1.4 var(--deco);letter-spacing:-.02em;color:var(--muted);transition:opacity .6s ease}
+.reel-hint button{padding:6px 10px;border:1px solid var(--line-strong);border-radius:999px;background:transparent;font:inherit;color:inherit}
+.reel-hint button:hover{color:var(--ink);border-color:var(--ink)}
+/* the hint fades once the reel is under way, but comes back for keyboard users */
+.reel-hint:focus-within{opacity:1!important}
+
+/* the speed-up into the room */
+.tunnel{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+
+/* ---------- the room ---------- */
+.room{position:relative;height:100vh;height:100dvh;background:#050505;color:#efe9dc;overflow:hidden;scroll-margin-top:calc(-1 * (var(--header) + 24px))}
+.room-stage{position:absolute;inset:0}
+.room-canvas{position:absolute;inset:0;touch-action:pan-y}
+.room-canvas canvas{display:block;width:100%;height:100%}
+.room-hint{position:absolute;left:50%;bottom:calc(var(--tab) + 24px);transform:translateX(-50%);font:400 12px/1.4 var(--deco);letter-spacing:-.02em;color:rgba(239,233,220,.5);white-space:nowrap;transition:opacity .6s ease}
+.room-note{position:absolute;left:0;top:0;width:max-content;max-width:min(300px,70vw);padding:16px 18px 14px;background:#f1e7d3;color:#2b2722;box-shadow:0 18px 40px -18px rgba(0,0,0,.7);transform:translate(-50%,calc(-100% - 18px)) rotate(-1.4deg);transform-origin:50% 100%;pointer-events:none;animation:note-in .35s var(--ease-out)}
+.room-note[hidden]{display:none}
+.room-note-text{font:400 17px/1.45 var(--hand)}
+.room-note-year{margin-top:8px;font:400 13px/1 var(--hand);color:#7a6a58}
+@keyframes note-in{from{opacity:0;transform:translate(-50%,calc(-100% - 6px)) rotate(-1.4deg)}}
+.room-fallback{position:absolute;inset:0;display:grid;place-items:center;color:rgba(239,233,220,.6)}
+
+@media (max-width:700px){
+  .stack{--w:88vw;top:calc(50% - 40px)}
+  .age-panel{left:var(--gutter);right:var(--gutter);top:auto;bottom:calc(var(--tab) + 56px);width:auto;transform:translateY(10px)}
+  .is-revealed .age-panel{transform:none}
+  .age-en{font-size:clamp(56px,16vw,80px)}
+  .age-zh{font-size:clamp(52px,15vw,76px)}
+  .age-title{margin-top:12px;font-size:14px}
+  .age-text{margin-top:6px;font-size:11.5px;line-height:1.65}
+  .reel-hint{left:var(--gutter);right:auto;bottom:calc(var(--tab) + 20px)}
+  .reel-caption{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .age-panel,.leaf::after,.reel-hint{transition:none}
+}

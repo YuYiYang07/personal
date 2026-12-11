@@ -61,6 +61,10 @@ The experience photos sit in one large panel, black on the light page and paper-
 
 `personal-mark.svg` is a manual vector tracing of the supplied logo, used as the wordmark, the seal and the Next stop root (as a CSS mask so it takes the theme colour).
 
+## Personal: the reel and the room
+
+The Personal page is a stack of beige sheets, each a pencil drawing of the same figure seen from behind, always going on toward a small pencil sun: crawling, walking out of a door, riding, driving, sailing, flying. Scrolling swaps the top sheet for the next with no page-turn, like a mutoscope. The drawings are made in code with the globe's pencil (grainy graphite, diagonal hatching, a long shadow thrown toward the viewer) and almost no colour: a little oil pastel on the hair, two dry brush strokes in the sky. Doors and an iris serve as masks between shots. Dragging the stack from right to left swings it into one-point perspective so the sheets' edges show; the current age's sheets are outlined, a pencil brace closes them and points to the age (Inter numerals, or Chinese calligraphy) and its story (OpenDyslexic). After the last sheet the view speeds through paper frames into a dark room with a water floor and one soft top light, where the gifts lie in a pile and can be moved by hand.
+
 ## References
 
 - Awwwards-recognised portfolios: large confident type, generous margins, a typographic project index with a hover preview, one-time entrance motion, a dark/light switch, hand-drawn line doodles and handwritten margin notes.

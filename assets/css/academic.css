@@ -7,8 +7,6 @@
 .hero-name{margin-top:clamp(8px,1vw,16px);font:650 clamp(60px,11vw,176px)/.9 var(--sans);letter-spacing:-.055em}
 .hero-name .reveal-line{display:inline-block;white-space:nowrap}
 .hero-tail{display:inline-block;margin-left:.4em;font:400 clamp(17px,1.7vw,25px)/1.3 var(--deco);letter-spacing:0;color:var(--ink-2);vertical-align:baseline}
-.seal{display:grid;place-items:center;width:30px;height:30px;border-radius:3px;background:var(--seal);color:var(--paper);transform:rotate(-2deg)}
-.seal .mark{width:16px;height:18px}
 
 /* Load-in: the name rises out of a mask; the small lines are written on from left to right. */
 .reveal-line{display:block;overflow:hidden;padding-bottom:.2em;margin-bottom:-.2em}
@@ -234,38 +232,6 @@ html.has-sheet{overflow:hidden}
 .next-note-close{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:none;color:inherit}
 .next-note-close:hover{background:color-mix(in srgb,currentColor 8%,transparent)}
 
-/* ---------- Footer drawer: a tab under a torn-paper edge; pull it up for the footer ---------- */
-.drawer{position:fixed;left:0;right:0;bottom:0;z-index:45;color:var(--drawer-ink);transform:translateY(calc(100% - var(--tab)));transition:transform .7s var(--ease)}
-.drawer.is-open{transform:none}
-.drawer::before{content:'';position:absolute;left:0;right:0;top:-12px;height:14px;background:url('../images/paper-torn-edge.png') center bottom / 100% 100% no-repeat;pointer-events:none}
-.drawer-tab{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:var(--tab);padding:0;border:0;background:var(--drawer-bg);color:var(--drawer-muted);font-size:11px;letter-spacing:.16em;text-transform:uppercase;transition:color .25s ease}
-.drawer-tab:hover{color:var(--drawer-ink)}
-.drawer-chevron{transition:transform .5s var(--ease)}
-.drawer.is-open .drawer-chevron{transform:rotate(180deg)}
-.drawer-panel{max-height:calc(100svh - var(--header) - var(--tab));overflow:auto;padding:clamp(24px,3.5vw,48px) 0 26px;background:var(--drawer-bg)}
-/* Desktop layout after the GoodFarm footer: brand on the left, then pages, then a 4 × 2 grid of social icons. */
-.drawer-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(160px,220px) minmax(220px,260px);gap:28px clamp(32px,5vw,96px);align-items:start;padding-top:clamp(8px,1vw,16px)}
-.drawer-name{display:flex;align-items:center;gap:12px;font:600 19px/1.2 var(--sans);letter-spacing:.02em;color:var(--drawer-ink)}
-.drawer-name .seal{width:22px;height:22px;border-radius:2px}
-.drawer-name .seal .mark{width:12px;height:13px}
-.drawer-desc{margin-top:22px;font-size:15px;line-height:1.7;color:var(--drawer-2)}
-.drawer-hand{font-size:16px;color:var(--drawer-2)}
-.drawer-email{display:inline-block;margin-top:14px;font-size:14.5px;font-weight:500;letter-spacing:.02em;color:var(--drawer-ink);text-decoration:none;overflow-wrap:anywhere;border-bottom:1px solid transparent;transition:border-color .2s ease}
-.drawer-email:hover{border-color:currentColor}
-.drawer-head{margin-bottom:12px;font:500 16px/1.3 var(--sans);color:var(--drawer-ink)}
-.drawer-col{display:flex;flex-direction:column;gap:14px;font-size:15px}
-.drawer-col a{color:var(--drawer-2);text-decoration:none;transition:color .2s ease}
-.drawer-col a:hover{color:var(--drawer-ink)}
-.drawer-col .nav-soon{color:var(--drawer-muted)}
-.social-grid{display:grid;grid-template-columns:repeat(4,40px);gap:14px 22px;margin:0;padding:0;list-style:none}
-.social{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;color:var(--drawer-2);transition:color .2s ease,background-color .2s ease}
-.social svg{fill:currentColor}
-a.social:hover{color:var(--drawer-ink);background:color-mix(in srgb,var(--drawer-ink) 10%,transparent)}
-.social.is-empty{opacity:.35;cursor:default}
-.drawer-bottom{grid-column:1 / -1;display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:20px;padding-top:22px;border-top:1px solid var(--drawer-line);font-size:12px;color:var(--drawer-muted)}
-.drawer-org{display:flex;align-items:center;gap:14px;font-size:12.5px;letter-spacing:.1em}
-.drawer-org strong{font-weight:600;color:var(--drawer-2)}
-.drawer-meta{text-align:right}
 
 /* ---------- Smaller screens ---------- */
 @media (max-width:1100px){
@@ -289,9 +255,6 @@ a.social:hover{color:var(--drawer-ink);background:color-mix(in srgb,var(--drawer
   .chapter-exp .exp-list{grid-column:1 / -1;grid-row:2;margin-top:0}
   .exp-panel{grid-column:1 / -1;grid-row:3;margin:40px calc(var(--gutter) * -1) 0 0}
   .exp-grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(56px,16vw,96px)}
-  /* Phones: brand first, then pages and the icon row side by side, the address bar last. */
-  .drawer-grid{grid-template-columns:1fr auto;gap:28px 24px}
-  .drawer-brand{grid-column:1 / -1}
   .chapter-head{position:static;grid-column:1 / -1;margin-bottom:40px}
   .chapter-doodle{display:none}
   .chapter-note{margin-top:18px}
@@ -304,14 +267,6 @@ a.social:hover{color:var(--drawer-ink);background:color-mix(in srgb,var(--drawer
   .edu{grid-template-columns:1fr;row-gap:28px}
   .edu-score{flex-direction:row;align-items:baseline;justify-content:flex-start;gap:14px;text-align:left}
   .next-hand{right:auto;left:20px;bottom:-30px;font-size:22px}
-  .drawer-grid{grid-template-columns:1fr}
-  .drawer-col:not(.drawer-social){flex-direction:row;flex-wrap:wrap;gap:10px 22px}
-  .drawer-col:not(.drawer-social) .drawer-head{width:100%;margin-bottom:0}
-  .social-grid{grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;width:100%}
-  .social{width:100%;aspect-ratio:1;height:auto}
-  .drawer-bottom{flex-direction:column;align-items:flex-start;gap:8px}
-  .drawer-org{flex-wrap:wrap;gap:2px 10px;font-size:11px;letter-spacing:.08em}
-  .drawer-meta{text-align:left}
   .work-row{row-gap:4px}
   .award{grid-template-columns:64px minmax(0,1fr)}
   .award-month{display:none}
