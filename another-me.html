@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3f1ea">
+  <meta name="description" content="Dear Yu (Yu我对话): write a letter to Yu Yiyang's fine-tuned model and get a letter back.">
+  <link rel="canonical" href="https://yuyiyang.me/another-me.html">
+  <title>Dear Yu — another_me</title>
+  <script>
+    /* Choose the theme before the first paint: saved choice, else the system setting. */
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem('yyy-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', theme);
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#121311' : '#f3f1ea');
+    })();
+  </script>
+  <link rel="icon" href="assets/images/personal-mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/another-me.css">
+  <script defer src="assets/js/another-me-plane.js"></script>
+  <script defer src="assets/js/another-me-ripple.js"></script>
+  <script defer src="assets/js/another-me.js"></script>
+</head>
+<body class="am">
+  <a class="skip-link" href="#main" data-en="Skip to content" data-zh="跳至正文">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="academic.html" aria-label="Yu Yiyang — Academic"><span class="mark" aria-hidden="true"></span><span>yiyang<span class="wordmark-dot">.</span></span></a>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="Main" data-en-aria="Main" data-zh-aria="主导航">
+          <a href="academic.html" data-en="Academic" data-zh="学业">Academic</a>
+          <a href="about.html" data-en="Personal" data-zh="个人">Personal</a>
+          <a href="another-me.html" aria-current="page">another_me</a>
+        </nav>
+        <div class="header-tools">
+          <button class="language-toggle" type="button" aria-label="切换到中文" data-language-toggle><span lang="en" data-language="en" class="is-active">En</span><span aria-hidden="true">/</span><span lang="zh-Hans" data-language="zh">中</span></button>
+          <button class="theme-toggle" type="button" aria-label="Switch to dark theme" data-theme-toggle><svg class="theme-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><circle cx="10" cy="10" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5z" fill="currentColor"/></svg></button>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu"><span></span><span></span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menu" data-en-aria="Menu" data-zh-aria="菜单" hidden>
+    <div class="mobile-nav-group">
+      <p class="mobile-nav-label" data-en="Pages" data-zh="页面">Pages</p>
+      <a href="academic.html" data-en="Academic" data-zh="学业">Academic</a>
+      <a href="about.html" data-en="Personal" data-zh="个人">Personal</a>
+      <a href="another-me.html" aria-current="page">another_me</a>
+    </div>
+  </nav>
+
+  <!-- Background: small ASCII characters ripple like water where the pointer passes (another-me-ripple.js). -->
+  <canvas class="ripple" aria-hidden="true"></canvas>
+
+  <main class="stage" id="main">
+    <div class="stage-inner">
+      <h1 class="stage-name"><span>Dear Yu</span><span class="stage-name-sep" aria-hidden="true">·</span><span lang="zh-Hans">Yu我对话</span></h1>
+      <!-- The typed lines are listed at the top of another-me.js (LINES). -->
+      <p class="typer" aria-hidden="true"><span class="typer-line"><span class="typer-text"></span><span class="typer-cursor"></span></span></p>
+      <p class="visually-hidden" data-en="Write a letter to Yu Yiyang's model, and read its letters back in your inbox." data-zh="给 Yu 写一封信，回信会出现在收件箱里。">Write a letter to Yu Yiyang's model, and read its letters back in your inbox.</p>
+      <div class="stage-actions">
+        <button class="am-btn" type="button" data-open="inbox" aria-controls="inbox" aria-expanded="false">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><rect x="2.75" y="4.25" width="14.5" height="11.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.2 5l6.8 5.6L16.8 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          <span data-en="Inbox" data-zh="收件箱">Inbox</span>
+          <span class="unread-dot" hidden></span>
+        </button>
+        <button class="am-btn am-btn-ink" type="button" data-open="draft" aria-controls="draft" aria-expanded="false">
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M13.6 3.4l3 3L7.2 15.8l-3.9.9.9-3.9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M11.8 5.2l3 3" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+          <span data-en="Draft a new letter" data-zh="写一封新信">Draft a new letter</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Sheets rise to half the screen; scrolling down (or dragging up) opens them to the full page. -->
+  <section class="sheet" id="inbox" data-state="closed" role="dialog" aria-labelledby="inbox-title" hidden>
+    <div class="sheet-paper">
+      <button class="sheet-grip" type="button" aria-label="Expand" data-grip><span></span></button>
+      <header class="sheet-bar">
+        <div class="sheet-bar-left">
+          <h2 class="sheet-title" id="inbox-title" data-en="Inbox" data-zh="收件箱">Inbox</h2>
+          <span class="note inbox-count"></span>
+        </div>
+        <div class="sheet-bar-right">
+          <button class="icon-btn" type="button" data-close aria-label="Close" data-en-aria="Close" data-zh-aria="关闭"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+        </div>
+      </header>
+      <div class="sheet-scroll">
+        <div class="sheet-col">
+          <ol class="inbox-list"></ol>
+          <div class="inbox-empty">
+            <p class="inbox-empty-title" data-en="No letters yet." data-zh="还没有信。">No letters yet.</p>
+            <p class="note" data-en="Letters you send, and the replies, stay here until you refresh or close this tab." data-zh="你寄出的信和回信会留在这里，刷新或关闭页面后就会清空。">Letters you send, and the replies, stay here until you refresh or close this tab.</p>
+            <button class="am-btn" type="button" data-open="draft" data-en="Draft a new letter" data-zh="写一封新信">Draft a new letter</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet sheet-letter" id="letter" data-state="closed" role="dialog" aria-labelledby="letter-title" hidden>
+    <div class="sheet-paper">
+      <button class="sheet-grip" type="button" aria-label="Expand" data-grip><span></span></button>
+      <header class="sheet-bar">
+        <div class="sheet-bar-left">
+          <button class="text-btn" type="button" data-close>
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M12 4l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span data-en="Inbox" data-zh="收件箱">Inbox</span>
+          </button>
+        </div>
+      </header>
+      <div class="sheet-scroll">
+        <article class="sheet-col letter-view">
+          <p class="note letter-meta letter-meta-sent"></p>
+          <h2 class="letter-title" id="letter-title"></h2>
+          <div class="letter-body letter-mine"></div>
+          <div class="letter-divider" aria-hidden="true"><span></span></div>
+          <p class="note letter-meta letter-meta-reply"></p>
+          <div class="letter-body letter-reply"></div>
+          <div class="letter-actions">
+            <button class="am-btn" type="button" data-write-back>
+              <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M13.6 3.4l3 3L7.2 15.8l-3.9.9.9-3.9z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+              <span data-en="Write back" data-zh="回一封信">Write back</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sheet sheet-draft" id="draft" data-state="closed" role="dialog" aria-labelledby="draft-label" hidden>
+    <div class="sheet-paper">
+      <button class="sheet-grip" type="button" aria-label="Expand" data-grip><span></span></button>
+      <header class="sheet-bar">
+        <div class="sheet-bar-left">
+          <button class="icon-btn" type="button" data-close aria-label="Close" data-en-aria="Close" data-zh-aria="关闭"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+          <span class="note" id="draft-label" data-en="Draft · kept until you refresh" data-zh="草稿 · 刷新前都会保留">Draft · kept until you refresh</span>
+        </div>
+        <div class="sheet-bar-right">
+          <button class="send-btn" type="button" data-send>
+            <span data-en="Send" data-zh="寄出">Send</span>
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M17.5 2.5L2.5 8.6l6.2 2.7 2.7 6.2z M17.5 2.5l-8.8 8.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </header>
+      <div class="sheet-scroll">
+        <div class="sheet-col draft-page">
+          <p class="note draft-to"></p>
+          <div class="draft-title" contenteditable="plaintext-only" role="textbox" aria-label="Title" data-en-aria="Title" data-zh-aria="标题" data-placeholder="Untitled" data-en-placeholder="Untitled" data-zh-placeholder="无题" spellcheck="false"></div>
+          <div class="draft-body" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Letter" data-en-aria="Letter" data-zh-aria="信的正文" data-placeholder="Dear Yu, …" data-en-placeholder="Dear Yu, …" data-zh-placeholder="见字如面，…"></div>
+          <p class="note draft-hint" data-en="Select text to format it. Shortcuts: ⌘/Ctrl + B, I, U · “- ” list · “&gt; ” quote · “# ” heading · ⌘/Ctrl + Enter to send." data-zh="选中文字即可设置格式。快捷键：⌘/Ctrl + B、I、U · “- ” 列表 · “&gt; ” 引用 · “# ” 标题 · ⌘/Ctrl + Enter 寄出。">Select text to format it. Shortcuts: ⌘/Ctrl + B, I, U · “- ” list · “&gt; ” quote · “# ” heading · ⌘/Ctrl + Enter to send.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Formatting bubble: appears over selected text in the letter, like Notion. -->
+  <div class="format-bar" role="toolbar" aria-label="Format" data-en-aria="Format" data-zh-aria="格式" hidden>
+    <button type="button" data-cmd="bold" aria-label="Bold" data-en-aria="Bold" data-zh-aria="加粗"><b>B</b></button>
+    <button type="button" data-cmd="italic" aria-label="Italic" data-en-aria="Italic" data-zh-aria="斜体"><i>I</i></button>
+    <button type="button" data-cmd="underline" aria-label="Underline" data-en-aria="Underline" data-zh-aria="下划线"><u>U</u></button>
+    <button type="button" data-cmd="strikeThrough" aria-label="Strikethrough" data-en-aria="Strikethrough" data-zh-aria="删除线"><s>S</s></button>
+    <span class="format-sep" aria-hidden="true"></span>
+    <button type="button" data-block="h2" aria-label="Heading" data-en-aria="Heading" data-zh-aria="标题">H</button>
+    <button type="button" data-cmd="insertUnorderedList" aria-label="Bulleted list" data-en-aria="Bulleted list" data-zh-aria="项目符号列表"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="10" r="1.2" fill="currentColor"/><circle cx="4.5" cy="14" r="1.2" fill="currentColor"/><path d="M8 6h9M8 10h9M8 14h9" stroke="currentColor" stroke-width="1.4"/></svg></button>
+    <button type="button" data-cmd="insertOrderedList" aria-label="Numbered list" data-en-aria="Numbered list" data-zh-aria="编号列表"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><text x="2" y="8" font-size="6" fill="currentColor" font-family="Inter,sans-serif">1</text><text x="2" y="16" font-size="6" fill="currentColor" font-family="Inter,sans-serif">2</text><path d="M8 6h9M8 14h9" stroke="currentColor" stroke-width="1.4"/></svg></button>
+    <button type="button" data-block="blockquote" aria-label="Quote" data-en-aria="Quote" data-zh-aria="引用"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M4 4v12" stroke="currentColor" stroke-width="2"/><path d="M8 7h9M8 10.5h9M8 14h6" stroke="currentColor" stroke-width="1.4"/></svg></button>
+  </div>
+
+  <!-- The send animation draws a paper plane here and flies it off the page. -->
+  <div class="flight" aria-hidden="true"></div>
+  <p class="visually-hidden" aria-live="polite" data-live></p>
+</body>
+</html>

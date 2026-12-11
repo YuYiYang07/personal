@@ -1,0 +1,153 @@
+/* another_me · Dear Yu (Yu我对话). Builds on site.css (fonts, tokens, header).
+ * Type roles: titles Inter, the reader's letter Segoe Print (Patrick Hand fallback), Yu's reply Lora,
+ * notes OpenDyslexic. */
+:root{--dot:#d63a24;--sheet:var(--card);--scrim:rgba(20,20,18,.16)}
+:root[data-theme="dark"]{--dot:#ff6a50;--scrim:rgba(0,0,0,.4)}
+
+body.am{height:100dvh;padding-bottom:0;overflow:hidden}
+.am .site-header{position:fixed;left:0;right:0;top:0;background:transparent}
+.am .site-nav a[aria-current="page"]{opacity:1}
+/* OpenDyslexic is set wide by design; small sizes are tracked in a little. */
+.note{font:400 12.5px/1.6 var(--deco);letter-spacing:-.035em;word-spacing:-.08em;color:var(--muted)}
+
+/* ---------- ASCII water ---------- */
+.ripple{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ---------- Stage: name, typed greeting, two buttons ---------- */
+.stage{position:fixed;inset:0;z-index:1;display:grid;place-items:center;padding:var(--header) var(--gutter) 0;touch-action:pinch-zoom}
+.stage-inner{display:flex;flex-direction:column;align-items:center;width:100%;text-align:center;transition:transform .75s var(--ease),opacity .5s ease}
+html[data-sheet="half"] .stage-inner{transform:translateY(-25dvh) scale(.88)}
+html[data-sheet="full"] .stage-inner{transform:translateY(-25dvh) scale(.88);opacity:0}
+.stage-name{display:flex;align-items:baseline;gap:.6em;font:400 clamp(13px,1.1vw,15px)/1.4 var(--deco);letter-spacing:-.02em;color:var(--muted)}
+.stage-name-sep{opacity:.6}
+.typer{display:grid;align-items:center;width:100%;min-height:1.2em;margin-top:clamp(14px,1.6vw,24px);font:600 clamp(36px,6.2vw,88px)/1.12 var(--sans);letter-spacing:-.045em;white-space:pre-wrap;overflow-wrap:anywhere}
+/* A terminal block cursor: solid while typing, blinking while it waits. */
+.typer-cursor{display:inline-block;width:.48em;height:.86em;margin-left:.06em;vertical-align:-.08em;background:currentColor;animation:am-blink 1.06s steps(1) infinite}
+.typer.is-typing .typer-cursor{animation:none}
+@keyframes am-blink{50%{opacity:0}}
+.stage-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(30px,3.6vw,52px)}
+
+.am-btn{position:relative;display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 20px;border:1px solid var(--line-strong);border-radius:999px;background:color-mix(in srgb,var(--paper) 78%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);font:500 15px/1 var(--sans);letter-spacing:-.01em;color:var(--ink);transition:border-color .2s ease,background-color .2s ease,transform .2s var(--ease)}
+.am-btn:hover{border-color:var(--ink)}
+.am-btn:active{transform:scale(.97)}
+.am-btn svg{flex:none}
+.am-btn-ink{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.am-btn-ink:hover{background:color-mix(in srgb,var(--ink) 86%,var(--paper))}
+.am-btn[aria-expanded="true"]:not(.am-btn-ink){border-color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,var(--paper))}
+/* The red dot: a reply is waiting. */
+.unread-dot{position:absolute;top:-1px;right:-1px;width:11px;height:11px;border-radius:50%;background:var(--dot);box-shadow:0 0 0 2.5px var(--paper)}
+.unread-dot[hidden]{display:none}
+.unread-dot.is-new{animation:am-pop .5s var(--ease-out)}
+.unread-dot.is-new::after{content:'';position:absolute;inset:0;border-radius:50%;background:var(--dot);animation:am-ping 1.2s .2s ease-out 2}
+@keyframes am-pop{0%{transform:scale(0)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+@keyframes am-ping{from{transform:scale(1);opacity:.6}to{transform:scale(3.2);opacity:0}}
+
+/* ---------- Sheets: closed → half → full ---------- */
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:60;height:100dvh;transform:translateY(100%);transition:transform .75s var(--ease);pointer-events:none}
+.sheet[hidden]{display:none}
+.sheet[data-state="half"]{transform:translateY(50%);pointer-events:auto}
+.sheet[data-state="full"]{transform:none;pointer-events:auto}
+.sheet-letter{z-index:61}
+/* After sending, the letter closes like a drawer pushed shut. */
+.sheet.is-drawer{transition:transform 1s cubic-bezier(.7,0,.3,1)}
+.sheet-paper{position:relative;display:flex;flex-direction:column;height:100%;border-radius:22px 22px 0 0;background:var(--sheet);box-shadow:0 -1px 0 var(--line),0 -24px 60px -40px rgba(0,0,0,.2);transition:border-radius .5s var(--ease)}
+.sheet[data-state="full"] .sheet-paper{border-radius:0}
+.sheet-paper::after{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--scrim);opacity:0;pointer-events:none;transition:opacity .5s ease}
+.sheet.is-under .sheet-paper::after{opacity:1}
+.sheet-grip{display:block;flex:none;width:72px;height:22px;margin:0 auto;padding:0;border:0;background:transparent;cursor:grab}
+.sheet-grip span{display:block;width:38px;height:4px;margin:10px auto 0;border-radius:4px;background:var(--line-strong);transition:background-color .2s ease}
+.sheet-grip:hover span{background:var(--muted)}
+.sheet-bar{display:flex;flex:none;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:0 var(--gutter) 10px}
+.sheet-bar-left,.sheet-bar-right{display:flex;align-items:center;gap:12px;min-width:0}
+.sheet-title{font:600 20px/1.2 var(--sans);letter-spacing:-.02em;outline:none}
+.sheet-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:10px var(--gutter) 140px;scrollbar-gutter:stable}
+.sheet[data-state="half"] .sheet-scroll,.sheet.is-held .sheet-scroll{overflow:hidden}
+.sheet-col{max-width:720px;margin:0 auto;transition:opacity .45s ease,transform .6s var(--ease)}
+.sheet.is-sending .sheet-col{opacity:.1;transform:scale(.985) translateY(8px)}
+.icon-btn{display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--ink);transition:background-color .2s ease}
+.icon-btn:hover,.text-btn:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.text-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 8px;border:0;border-radius:999px;background:transparent;font:500 14px/1 var(--sans);color:var(--ink);transition:background-color .2s ease}
+
+/* ---------- Inbox ---------- */
+.inbox-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.inbox-list[hidden],.inbox-empty[hidden]{display:none}
+.letter-row{display:grid;grid-template-columns:12px 118px minmax(0,1fr) auto;align-items:baseline;gap:18px;width:100%;padding:20px 8px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);text-align:left;transition:background-color .2s ease}
+.letter-row:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.row-dot{width:7px;height:7px;border-radius:50%;align-self:center}
+.is-unread .row-dot{background:var(--dot)}
+.row-date{font:400 12px/1.5 var(--deco);letter-spacing:-.035em;color:var(--muted);white-space:nowrap}
+.row-main{display:flex;flex-direction:column;gap:3px;min-width:0}
+.row-title{font:500 16px/1.35 var(--sans);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.is-unread .row-title{font-weight:650}
+.row-excerpt{font-size:14px;line-height:1.5;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-status{font-size:12px;color:var(--muted);white-space:nowrap}
+.is-unread .row-status{color:var(--dot)}
+.inbox-empty{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:clamp(20px,4vw,48px) 0}
+.inbox-empty-title{font:600 clamp(26px,3vw,36px)/1.15 var(--sans);letter-spacing:-.03em}
+.inbox-empty .am-btn{margin-top:14px}
+
+/* ---------- A letter and its reply ---------- */
+.letter-view{padding-top:clamp(8px,2vw,24px)}
+.letter-title{margin:10px 0 clamp(24px,3vw,36px);font:600 clamp(30px,3.6vw,46px)/1.12 var(--sans);letter-spacing:-.035em;overflow-wrap:anywhere}
+.letter-body{overflow-wrap:anywhere}
+.letter-body>*+*{margin-top:.85em}
+.letter-body ul,.letter-body ol{padding-left:1.3em}
+.letter-body blockquote{margin-left:0;padding-left:1em;border-left:2px solid var(--line-strong);color:var(--ink-2)}
+.letter-body h3{font:600 1.15em/1.3 var(--sans);letter-spacing:-.02em}
+.letter-mine{font:400 clamp(18px,1.55vw,21px)/1.85 var(--hand)}
+.letter-meta-reply{margin-bottom:18px}
+.letter-reply{font:400 clamp(17px,1.4vw,19px)/1.8 var(--serif);color:var(--ink)}
+.reply-closing{margin-top:1.6em!important}
+.reply-sign{margin-top:.2em!important;font-style:italic;font-size:1.15em}
+.letter-divider{position:relative;margin:clamp(44px,5vw,72px) 0 clamp(24px,3vw,36px);border-top:1px dashed var(--line-strong)}
+.letter-divider span{position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--seal);box-shadow:0 0 0 5px var(--sheet)}
+.letter-actions{margin-top:clamp(40px,5vw,64px)}
+
+/* ---------- The letter editor (Notion-like page) ---------- */
+.draft-page{padding-top:clamp(8px,2.4vw,32px)}
+.draft-title,.draft-body{position:relative;outline:none;overflow-wrap:anywhere}
+.draft-title{margin-top:10px;font:700 clamp(32px,4vw,50px)/1.15 var(--sans);letter-spacing:-.04em}
+.draft-body{min-height:38vh;margin-top:clamp(18px,2.4vw,28px);font:400 clamp(18px,1.55vw,21px)/1.85 var(--hand);caret-color:var(--accent)}
+.draft-body>*+*{margin-top:.6em}
+.draft-body ul,.draft-body ol{padding-left:1.3em}
+.draft-body blockquote{margin:0;padding-left:1em;border-left:2px solid var(--line-strong);color:var(--ink-2)}
+.draft-body h2{font:600 1.3em/1.3 var(--sans);letter-spacing:-.02em}
+.draft-title.is-empty::before,.draft-body.is-empty::before{content:attr(data-placeholder);position:absolute;left:0;top:0;color:var(--muted);opacity:.55;pointer-events:none}
+.draft-hint{margin-top:clamp(36px,4vw,56px);max-width:52ch}
+.send-btn{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 16px 0 18px;border:0;border-radius:999px;background:var(--ink);color:var(--paper);font:500 14px/1 var(--sans);transition:background-color .2s ease,transform .2s var(--ease)}
+.send-btn:hover{background:color-mix(in srgb,var(--ink) 86%,var(--paper))}
+.send-btn:active{transform:scale(.96)}
+.send-btn.is-shaking{animation:am-shake .45s ease}
+@keyframes am-shake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+
+.format-bar{position:fixed;left:0;top:0;z-index:70;display:flex;align-items:center;gap:2px;padding:4px;border-radius:10px;background:var(--tip-bg);color:var(--tip-ink);box-shadow:0 12px 30px -12px rgba(0,0,0,.45)}
+.format-bar[hidden]{display:none}
+.format-bar button{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:7px;background:transparent;color:inherit;font:500 15px/1 var(--sans)}
+.format-bar button:hover{background:color-mix(in srgb,var(--tip-ink) 12%,transparent)}
+.format-bar button[aria-pressed="true"]{background:color-mix(in srgb,var(--tip-ink) 22%,transparent)}
+.format-bar b{font-weight:800}
+.format-sep{width:1px;height:18px;margin:0 4px;background:color-mix(in srgb,var(--tip-ink) 25%,transparent)}
+
+/* ---------- Send: the paper plane ---------- */
+.flight{position:fixed;inset:0;z-index:80;pointer-events:none;color:var(--ink)}
+.flight-trail{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.flight-trail .trail{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-dasharray:1 9;opacity:.55}
+.plane{position:absolute;left:0;top:0;width:112px;height:84px;transform-origin:50% 50%;will-change:transform}
+.plane svg{display:block;width:100%;height:100%;overflow:visible}
+.plane path{fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+
+@media (max-width:600px){
+  .typer{min-height:2.3em;font-size:clamp(30px,9vw,44px)}
+  .am-btn{height:44px;padding:0 16px;font-size:14px}
+  .sheet-bar{padding:0 18px 8px}
+  .sheet-scroll{padding:6px 18px 120px}
+  .letter-row{grid-template-columns:10px minmax(0,1fr) auto;grid-template-areas:'dot date status' 'dot main main';gap:4px 12px;padding:16px 4px}
+  .row-dot{grid-area:dot;align-self:start;margin-top:6px}
+  .row-date{grid-area:date}
+  .row-status{grid-area:status;text-align:right}
+  .row-main{grid-area:main}
+}
+@media (prefers-reduced-motion:reduce){
+  .stage-inner,.sheet,.sheet-col,.sheet-paper{transition:none}
+  .typer-cursor{animation:none}
+}
