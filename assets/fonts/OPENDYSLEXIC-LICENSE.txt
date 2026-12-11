@@ -1,13 +1,9 @@
-EMS Felix (single-stroke handwriting). Created by Sheldon B. Michaels; SVG font conversion by Windell H. Oskay;
-a derivative of Felipa, designed by Fontstage (https://fonts.google.com/specimen/Felipa).
-Distributed in the hersheytext package (https://github.com/techninja/hersheytext).
-
-This site embeds a subset of its glyph outlines in assets/js/academic-hand-data.js.
-
+Copyright (c) 2019-07-29, Abbie Gonzalez (https://abbiecod.es|support@abbiecod.es),
+with Reserved Font Name OpenDyslexic.
+Copyright (c) 12/2012 - 2019
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
 http://scripts.sil.org/OFL
-
 
 
 -----------------------------------------------------------

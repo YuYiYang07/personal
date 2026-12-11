@@ -33,6 +33,8 @@
   <script defer src="assets/js/academic-next.js"></script>
   <script defer src="assets/js/academic-hand-data.js"></script>
   <script defer src="assets/js/academic-hand.js"></script>
+  <script defer src="assets/js/academic-globe-data.js"></script>
+  <script defer src="assets/js/academic-globe.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-en="Skip to content" data-zh="跳至正文">Skip to content</a>
@@ -82,14 +84,8 @@
 
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">
-      <p class="hero-eyebrow reveal-line"><span data-en="Applied AI &amp; Analytics — Singapore Polytechnic" data-zh="应用人工智能与分析 — 新加坡理工学院">Applied AI &amp; Analytics — Singapore Polytechnic</span></p>
-      <p class="hero-hello"><span class="hand" data-hand="hello, I'm" data-hand-delay="1000"></span></p>
-      <h1 class="hero-name" id="hero-title"><span class="reveal-line"><span>Yu Yiyang</span></span></h1>
-      <span class="doodle hero-boat" data-doodle="boat" data-hand-delay="1700"></span>
-      <div class="hero-inscription" lang="zh-Hans">
-        <p aria-label="懿想天开，洋帆启航"><span>懿</span><span>想</span><span>天</span><span>开</span><span class="pause"></span><span>洋</span><span>帆</span><span>启</span><span>航</span></p>
-        <span class="seal" aria-hidden="true"><span class="mark"></span></span>
-      </div>
+      <p class="hero-hello reveal-type"><span data-en="Hello, here is" data-zh="你好，这里是">Hello, here is</span></p>
+      <h1 class="hero-name" id="hero-title"><span class="reveal-line"><span>Yu YiYang</span></span> <span class="hero-tail reveal-type"><span data-en="in detail." data-zh="的详细介绍。">in detail.</span></span></h1>
     </section>
 
     <section class="chapter" id="education" aria-labelledby="education-title">
@@ -97,8 +93,8 @@
         <header class="chapter-head">
           <span class="chapter-num">01</span>
           <div class="mask"><h2 id="education-title" data-en="Education." data-zh="教育经历。">Education.</h2></div>
-          <span class="doodle chapter-doodle" data-doodle="book"></span>
         </header>
+        <div class="globe-slot" aria-hidden="true"></div>
         <div class="chapter-body">
           <article class="entry edu" data-reveal>
             <div>
@@ -107,7 +103,7 @@
               <p class="entry-sub" data-en="Diploma in Applied AI &amp; Analytics" data-zh="应用人工智能与分析专业">Diploma in Applied AI &amp; Analytics</p>
               <p class="entry-minor" data-en="Certificate in Embedded AI, IoT &amp; 5G Communications" data-zh="嵌入式 AIoT 与 5G 通信工程辅修证书">Certificate in Embedded AI, IoT &amp; 5G Communications</p>
             </div>
-            <p class="edu-gpa"><span class="edu-gpa-n">3.94</span><span class="edu-gpa-l">cGPA / 4.00</span><span class="hand gpa-note" data-hand="so far"></span></p>
+            <p class="edu-gpa"><span class="edu-gpa-n">3.94</span><span class="edu-gpa-l">cGPA / 4.00</span><span class="hand gpa-note" aria-hidden="true">so far</span></p>
           </article>
           <div class="activities" data-reveal>
             <p class="activities-head"><span data-en="Activities &amp; societies" data-zh="课外活动与社团">Activities &amp; societies</span><span class="activities-cca" data-en="71 CCA points" data-zh="71 CCA 积分">71 CCA points</span></p>
@@ -132,15 +128,15 @@
       </div>
     </section>
 
-    <section class="chapter" id="experience" aria-labelledby="experience-title">
+    <section class="chapter chapter-exp" id="experience" aria-labelledby="experience-title">
       <div class="wrap chapter-grid">
         <header class="chapter-head">
           <span class="chapter-num">02</span>
           <div class="mask"><h2 id="experience-title" data-en="Experience." data-zh="职业经历。">Experience.</h2></div>
-          <span class="doodle chapter-doodle" data-doodle="arm"></span>
         </header>
-        <div class="chapter-body">
-          <article class="entry" data-reveal>
+        <!-- One <article> per job. Photos point at their job with data-exp; hovering either highlights both. -->
+        <div class="exp-list">
+          <article class="exp-entry entry" data-exp="jinyang" tabindex="0" data-reveal>
             <p class="entry-date" data-en="Mar — Apr 2026" data-zh="2026.03 — 04">Mar — Apr 2026</p>
             <h3 data-en="AI Intern" data-zh="人工智能实习生">AI Intern</h3>
             <p class="entry-sub" data-en="Hangzhou Jinyang Technology" data-zh="杭州金扬智能科技">Hangzhou Jinyang Technology</p>
@@ -150,6 +146,24 @@
             </ul>
           </article>
         </div>
+        <div class="exp-panel">
+          <!-- Placeholders: replace each <span class="exp-ph-num"> with <img src="…" alt="…"> when photos are ready. -->
+          <div class="exp-grid">
+            <figure class="exp-photo" data-exp="jinyang" style="--c:3;--r:2;--i:0"><span class="exp-ph-num">01</span><figcaption><span data-en="Photo · Jinyang" data-zh="照片 · 金扬">Photo · Jinyang</span></figcaption></figure>
+            <figure class="exp-photo" data-exp="jinyang" style="--c:2;--r:1;--i:1"><span class="exp-ph-num">02</span><figcaption><span data-en="Photo · Jinyang" data-zh="照片 · 金扬">Photo · Jinyang</span></figcaption></figure>
+            <figure class="exp-photo" data-exp="jinyang" style="--c:1;--r:1;--i:2"><span class="exp-ph-num">03</span><figcaption><span data-en="Photo · Jinyang" data-zh="照片 · 金扬">Photo · Jinyang</span></figcaption></figure>
+            <figure class="exp-photo" data-exp="jinyang" style="--c:2;--r:1;--i:3"><span class="exp-ph-num">04</span><figcaption><span data-en="Photo · Jinyang" data-zh="照片 · 金扬">Photo · Jinyang</span></figcaption></figure>
+            <figure class="exp-photo" data-exp="jinyang" style="--c:1;--r:1;--i:4"><span class="exp-ph-num">05</span><figcaption><span data-en="Photo · Jinyang" data-zh="照片 · 金扬">Photo · Jinyang</span></figcaption></figure>
+            <figure class="exp-photo" data-exp="jinyang" style="--c:1;--r:1;--i:5"><span class="exp-ph-num">06</span><figcaption><span data-en="Photo · Jinyang" data-zh="照片 · 金扬">Photo · Jinyang</span></figcaption></figure>
+            <figure class="exp-photo" data-exp="jinyang" style="--c:2;--r:2;--i:6"><span class="exp-ph-num">07</span><figcaption><span data-en="Photo · Jinyang" data-zh="照片 · 金扬">Photo · Jinyang</span></figcaption></figure>
+            <figure class="exp-photo" data-exp="jinyang" style="--c:1;--r:1;--i:7"><span class="exp-ph-num">08</span><figcaption><span data-en="Photo · Jinyang" data-zh="照片 · 金扬">Photo · Jinyang</span></figcaption></figure>
+            <figure class="exp-photo" data-exp="jinyang" style="--c:3;--r:1;--i:8"><span class="exp-ph-num">09</span><figcaption><span data-en="Photo · Jinyang" data-zh="照片 · 金扬">Photo · Jinyang</span></figcaption></figure>
+            <figure class="exp-photo" data-exp="jinyang" style="--c:2;--r:1;--i:9"><span class="exp-ph-num">10</span><figcaption><span data-en="Photo · Jinyang" data-zh="照片 · 金扬">Photo · Jinyang</span></figcaption></figure>
+            <figure class="exp-photo" data-exp="jinyang" style="--c:1;--r:2;--i:10"><span class="exp-ph-num">11</span><figcaption><span data-en="Photo · Jinyang" data-zh="照片 · 金扬">Photo · Jinyang</span></figcaption></figure>
+            <figure class="exp-photo" data-exp="jinyang" style="--c:2;--r:1;--i:11"><span class="exp-ph-num">12</span><figcaption><span data-en="Photo · Jinyang" data-zh="照片 · 金扬">Photo · Jinyang</span></figcaption></figure>
+            <figure class="exp-photo" data-exp="jinyang" style="--c:3;--r:1;--i:12"><span class="exp-ph-num">13</span><figcaption><span data-en="Photo · Jinyang" data-zh="照片 · 金扬">Photo · Jinyang</span></figcaption></figure>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -158,7 +172,7 @@
         <header class="chapter-head">
           <span class="chapter-num">03</span>
           <div class="mask"><h2 id="work-title" data-en="Selected work." data-zh="项目选集。">Selected work.</h2></div>
-          <span class="chapter-note"><span class="hand" data-hand="pick one"></span><span class="doodle" data-doodle="arrow"></span></span>
+          <span class="chapter-note" aria-hidden="true"><span class="hand">pick one</span><span class="doodle" data-doodle="arrow"></span></span>
         </header>
         <div class="chapter-body">
           <ol class="work-list">
@@ -215,30 +229,57 @@
         <button class="node node-leaf" type="button" data-node="music" data-parent="expression" style="--x:24;--y:70;--mx:83;--my:818"><span data-en="Music" data-zh="音乐">Music</span></button>
         <button class="node node-branch" type="button" data-node="life" data-parent="next" style="--x:20;--y:56;--my:920"><span data-en="Life" data-zh="生命">Life</span></button>
         <button class="node node-leaf" type="button" data-node="spiritual" data-parent="life" style="--x:8;--y:49;--mx:28;--my:1000"><span data-en="Spiritual practice" data-zh="灵修">Spiritual practice</span></button>
-        <span class="hand next-hand" data-hand="to be continued..."></span>
+        <span class="hand next-hand" aria-hidden="true">to be continued...</span>
         <button class="node node-leaf" type="button" data-node="movement" data-parent="life" style="--x:9;--y:69;--mx:72;--my:1000"><span data-en="Movement" data-zh="运动">Movement</span></button>
       </div>
 
-      <footer class="band-footer wrap" id="contact">
-        <div class="band-footer-main">
-          <p class="band-footer-title" data-en="Keep in touch." data-zh="保持联系。">Keep in touch.</p>
-          <a class="band-footer-email" href="mailto:YIYANG.25@ichat.sp.edu.sg">YIYANG.25@ichat.sp.edu.sg</a>
-        </div>
-        <ul class="band-footer-links">
-          <li><a href="https://github.com/YUYIYANG07" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="https://www.instagram.com/yuhyyang2007/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-          <li><a href="https://space.bilibili.com/2114156894" target="_blank" rel="noopener noreferrer">Bilibili</a></li>
-        </ul>
-        <div class="band-footer-bottom"><span class="hand footer-hand" data-hand="Yu with you"></span><span>© <span data-current-year>2026</span> Yu Yiyang</span></div>
-      </footer>
     </section>
   </main>
+
+  <canvas class="globe-canvas" aria-hidden="true"></canvas>
+
+  <!-- Footer drawer (after the SP Chinese Orchestra site): a tab under a torn-paper edge, pull it up for the footer. -->
+  <footer class="drawer" id="contact">
+    <button class="drawer-tab" type="button" aria-expanded="false" aria-controls="drawer-panel">
+      <span class="drawer-tab-label" data-en="Keep in touch" data-zh="保持联系">Keep in touch</span>
+      <svg class="drawer-chevron" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><polyline points="18 15 12 9 6 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div class="drawer-panel" id="drawer-panel">
+      <div class="wrap drawer-grid">
+        <div class="drawer-brand">
+          <div class="drawer-inscription" lang="zh-Hans" aria-label="懿想天开，洋帆启航">
+            <p aria-hidden="true"><span>懿</span><span>想</span><span>天</span><span>开</span></p>
+            <p aria-hidden="true"><span>洋</span><span>帆</span><span>启</span><span>航</span></p>
+            <span class="seal" aria-hidden="true"><span class="mark"></span></span>
+          </div>
+          <span class="doodle drawer-boat" data-doodle="boat"></span>
+        </div>
+        <div class="drawer-col">
+          <p class="drawer-label" data-en="Contact" data-zh="联系">Contact</p>
+          <a class="drawer-email" href="mailto:YIYANG.25@ichat.sp.edu.sg">YIYANG.25@ichat.sp.edu.sg</a>
+        </div>
+        <div class="drawer-col">
+          <p class="drawer-label" data-en="Elsewhere" data-zh="别处见">Elsewhere</p>
+          <a href="https://github.com/YUYIYANG07" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.instagram.com/yuhyyang2007/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <a href="https://space.bilibili.com/2114156894" target="_blank" rel="noopener noreferrer">Bilibili</a>
+        </div>
+        <div class="drawer-col">
+          <p class="drawer-label" data-en="Pages" data-zh="页面">Pages</p>
+          <a href="academic.html" aria-current="page" data-en="Academic" data-zh="学业">Academic</a>
+          <a href="about.html" data-en="Personal" data-zh="个人">Personal</a>
+          <span class="nav-soon" aria-disabled="true">another_me<sup aria-hidden="true">°</sup></span>
+        </div>
+        <div class="drawer-bottom"><span class="hand drawer-hand" aria-hidden="true">Yu with you</span><span>© <span data-current-year>2026</span> Yu Yiyang</span></div>
+      </div>
+    </div>
+  </footer>
 
   <aside class="next-note" id="next-note" role="dialog" aria-modal="false" aria-labelledby="next-note-title" aria-describedby="next-note-text" hidden>
     <button class="next-note-close" type="button" aria-label="Close note"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
     <h3 id="next-note-title"></h3>
     <p id="next-note-text"></p>
   </aside>
-  <noscript><style>.language-toggle,.theme-toggle,.menu-toggle,.chapter-index{display:none}</style></noscript>
+  <noscript><style>.language-toggle,.theme-toggle,.menu-toggle,.chapter-index,.globe-canvas{display:none}.drawer{position:static;transform:none}</style></noscript>
 </body>
 </html>

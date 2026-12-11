@@ -10,7 +10,10 @@
     "node": ">=18"
   },
   "devDependencies": {
-    "hersheytext": "^2.0.0",
-    "roughjs": "^4.6.6"
+    "@fontsource/opendyslexic": "^5.3.1",
+    "@fontsource/patrick-hand": "^5.3.1",
+    "roughjs": "^4.6.6",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   }
 }

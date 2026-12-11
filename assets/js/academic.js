@@ -81,6 +81,7 @@
   const band = document.querySelector('.next');
   const hero = document.querySelector('.hero');
   const chapters = [...document.querySelectorAll('.chapter, .next')];
+  const expPanel = document.querySelector('.exp-panel');
   function setMenu(open) {
     if (!menuButton || !mobileNav) return;
     menuButton.setAttribute('aria-expanded', String(open));
@@ -109,6 +110,9 @@
     if (index) {
       index.classList.toggle('is-shown', hero.getBoundingClientRect().bottom < innerHeight * 0.45);
       index.classList.toggle('on-band', bandTop <= innerHeight / 2);
+      /* Over the experience mosaic the index takes the page colour, so it stays readable on the panel. */
+      const panelBox = expPanel?.getBoundingClientRect();
+      index.classList.toggle('on-panel', Boolean(panelBox && panelBox.left < innerWidth - 40 && panelBox.top < innerHeight / 2 && panelBox.bottom > innerHeight / 2));
       let current = null;
       for (const chapter of chapters) if (chapter.getBoundingClientRect().top <= innerHeight * 0.45) current = chapter.id;
       for (const link of index.querySelectorAll('a')) {
@@ -129,9 +133,55 @@
       for (const entry of entries) if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
     }, { rootMargin: '0px 0px -10% 0px', threshold: 0.1 });
     document.querySelectorAll('[data-reveal], .mask').forEach(node => observer.observe(node));
+    /* The experience panel slides in from the right, then its photo cells appear one after another. */
+    const panel = document.querySelector('.exp-panel');
+    if (panel) {
+      const panelObserver = new IntersectionObserver(entries => {
+        if (!entries.some(e => e.isIntersecting)) return;
+        panelObserver.disconnect();
+        panel.classList.add('is-in');
+        const cells = panel.querySelectorAll('.exp-photo').length;
+        setTimeout(() => panel.classList.add('is-done'), 700 + cells * 70 + 900);
+      }, { threshold: 0.12 });
+      panelObserver.observe(panel.closest('.chapter') || panel);
+    }
     const start = () => requestAnimationFrame(() => html.classList.add('is-loaded'));
     (document.fonts?.ready || Promise.resolve()).then(start);
     setTimeout(start, 1200);
+  }
+
+  /* ---------- Experience: a photo and its job light up together ---------- */
+  const expSection = document.querySelector('.chapter-exp');
+  if (expSection) {
+    const linked = [...expSection.querySelectorAll('[data-exp]')];
+    const light = id => {
+      for (const node of linked) {
+        const on = id !== null && node.dataset.exp === id;
+        node.classList.toggle('is-hl', on);
+        node.classList.toggle('is-dim', id !== null && !on);
+      }
+    };
+    expSection.addEventListener('pointerover', event => { const n = event.target.closest('[data-exp]'); if (n) light(n.dataset.exp); });
+    expSection.addEventListener('pointerout', event => { if (!expSection.contains(event.relatedTarget) || !event.relatedTarget?.closest('[data-exp]')) light(null); });
+    expSection.addEventListener('focusin', event => { const n = event.target.closest('[data-exp]'); if (n) light(n.dataset.exp); });
+    expSection.addEventListener('focusout', () => light(null));
+  }
+
+  /* ---------- Footer drawer ---------- */
+  const drawer = document.querySelector('.drawer');
+  const drawerTab = drawer?.querySelector('.drawer-tab');
+  const drawerPanel = drawer?.querySelector('.drawer-panel');
+  function setDrawer(open) {
+    if (!drawer) return;
+    drawer.classList.toggle('is-open', open);
+    drawerTab.setAttribute('aria-expanded', String(open));
+    drawerPanel.inert = !open;
+  }
+  if (drawer) {
+    setDrawer(false);
+    drawerTab.addEventListener('click', () => setDrawer(!drawer.classList.contains('is-open')));
+    document.addEventListener('keydown', event => { if (event.key === 'Escape' && drawer.classList.contains('is-open') && !window.AcademicReport?.openId) { setDrawer(false); drawerTab.focus(); } });
+    document.addEventListener('pointerdown', event => { if (drawer.classList.contains('is-open') && !drawer.contains(event.target)) setDrawer(false); });
   }
 
   /* ---------- Work: a preview that follows the pointer ---------- */
@@ -171,7 +221,7 @@
   }
 
   /* ---------- Report route ---------- */
-  const shell = [header, document.getElementById('main'), mobileNav, index].filter(Boolean);
+  const shell = [header, document.getElementById('main'), mobileNav, index, drawer].filter(Boolean);
   function routeId() {
     const match = location.hash.match(/^#\/work\/([a-z0-9-]+)$/);
     return match && window.ACADEMIC_REPORTS?.[match[1]] ? match[1] : null;
@@ -180,6 +230,7 @@
     if (!window.AcademicReport || window.AcademicReport.openId === id) return;
     if (!window.AcademicReport.openId) returnFocus = document.activeElement;
     setMenu(false);
+    setDrawer(false);
     preview?.classList.remove('is-on');
     if (!window.AcademicReport.open(id, locale)) return;
     shell.forEach(node => { node.inert = true; });

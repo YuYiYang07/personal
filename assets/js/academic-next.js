@@ -71,16 +71,64 @@
       svg.append(path);
       path.style.setProperty('--len', String(Math.ceil(path.getTotalLength()) + 2));
     }
+    goldRun = null;
+    if (active) runGold(active, null, true);
     highlight();
     positionNote();
   }
   const scheduleDraw = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(draw); };
 
+  /* Gold line: it leaves "Next stop." and runs along the branch to the node you point at,
+   * covering the plain line as it goes. It retracts when you move away. */
+  let goldRun = null;
+  const SPEED = 0.3; /* px per ms */
+  function chainOf(node) {
+    const ids = [];
+    for (let cur = node; cur && cur.dataset.parent; cur = byKey.get(cur.dataset.parent)) ids.unshift(cur.dataset.node);
+    return ids.map(id => svg.querySelector(`path[data-child="${id}"]`)).filter(Boolean);
+  }
+  function clearGold(instant) {
+    const run = goldRun;
+    goldRun = null;
+    nodes.forEach(n => n.classList.remove('is-lit'));
+    if (!run) return;
+    run.anims.forEach(a => a.pause());
+    for (const g of run.paths) {
+      if (instant || reduced.matches) { g.remove(); continue; }
+      const now = parseFloat(getComputedStyle(g).strokeDashoffset) || 0;
+      const L = Number(g.dataset.len);
+      g.animate([{ strokeDashoffset: now }, { strokeDashoffset: L }], { duration: 320, easing: 'ease-in', fill: 'forwards' }).finished.then(() => g.remove(), () => g.remove());
+    }
+  }
+  function runGold(node, onArrive, instant = false) {
+    clearGold(true);
+    const base = chainOf(node);
+    if (!base.length) { onArrive?.(); return; }
+    const run = { node, paths: [], anims: [] };
+    goldRun = run;
+    let delay = 0;
+    base.forEach((b, i) => {
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      g.setAttribute('d', b.getAttribute('d'));
+      g.setAttribute('class', 'gold');
+      svg.appendChild(g);
+      const L = g.getTotalLength() + 2;
+      g.dataset.len = String(L);
+      g.style.strokeDasharray = `${L}`;
+      const fast = instant || reduced.matches;
+      const duration = fast ? 0 : Math.max(420, L / SPEED);
+      const last = i === base.length - 1;
+      run.anims.push(g.animate([{ strokeDashoffset: L }, { strokeDashoffset: 0 }],
+        { duration, delay, easing: last ? 'cubic-bezier(.3,0,.25,1)' : 'linear', fill: 'forwards' }));
+      const reached = byKey.get(b.dataset.child);
+      setTimeout(() => { if (goldRun === run) reached?.classList.add('is-lit'); }, delay + duration);
+      delay += duration;
+      run.paths.push(g);
+    });
+    run.anims.at(-1).finished.then(() => { if (goldRun === run) onArrive?.(); }, () => {});
+  }
+
   function highlight() {
-    const chain = new Set();
-    let current = active;
-    while (current) { chain.add(current.dataset.node); current = byKey.get(current.dataset.parent); }
-    svg.querySelectorAll('path').forEach(p => p.classList.toggle('is-active', chain.has(p.dataset.child)));
     for (const n of nodes) {
       n.classList.toggle('is-active', n === active);
       n.setAttribute('aria-expanded', String(n === active));
@@ -99,6 +147,16 @@
     note.style.left = `${x}px`;
     note.style.top = `${y}px`;
   }
+  /* Pointing waits for the gold line to arrive before the note opens; keyboard and taps open it at once. */
+  function activate(node, waitForLine) {
+    clearTimeout(timer);
+    if (active === node && !note.hidden) return;
+    active = node;
+    highlight();
+    note.hidden = true;
+    runGold(node, waitForLine ? () => { if (active === node) show(node); } : null);
+    if (!waitForLine) show(node);
+  }
   function show(node) {
     clearTimeout(timer);
     active = node;
@@ -116,6 +174,7 @@
     active = null;
     pinned = false;
     note.hidden = true;
+    clearGold(false);
     highlight();
     if (returnFocus && previous) { restoringFocus = true; previous.focus({ preventScroll: true }); restoringFocus = false; }
   }
@@ -125,11 +184,11 @@
     node.setAttribute('aria-controls', 'next-note');
     node.setAttribute('aria-haspopup', 'dialog');
     node.setAttribute('aria-expanded', 'false');
-    node.addEventListener('pointerenter', () => { if (hover.matches && !pinned) show(node); });
+    node.addEventListener('pointerenter', () => { if (hover.matches && !pinned) activate(node, true); });
     node.addEventListener('pointerleave', later);
-    node.addEventListener('focus', () => { if (!restoringFocus) { pinned = false; show(node); } });
+    node.addEventListener('focus', () => { if (!restoringFocus && !node.matches(':hover')) { pinned = false; activate(node, false); } });
     node.addEventListener('blur', () => { if (!note.contains(document.activeElement)) later(); });
-    node.addEventListener('click', () => { if (active === node && pinned) { hide(); return; } pinned = true; show(node); });
+    node.addEventListener('click', () => { if (active === node && pinned) { hide(); return; } pinned = true; if (active !== node) activate(node, false); else show(node); });
   }
   note.addEventListener('pointerenter', () => clearTimeout(timer));
   note.addEventListener('pointerleave', later);

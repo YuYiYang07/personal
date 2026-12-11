@@ -2,6 +2,10 @@
 @font-face{font-family:Lora;src:url('../fonts/lora-latin-variable.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
 @font-face{font-family:Lora;src:url('../fonts/lora-latin-italic-variable.woff2') format('woff2');font-style:italic;font-weight:400 700;font-display:swap}
 @font-face{font-family:Inter;src:url('../fonts/inter-latin-variable.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
+/* Semi-decorative lines (hero, figure captions) */
+@font-face{font-family:OpenDyslexic;src:url('../fonts/opendyslexic-latin-400-normal.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+/* Handwriting: Segoe Print where installed (Windows); Patrick Hand everywhere else */
+@font-face{font-family:'Patrick Hand';src:url('../fonts/patrick-hand-latin-400-normal.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
 
 :root{
   color-scheme:light;
@@ -23,7 +27,12 @@
   --band-muted:#9a958a;
   --band-line:rgba(241,237,227,.14);
   --band-accent:#e39a72;
+  --band-gold:#d8b26a;
   --note-bg:#f3f1ea;
+  /* Experience mosaic: black on the light page */
+  --exp-panel:#141513;--exp-cell:#1f201d;--exp-muted:#8a867c;--exp-hatch:rgba(255,255,255,.045);--exp-hl:#e39a72;
+  /* Footer drawer */
+  --drawer-bg:#1a1a17;--drawer-ink:#f1ede3;--drawer-2:#cdc8bb;--drawer-muted:#8f8a80;--drawer-line:rgba(241,237,227,.12);
   --note-ink:#2b2e29;
   /* Charts (validated against --card) */
   --s1:#c8653b;--s2:#356fa8;--s3:#6b8f3a;
@@ -36,6 +45,9 @@
   --serif:Lora,'Noto Serif SC','Songti SC',STSong,SimSun,serif;
   --sans:Inter,'Noto Sans SC','PingFang SC','Hiragino Sans GB','Microsoft YaHei',system-ui,sans-serif;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
+  --hand:'Segoe Print','Patrick Hand','Bradley Hand',cursive;
+  --deco:OpenDyslexic,Inter,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
+  --tab:46px;
   --wrap:1320px;
   --gutter:clamp(22px,5.4vw,84px);
   --header:64px;
@@ -61,7 +73,10 @@
   --band-muted:#8f8a80;
   --band-line:rgba(239,235,225,.12);
   --band-accent:#e39a72;
+  --band-gold:#d8b26a;
   --note-bg:#22231f;
+  --exp-panel:#ebe7dc;--exp-cell:#dcd7cb;--exp-muted:#6d685e;--exp-hatch:rgba(0,0,0,.05);--exp-hl:#a64b25;
+  --drawer-bg:#ebe7dc;--drawer-ink:#1b1d1a;--drawer-2:#3a4038;--drawer-muted:#6a6f64;--drawer-line:rgba(27,29,26,.14);
   --note-ink:#e6e2d7;
   --s1:#d9774c;--s2:#4f95d6;--s3:#86a84e;
   --grid:rgba(235,231,220,.1);--axis:rgba(235,231,220,.3);
@@ -75,7 +90,7 @@
 html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--header) + 24px)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 html.has-report,html.has-menu{overflow:hidden}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body{margin:0;padding-bottom:var(--tab);overflow-x:clip;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img,svg{max-width:100%}
 img{height:auto}
 a{color:inherit}

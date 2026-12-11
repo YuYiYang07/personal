@@ -86,7 +86,9 @@
 button.r-frame{cursor:zoom-in;text-align:left}
 .r-zoom-hint{position:absolute;right:12px;bottom:12px;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--tip-bg) 85%,transparent);color:var(--tip-ink);font-size:12.5px;opacity:.88;transition:opacity .2s ease}
 button.r-frame:hover .r-zoom-hint,button.r-frame:focus-visible .r-zoom-hint{opacity:1}
-.r-figure figcaption{max-width:660px;margin-top:14px;font-size:14px;line-height:1.55;color:var(--muted)}
+/* Figure and chart descriptions use the semi-decorative face. */
+.r-figure figcaption{max-width:660px;margin-top:14px;font:400 12.5px/1.75 var(--deco);color:var(--muted)}
+.r-figure figcaption .r-fignum{font-family:var(--sans);font-size:13px}
 .r-fignum{color:var(--ink);font-weight:600}
 .r-source{display:block;margin-top:4px;font-size:12.5px;color:var(--muted)}
 .r-gallery{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:920px;margin:40px auto 44px}
