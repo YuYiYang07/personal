@@ -4,7 +4,7 @@
  * Letters live in memory only: a refresh or a closed tab clears them. There is no account and no server. */
 (() => {
   /* Lines typed in the middle of the page, in order, then from the top again. */
-  const LINES = ['Hi', 'Im yuyiyang', 'nice to meet u >_<', 'what u wanna tell me?', 'anything for me?', '见字如面', '展信舒颜', '....'];
+  const LINES = ['Hi', 'Im yuyiyang', 'nice to meet u 0_<', 'what u wanna tell me?', 'anything for me?', '见字如面', '展信舒颜', '....'];
 
   /* For now every letter gets this reply, in the letter's language. When the model is ready, make
    * getReply() call it (it may return a Promise) and return the same shape. */
