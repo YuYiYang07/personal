@@ -571,8 +571,8 @@
           const angle = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI + 45;
           place(p.x, p.y, angle, 1 - 0.3 * u);
           reveal.style.strokeDashoffset = `${length - s}`;
-          /* The plane brushes the silk as it passes. */
-          if (wake && p.x > 0 && p.x < W && p.y > 0 && p.y < H) window.AMRipple?.brush(wake.x, wake.y, p.x, p.y + 16, 0.22);
+          /* The plane presses a light groove into the silk as it passes. */
+          if (wake && p.x > 0 && p.x < W && p.y > 0 && p.y < H) window.AMRipple?.brush(wake.x, wake.y, p.x, p.y + 16, 0.6);
           wake = { x: p.x, y: p.y + 16 };
           if (u < 1) requestAnimationFrame(fly);
           else {
@@ -620,7 +620,7 @@
       const u = Math.min(1, (now - start) / 1100);
       const e = 1 - (1 - u) ** 3;
       const point = { x: from + (to - from) * e, y: y - Math.sin(e * Math.PI) * 14 };
-      if (prev) window.AMRipple.brush(prev.x, prev.y, point.x, point.y, 0.26);
+      if (prev) window.AMRipple.brush(prev.x, prev.y, point.x, point.y, 0.75);
       prev = point;
       if (u < 1) requestAnimationFrame(stroke);
     };
