@@ -14,10 +14,15 @@
   const write = (key, value) => { try { localStorage.setItem(key, value); } catch { /* private mode: keep for this visit */ } };
 
   /* ---------- Language ---------- */
+  /* Swap every bilingual node inside root (also used for the side sheet's cloned content). */
+  function translate(root) {
+    for (const node of root.querySelectorAll('[data-en][data-zh]')) node.textContent = node.dataset[locale];
+    for (const node of root.querySelectorAll('[data-en-aria]')) node.setAttribute('aria-label', locale === 'zh' ? node.dataset.zhAria : node.dataset.enAria);
+  }
   function applyLanguage(next) {
     locale = next === 'zh' ? 'zh' : 'en';
     html.lang = locale === 'zh' ? 'zh-Hans' : 'en';
-    for (const node of document.querySelectorAll('[data-en][data-zh]')) node.textContent = node.dataset[locale];
+    translate(document);
     for (const node of document.querySelectorAll('[data-en-aria]')) node.setAttribute('aria-label', locale === 'zh' ? node.dataset.zhAria : node.dataset.enAria);
     for (const node of document.querySelectorAll('[data-en-title]')) node.setAttribute('title', locale === 'zh' ? node.dataset.zhTitle : node.dataset.enTitle);
     for (const toggle of document.querySelectorAll('.site-header [data-language-toggle]')) {
@@ -32,6 +37,7 @@
       document.title = TITLES[locale];
     }
     updateThemeLabels();
+    if (sheet && !sheet.hidden) translate(sheetBody);
   }
   function toggleLanguage() {
     const next = locale === 'zh' ? 'en' : 'zh';
@@ -222,6 +228,35 @@
 
   /* ---------- Report route ---------- */
   const shell = [header, document.getElementById('main'), mobileNav, index, drawer].filter(Boolean);
+
+  /* ---------- Side sheet: details for activities and schools, from <template id="sheet-…"> ---------- */
+  const sheet = document.getElementById('sheet');
+  const sheetBody = sheet?.querySelector('.sheet-body');
+  let sheetReturn = null;
+  let sheetTimer = 0;
+  function openSheet(key, trigger) {
+    const source = document.getElementById(`sheet-${key}`);
+    if (!sheet || !source) return;
+    clearTimeout(sheetTimer);
+    sheetBody.replaceChildren(source.content.cloneNode(true));
+    translate(sheetBody);
+    sheetReturn = trigger;
+    sheet.hidden = false;
+    html.classList.add('has-sheet');
+    shell.forEach(node => { node.inert = true; });
+    requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('is-open')));
+    sheet.querySelector('.sheet-close').focus({ preventScroll: true });
+  }
+  function closeSheet(restore = true) {
+    if (!sheet || sheet.hidden) return;
+    sheet.classList.remove('is-open');
+    html.classList.remove('has-sheet');
+    shell.forEach(node => { node.inert = false; });
+    sheetTimer = setTimeout(() => { sheet.hidden = true; sheetBody.replaceChildren(); }, reduced.matches ? 0 : 600);
+    if (restore) sheetReturn?.focus({ preventScroll: true });
+    sheetReturn = null;
+  }
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && sheet && !sheet.hidden) { event.preventDefault(); closeSheet(); } });
   function routeId() {
     const match = location.hash.match(/^#\/work\/([a-z0-9-]+)$/);
     return match && window.ACADEMIC_REPORTS?.[match[1]] ? match[1] : null;
@@ -261,6 +296,10 @@
   document.addEventListener('report:toggle-language', toggleLanguage);
 
   document.addEventListener('click', event => {
+    const sheetTrigger = event.target.closest('[data-sheet]');
+    if (sheetTrigger) { openSheet(sheetTrigger.dataset.sheet, sheetTrigger); return; }
+    if (event.target.closest('[data-sheet-close]')) { closeSheet(); return; }
+    if (sheet && sheet.contains(event.target) && event.target.closest('a[href^="#/work/"]')) closeSheet(false);
     const themeButton = event.target.closest('[data-theme-toggle]');
     if (themeButton) { toggleTheme(themeButton); return; }
     const link = event.target.closest('a[href^="#/work/"]');
