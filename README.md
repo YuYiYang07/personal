@@ -6,9 +6,37 @@
 | --- | --- | --- |
 | Academic | `academic.html` | 本次重做 |
 | Personal | `about.html` | 保持原样，之后单独重做 |
-| another_me | — | 预告入口，暂未上线（自己微调的 LLM） |
+| another_me | `another-me.html` | Dear Yu（Yu我对话）：写信、收回信的页面，模型接口暂未接入 |
 
-`index.html` 只做跳转：根地址转到 `academic.html`，并保留百度站点验证标签。`projects.html`、`skills.html` 已删除；`sitemap.xml` 只列 Academic 与 Personal。
+`index.html` 只做跳转：根地址转到 `academic.html`，并保留百度站点验证标签。`projects.html`、`skills.html` 已删除；`sitemap.xml` 列出这三个页面。
+
+## another_me · Dear Yu（Yu我对话）
+
+模型中文名 Yu我对话，英文名 Dear Yu：信的开头总是 “Dear …”，而 Yu 读起来就是 you。页面是写信、回信的感觉，不是聊天框。
+
+- 页面几乎是空的。背景是“ASCII 水面”（`assets/js/another-me-ripple.js`）：指针划过的地方，一圈圈由小字符组成的波纹散开（边缘是 `.` `,`，波峰是字母和 `#` `@`），点击会溅起更大的一圈。水面静止时什么都不画。系统设置了“减少动态效果”时不显示。
+- 正中间循环打字：Hi / Im yuyiyang / nice to meet u >_< / what u wanna tell me? / anything for me? / 见字如面 / 展信舒颜 / ....，光标是命令行的小方块。这几句写在 `assets/js/another-me.js` 顶部的 `LINES` 里，直接改即可。
+- 下面两个按钮：Inbox（收件箱）和 Draft a new letter（写一封新信）。点击后，从屏幕下方升起半页；在半页上往下滚动（手机上往上拖），它会展开成整页；整页时滚到顶部再往上滚，会收回半页。Esc、右上角 ×、或把半页往下拖都能关上。
+- 收件箱：每封信一行（日期、标题、开头几句、状态），有新回信的行前面有小红点。点进一封信，同样先升起半页，再滚动展开成整页。信的页面上是你写的信（Segoe Print 手写体）和 Yu 的回信（Lora），回信末尾可以“回一封信”。
+- 写信：像 Notion 的新页面，大标题 + 正文。选中文字会浮出格式条（加粗、斜体、下划线、删除线、标题、项目列表、编号列表、引用），也可以用 ⌘/Ctrl + B / I / U，或在行首输入 “- ”、“1. ”、“> ”、“# ”。粘贴进来的内容只保留纯文本。右上角是寄出按钮（⌘/Ctrl + Enter 也可以寄出）。
+- 寄出：信纸淡去，中间用铅笔画出一只纸飞机（`scripts/build-plane.mjs` 用 Rough.js 生成线条），然后信纸像抽屉一样从上往下合上，纸飞机拖着一条虚线飞出页面，经过的地方水面泛起波纹。飞走后收件箱按钮出现小红点。
+- 字体：标题 Inter，你写的信 Segoe Print（没有就用 Patrick Hand），Yu 的回信 Lora，注释（日期、提示）OpenDyslexic。
+- 记录只存在内存里：同一个标签页里可以来回看，刷新或关闭页面就全部清空。没有登录，也没有后端。
+
+### 接上模型
+
+现在每封信收到的都是同一封写死的回信（`FIXED_REPLY`，中英文各一份：信里有中文就用中文回信）。接口准备好以后，只需要改 `assets/js/another-me.js` 里的 `getReply(letter)`：
+
+```js
+const getReply = async letter => {
+  // letter.title、letter.text（纯文本）、letter.lang（'zh' 或 'en'）
+  const res = await fetch('/api/your-endpoint', { method: 'POST', body: JSON.stringify({ title: letter.title, text: letter.text }) });
+  const { greeting, paragraphs, closing, sign } = await res.json();
+  return { greeting, paragraphs, closing, sign };
+};
+```
+
+返回同样的结构即可（问候语、若干段正文、结尾、署名）。小红点会在回信到达后才出现。接口的鉴权和防护放在服务端，不要把密钥写进页面。
 
 ## Academic
 
@@ -60,6 +88,7 @@ npm.cmd install                     # 只装构建工具：roughjs、world-atlas
 node scripts/draw-covers.mjs        # 七张封面；需要 Playwright + Chromium
 node scripts/build-hand.mjs         # 线描小画（帆船、月桂枝、箭头）
 node scripts/build-globe.mjs        # 地球的陆地轮廓（Natural Earth 1:110m，公有领域）
+node scripts/build-plane.mjs        # another_me 寄信时的铅笔纸飞机
 ```
 
 字体许可在 `assets/fonts/`：OpenDyslexic 与 Patrick Hand 都是 SIL OFL。Segoe Print 是微软字体，不能打包分发，所以只在装了它的电脑上使用。封面原本想从 Unsplash 找图，但 Unsplash 拦截了这台云端机器的访问，所以全部改为代码手绘。
@@ -84,6 +113,7 @@ npm.cmd run dev
 - `assets/js/academic-next.js`：“下一站”关系图的连线、金线动画、说明浮层和手机竖排布局。
 - `assets/js/academic-hand.js`：手写短注从左往右写出、线描小画按笔画画出；小画数据在 `academic-hand-data.js`（由 `node scripts/build-hand.mjs` 生成）。
 - `assets/js/academic-globe.js`、`academic-globe-data.js`：素描地球与陆地数据（`node scripts/build-globe.mjs` 生成）。
+- `another-me.html`、`assets/css/another-me.css`、`assets/js/another-me.js`：Dear Yu 页面（打字、半页 / 整页、收件箱、写信、寄出）；`another-me-ripple.js` 是 ASCII 水面；`another-me-plane.js` 是纸飞机线条（`node scripts/build-plane.mjs` 生成）。
 - `assets/images/covers/`：七张项目封面（WebP，1200 × 800，透明背景），由 `node scripts/draw-covers.mjs` 生成。
 - `assets/js/academic-content.js`：项目信息（类别、时间、角色、团队、工具、链接、插图）。
 - `assets/js/academic-reports.js`：七篇双语报告，按段落 / 数字 / 图表 / 图片 / 表格 / 代码块组织。
