@@ -6,7 +6,7 @@
 | --- | --- | --- |
 | Dear Yu（Yu我对话） | `another-me.html` | **首页（landing page）**：写信、收回信，模型接口暂未接入 |
 | Academic | `academic.html` | 学业、经历、项目报告 |
-| Personal | `about.html` | 保持原样，之后单独重做 |
+| Personal | `about.html` | 一叠手绘画片：从爬行到登机；最后是一间放礼物的 3D 房间 |
 
 导航栏里原来的 “another_me” 现在显示为 Dear Yu（中文界面显示 Yu我对话）。左上角的 yiyang. 标志回到首页。
 
@@ -17,7 +17,7 @@
 - `robots.txt`：允许抓取，指向 sitemap；`docs/`、`scripts/` 这些仓库资料不是页面，不让搜索引擎收录。
 - `googlee5f6ac68dc4bcb25.html`、`baidu_verify_codeva-8abV5iA5OE.html`：Google / 百度的站点验证文件，内容一个字都不能改，也不要删。
 - 每个页面的 `<head>` 里有 description、canonical 和分享卡片（Open Graph）；首页另有结构化数据（WebSite + Person，含 GitHub、Instagram、Bilibili 链接）和百度验证标签。
-- `projects.html`、`skills.html` 早已删除。注意 `about.html` 的导航仍指向这两个旧页面，等重做 Personal 时一起改。
+- `projects.html`、`skills.html` 早已删除；三个页面的导航都只指向现有页面。
 
 ## 首页 · Dear Yu（Yu我对话）
 
@@ -46,6 +46,21 @@ const getReply = async letter => {
 ```
 
 返回同样的结构即可（问候语、若干段正文、结尾、署名）。小红点会在回信到达后才出现。接口的鉴权和防护放在服务端，不要把密钥写进页面。
+
+## Personal（about.html）
+
+页头和页脚抽屉与另外两个页面一致（页脚的样式抽到了共用的 `assets/css/drawer.css`）。
+
+- **一叠画**：155 张米色纸上的手绘画，始终从背后看同一个人，一路朝着前方的光走：在木地板上爬向一扇亮着的门，站起来走出门，在小路上长大、背上书包，骑上自行车，在路边把车一丢坐进汽车（新加坡靠左行驶，驾驶座在右边），开到海边上船，站在船头，到新的城市（远处是滨海湾的天际线），走进机场登机，飞机起飞，消失在光里。交通工具上最多看到侧面，从不画正脸。
+- **怎么画的**：每张画都是代码现场画的（`assets/js/personal-reel.js`），不是图片。人和交通工具先在 3D 里摆好姿势，再用 Academic 地球那支“铅笔”画出来：带颗粒的石墨线、阴影排线、朝镜头拖长的影子（光在前方）。颜色只有头发上一点油画棒、天上两笔干刷水彩和一个铅笔画的小太阳。
+- **运镜与转场**：开头光圈打开；门是遮罩，镜头穿过门到室外；汽车到码头用海浪擦过；进船舱时黑色排线收拢；码头到机场用光圈跟着人物收放；最后飞机进入白光。
+- **往下滚**：最上面那张直接换成下一张，没有翻页、撕纸或移开的动画，像科技馆里的连续画片机。
+- **按住画面从右往左拖**（或点右下角“向左拖动，看看这叠纸”）：整叠纸往后一拉，转成一点透视，露出一排纸的侧边。当前年龄的那几张（最多 8 张）描边高亮，旁边一个斜放的铅笔大括号，括号尖后面是年龄（英文 Inter 数字；中文书法繁体，如“十七歲”）和这段经历（OpenDyslexic）。往回拖或按 Esc 收起。
+- **年龄与文字**来自旧版 Personal 页面（7、15、17、19 岁，我把英文译成了中文），写在 `assets/js/personal-life.js`。想加更多年龄，就在那里把画面段落（`shots`）分给更多条目。
+- **中文年龄的字体**：数字用马善政（Ma Shan Zheng），“歲”用霞鹜文楷 TC（免费字体里只有它有繁体“歲”），都裁剪成只含这几个字，共约 4 KB，SIL OFL。真正的赵孟頫字体（方正、汉仪）需要商用授权；买了以后在 `assets/css/personal.css` 的 `--brush` 里换掉即可。
+- **加速与房间**：滚完最后一张，镜头加速穿过一排纸框，尽头亮起一圈光，进入一个空荡的 3D 房间（three.js）。地面是一层浅水，会倒映、会轻轻晃，东西落下或拖过时泛起涟漪；头顶一盏暖色的灯照出一圈光，光柱里有灰尘。光下堆着礼物（物理引擎 cannon-es），可以拖动、扔开；点一下礼物，会弹出一张手写字（Segoe Print）的小卡片，写一句话和送礼的年份。手机上手指按在礼物上是拖动，按在别处照常滚动页面。
+- **礼物现在是示例**（毛绒熊、礼盒、书、杯子、信、球），文字也是占位。在 `assets/js/personal-life.js` 的 `gifts` 里改：`kind` 选模型，`colour` 改颜色，`note` 写中英文各一句，`year` 写年份。
+- 房间代码在 `scripts/personal-room.src.js`，改完运行 `node scripts/build-room.mjs`，生成 `assets/js/personal-room.js`（约 170 KB gzip，只在快滚到结尾时才加载）。
 
 ## Academic
 
@@ -98,6 +113,7 @@ node scripts/draw-covers.mjs        # 七张封面；需要 Playwright + Chromiu
 node scripts/build-hand.mjs         # 线描小画（帆船、月桂枝、箭头）
 node scripts/build-globe.mjs        # 地球的陆地轮廓（Natural Earth 1:110m，公有领域）
 node scripts/build-plane.mjs        # Dear Yu 寄信时的铅笔纸飞机
+node scripts/build-room.mjs         # Personal 结尾的礼物房间（three.js + cannon-es 打包）
 ```
 
 字体许可在 `assets/fonts/`：OpenDyslexic 与 Patrick Hand 都是 SIL OFL。Segoe Print 是微软字体，不能打包分发，所以只在装了它的电脑上使用。封面原本想从 Unsplash 找图，但 Unsplash 拦截了这台云端机器的访问，所以全部改为代码手绘。
@@ -123,6 +139,8 @@ npm.cmd run dev
 - `assets/js/academic-hand.js`：手写短注从左往右写出、线描小画按笔画画出；小画数据在 `academic-hand-data.js`（由 `node scripts/build-hand.mjs` 生成）。
 - `assets/js/academic-globe.js`、`academic-globe-data.js`：素描地球与陆地数据（`node scripts/build-globe.mjs` 生成）。
 - `another-me.html`、`assets/css/another-me.css`、`assets/js/another-me.js`：Dear Yu 页面（打字、半页 / 整页、收件箱、写信、寄出）；`another-me-ripple.js` 是 ASCII 水面；`another-me-plane.js` 是纸飞机线条（`node scripts/build-plane.mjs` 生成）。
+- `about.html`、`assets/css/personal.css`、`assets/js/personal.js`：Personal 页（一叠画、滚动换画、拖动看侧边、年龄与括号、加速、加载房间）；`personal-reel.js` 画所有画面；`personal-life.js` 是年龄文字与礼物；`personal-room.js` 是打包好的房间（源码 `scripts/personal-room.src.js`）。
+- `assets/css/drawer.css`：Academic 与 Personal 共用的页脚抽屉。
 - `assets/images/covers/`：七张项目封面（WebP，1200 × 800，透明背景），由 `node scripts/draw-covers.mjs` 生成。
 - `assets/js/academic-content.js`：项目信息（类别、时间、角色、团队、工具、链接、插图）。
 - `assets/js/academic-reports.js`：七篇双语报告，按段落 / 数字 / 图表 / 图片 / 表格 / 代码块组织。

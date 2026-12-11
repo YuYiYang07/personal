@@ -10,9 +10,13 @@
     "node": ">=18"
   },
   "devDependencies": {
+    "@fontsource/ma-shan-zheng": "^5.3.2",
     "@fontsource/opendyslexic": "^5.3.1",
     "@fontsource/patrick-hand": "^5.3.1",
+    "cannon-es": "^0.20.0",
+    "esbuild": "^0.25.12",
     "roughjs": "^4.6.6",
+    "three": "^0.187.0",
     "topojson-client": "^3.1.0",
     "world-atlas": "^2.0.2"
   }
