@@ -3,15 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- The site has three pages: academic.html, about.html (Personal) and another-me.html (Dear Yu, the letter page).
-       The root URL forwards to Academic. Keep the Baidu verification tag below. -->
+  <!-- The site has three pages:
+         another-me.html  Dear Yu (Yu我对话), the landing page
+         academic.html    Academic
+         about.html       Personal
+       The root URL forwards to the landing page. Old links to project reports (/#/work/<id>) still open
+       them on Academic. Keep the Baidu verification tag below, and keep the two verification files at the
+       root (googlee5f6ac68dc4bcb25.html, baidu_verify_codeva-8abV5iA5OE.html) exactly as they are. -->
   <meta name="baidu-site-verification" content="codeva-qkpW5n0k9R">
-  <meta http-equiv="refresh" content="0; url=academic.html">
-  <link rel="canonical" href="https://yuyiyang.me/academic.html">
-  <title>Yu Yiyang</title>
-  <script>location.replace('academic.html' + location.hash);</script>
+  <meta http-equiv="refresh" content="0; url=another-me.html">
+  <link rel="canonical" href="https://yuyiyang.me/another-me.html">
+  <title>Dear Yu — Yu Yiyang</title>
+  <script>location.replace((location.hash.indexOf('#/work/') === 0 ? 'academic.html' : 'another-me.html') + location.hash);</script>
 </head>
 <body>
-  <p><a href="academic.html">Continue to Yu Yiyang — Academic</a></p>
+  <p><a href="another-me.html">Continue to Dear Yu — Yu Yiyang</a></p>
 </body>
 </html>

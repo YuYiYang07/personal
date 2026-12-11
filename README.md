@@ -4,15 +4,24 @@
 
 | 页面 | 文件 | 状态 |
 | --- | --- | --- |
-| Academic | `academic.html` | 本次重做 |
+| Dear Yu（Yu我对话） | `another-me.html` | **首页（landing page）**：写信、收回信，模型接口暂未接入 |
+| Academic | `academic.html` | 学业、经历、项目报告 |
 | Personal | `about.html` | 保持原样，之后单独重做 |
-| another_me | `another-me.html` | Dear Yu（Yu我对话）：写信、收回信的页面，模型接口暂未接入 |
 
-`index.html` 只做跳转：根地址转到 `academic.html`，并保留百度站点验证标签。`projects.html`、`skills.html` 已删除；`sitemap.xml` 列出这三个页面。
+导航栏里原来的 “another_me” 现在显示为 Dear Yu（中文界面显示 Yu我对话）。左上角的 yiyang. 标志回到首页。
 
-## another_me · Dear Yu（Yu我对话）
+### SEO 相关文件
 
-模型中文名 Yu我对话，英文名 Dear Yu：信的开头总是 “Dear …”，而 Yu 读起来就是 you。页面上的名字跟着语言切换，英文显示 Dear Yu，中文显示 Yu我对话。页面是写信、回信的感觉，不是聊天框。
+- `index.html`：只做跳转，根地址 `https://yuyiyang.me/` 转到首页 `another-me.html`；以前分享出去的项目报告链接（`/#/work/<id>`）仍会打开 Academic 上对应的报告。保留百度站点验证标签。
+- `sitemap.xml`：列出三个页面（首页优先级最高）。根地址只是跳转，所以不列。
+- `robots.txt`：允许抓取，指向 sitemap；`docs/`、`scripts/` 这些仓库资料不是页面，不让搜索引擎收录。
+- `googlee5f6ac68dc4bcb25.html`、`baidu_verify_codeva-8abV5iA5OE.html`：Google / 百度的站点验证文件，内容一个字都不能改，也不要删。
+- 每个页面的 `<head>` 里有 description、canonical 和分享卡片（Open Graph）；首页另有结构化数据（WebSite + Person，含 GitHub、Instagram、Bilibili 链接）和百度验证标签。
+- `projects.html`、`skills.html` 早已删除。注意 `about.html` 的导航仍指向这两个旧页面，等重做 Personal 时一起改。
+
+## 首页 · Dear Yu（Yu我对话）
+
+模型中文名 Yu我对话，英文名 Dear Yu：信的开头总是 “Dear …”，而 Yu 读起来就是 you。名字只出现在导航栏里，跟着语言切换：英文显示 Dear Yu，中文显示 Yu我对话。页面正文里不再重复写名字。页面是写信、回信的感觉，不是聊天框。
 
 - 页面几乎是空的。背景像一块丝绸（`assets/js/another-me-ripple.js`）：指针划过时像手指在布面上压出一道浅沟。路径本身是平的沟底，不画字；沟的两侧各有一条由小字符组成的线，光从左上方照过来，一侧是受光面（字母更密、更亮），一侧是背光面（只有稀疏的 `.` `,`），看起来是凹下去的。布面大约一秒内弹回、字符消失，在 60 / 120 / 144 Hz 的屏幕上速度一样。刚打开页面时，问候语下方会自己划过一道，提示这里可以碰。指针不动时什么都不画。系统设置了“减少动态效果”时不显示。
 - 正中间循环打字：Hi / Im yuyiyang / nice to meet u >_< / what u wanna tell me? / anything for me? / 见字如面 / 展信舒颜 / ....，光标是命令行那种扁扁的小方块（比下划线厚，像加粗的 `_`）。这几句写在 `assets/js/another-me.js` 顶部的 `LINES` 里，直接改即可。
@@ -88,7 +97,7 @@ npm.cmd install                     # 只装构建工具：roughjs、world-atlas
 node scripts/draw-covers.mjs        # 七张封面；需要 Playwright + Chromium
 node scripts/build-hand.mjs         # 线描小画（帆船、月桂枝、箭头）
 node scripts/build-globe.mjs        # 地球的陆地轮廓（Natural Earth 1:110m，公有领域）
-node scripts/build-plane.mjs        # another_me 寄信时的铅笔纸飞机
+node scripts/build-plane.mjs        # Dear Yu 寄信时的铅笔纸飞机
 ```
 
 字体许可在 `assets/fonts/`：OpenDyslexic 与 Patrick Hand 都是 SIL OFL。Segoe Print 是微软字体，不能打包分发，所以只在装了它的电脑上使用。封面原本想从 Unsplash 找图，但 Unsplash 拦截了这台云端机器的访问，所以全部改为代码手绘。
@@ -101,7 +110,7 @@ node scripts/build-plane.mjs        # another_me 寄信时的铅笔纸飞机
 npm.cmd run dev
 ```
 
-打开 http://127.0.0.1:4173/ （即 `academic.html`）。
+打开 http://127.0.0.1:4173/ （即首页 `another-me.html`；Academic 在 http://127.0.0.1:4173/academic.html ）。
 
 ### 文件组织
 

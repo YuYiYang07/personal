@@ -34,7 +34,7 @@
 
   const LANG_KEY = 'yyy-language';
   const THEME_KEY = 'yyy-theme';
-  const TITLES = { en: 'Dear Yu — another_me', zh: 'Yu我对话 — another_me' };
+  const TITLES = { en: 'Dear Yu — Yu Yiyang', zh: 'Yu我对话 — Yu Yiyang' };
   const html = document.documentElement;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
   const coarse = window.matchMedia('(pointer: coarse)');
