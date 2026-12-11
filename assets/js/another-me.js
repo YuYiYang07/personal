@@ -561,7 +561,7 @@
         closeSheet('draft', { focus: false, drawer: true });
         const start = performance.now();
         const DURATION = 1500;
-        let lastDrop = 0;
+        let wake = null;
         const ease = u => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2);
         const fly = now => {
           const u = Math.min(1, (now - start) / DURATION);
@@ -571,7 +571,9 @@
           const angle = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI + 45;
           place(p.x, p.y, angle, 1 - 0.3 * u);
           reveal.style.strokeDashoffset = `${length - s}`;
-          if (now - lastDrop > 70 && p.x > 0 && p.x < W && p.y > 0 && p.y < H) { lastDrop = now; window.AMRipple?.drop(p.x, p.y + 20, 3.2, 1); }
+          /* The plane brushes the silk as it passes. */
+          if (wake && p.x > 0 && p.x < W && p.y > 0 && p.y < H) window.AMRipple?.brush(wake.x, wake.y, p.x, p.y + 16, 0.22);
+          wake = { x: p.x, y: p.y + 16 };
           if (u < 1) requestAnimationFrame(fly);
           else {
             trail.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, fill: 'forwards' }).finished.then(() => flight.replaceChildren());
@@ -609,6 +611,19 @@
   applyLanguage(saved === 'zh' || saved === 'en' ? saved : ((navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en'));
   updateEmpty();
   typeLoop();
-  /* One drop on arrival, so the water shows itself once. */
-  if (!reduced.matches) setTimeout(() => window.AMRipple?.drop(innerWidth / 2, innerHeight / 2 + 40, 18, 2), 500);
+  /* On arrival one light stroke crosses the silk under the greeting, as a hint that it can be touched. */
+  if (!reduced.matches && window.AMRipple) setTimeout(() => {
+    const y = innerHeight * 0.68, from = innerWidth * 0.32, to = innerWidth * 0.68;
+    const start = performance.now();
+    let prev = null;
+    const stroke = now => {
+      const u = Math.min(1, (now - start) / 1100);
+      const e = 1 - (1 - u) ** 3;
+      const point = { x: from + (to - from) * e, y: y - Math.sin(e * Math.PI) * 14 };
+      if (prev) window.AMRipple.brush(prev.x, prev.y, point.x, point.y, 0.26);
+      prev = point;
+      if (u < 1) requestAnimationFrame(stroke);
+    };
+    requestAnimationFrame(stroke);
+  }, 700);
 })();

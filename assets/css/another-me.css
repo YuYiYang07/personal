@@ -18,11 +18,10 @@ body.am{height:100dvh;padding-bottom:0;overflow:hidden}
 .stage-inner{display:flex;flex-direction:column;align-items:center;width:100%;text-align:center;transition:transform .75s var(--ease),opacity .5s ease}
 html[data-sheet="half"] .stage-inner{transform:translateY(-25dvh) scale(.88)}
 html[data-sheet="full"] .stage-inner{transform:translateY(-25dvh) scale(.88);opacity:0}
-.stage-name{display:flex;align-items:baseline;gap:.6em;font:400 clamp(13px,1.1vw,15px)/1.4 var(--deco);letter-spacing:-.02em;color:var(--muted)}
-.stage-name-sep{opacity:.6}
+.stage-name{font:400 clamp(13px,1.1vw,15px)/1.4 var(--deco);letter-spacing:-.02em;color:var(--muted)}
 .typer{display:grid;align-items:center;width:100%;min-height:1.2em;margin-top:clamp(14px,1.6vw,24px);font:600 clamp(36px,6.2vw,88px)/1.12 var(--sans);letter-spacing:-.045em;white-space:pre-wrap;overflow-wrap:anywhere}
-/* A terminal block cursor: solid while typing, blinking while it waits. */
-.typer-cursor{display:inline-block;width:.48em;height:.86em;margin-left:.06em;vertical-align:-.08em;background:currentColor;animation:am-blink 1.06s steps(1) infinite}
+/* A terminal underscore cursor, a small solid bar on the baseline: steady while typing, blinking while it waits. */
+.typer-cursor{display:inline-block;width:.44em;height:max(3px,.08em);margin-left:.07em;vertical-align:-.1em;background:currentColor;animation:am-blink 1.06s steps(1) infinite}
 .typer.is-typing .typer-cursor{animation:none}
 @keyframes am-blink{50%{opacity:0}}
 .stage-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:clamp(30px,3.6vw,52px)}

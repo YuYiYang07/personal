@@ -1,20 +1,24 @@
-/* another_me background: small ASCII characters that ripple like water where the pointer passes.
- * A coarse grid of cells runs the classic two-buffer wave equation; each moving cell is drawn as a
- * character whose weight follows the wave's height, from "." at the edge of a ring to "@" at its crest.
- * Still water draws nothing, so the page stays empty until someone touches it.
- * Reduced motion turns the effect off. window.AMRipple.drop(x, y, strength) makes a splash from code. */
+/* another_me background: small ASCII characters that follow the pointer like a hand brushed over silk.
+ * The pointer lays a soft, narrow trail on a coarse grid of cells. The trail barely spreads (a little
+ * blur) and fades in about half a second, with a slow sheen running across it, so it reads as cloth
+ * catching the light, not water rings. Each lit cell is drawn as a character, "." at the edge of the
+ * trail to small letters at its middle. Nothing is drawn while the pointer is still.
+ * Reduced motion turns the effect off.
+ * window.AMRipple.brush(x0, y0, x1, y1, amount) and .drop(x, y, amount) let other code touch the silk. */
 (() => {
   const canvas = document.querySelector('.ripple');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
   const html = document.documentElement;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const RAMP = '.,:;~-=+icoxeasw#@';
-  const DAMP = 0.95;
-  const LEVELS = 6;
+  const RAMP = '.,:-~=+icoe';
+  const FADE = 0.9;   // per 60 Hz step
+  const BLUR = 0.06;    // how much each cell takes from its neighbours: small, so the trail stays narrow
+  const RADIUS = 1.1;   // brush radius in cells
+  const LEVELS = 5;
 
   let W = 0, H = 0, dpr = 1, cell = 14, cols = 0, rows = 0;
-  let cur = new Float32Array(0), prev = new Float32Array(0);
+  let field = new Float32Array(0), next = new Float32Array(0);
   let ink = '#1b1d1a';
   let frame = 0, lastT = 0, quiet = 0;
   let last = null;
@@ -29,59 +33,68 @@
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     canvas.style.width = `${W}px`; canvas.style.height = `${H}px`;
     cols = Math.ceil(W / cell) + 2; rows = Math.ceil(H / cell) + 2;
-    cur = new Float32Array(cols * rows); prev = new Float32Array(cols * rows);
+    field = new Float32Array(cols * rows); next = new Float32Array(cols * rows);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
   }
 
-  function drop(x, y, strength = 4, radius = 1) {
+  /* Press a soft round brush into the silk at (x, y). */
+  function drop(x, y, amount = 0.5, radius = RADIUS) {
     if (reduced.matches || !cols) return;
-    const cx = Math.round(x / cell) + 1, cy = Math.round(y / cell) + 1;
-    for (let dy = -radius; dy <= radius; dy++) {
-      for (let dx = -radius; dx <= radius; dx++) {
-        const gx = cx + dx, gy = cy + dy;
-        if (gx < 1 || gy < 1 || gx >= cols - 1 || gy >= rows - 1) continue;
-        const fall = 1 - Math.hypot(dx, dy) / (radius + 1);
-        if (fall > 0) cur[gy * cols + gx] += strength * fall;
+    const gx = x / cell + 0.5, gy = y / cell + 0.5;
+    const reach = Math.ceil(radius * 2);
+    const s2 = 2 * radius * radius;
+    for (let cy = Math.max(1, Math.floor(gy) - reach); cy <= Math.min(rows - 2, Math.floor(gy) + reach); cy++) {
+      for (let cx = Math.max(1, Math.floor(gx) - reach); cx <= Math.min(cols - 2, Math.floor(gx) + reach); cx++) {
+        const d2 = (cx - gx) ** 2 + (cy - gy) ** 2;
+        const i = cy * cols + cx;
+        field[i] = Math.min(1.4, field[i] + amount * Math.exp(-d2 / s2));
       }
     }
     wake();
+  }
+  /* Drag the brush along a segment, half a cell at a time. */
+  function brush(x0, y0, x1, y1, amount = 0.3) {
+    const dist = Math.hypot(x1 - x0, y1 - y0);
+    const n = Math.max(1, Math.ceil(dist / (cell * 0.5)));
+    for (let k = 1; k <= n; k++) drop(x0 + (x1 - x0) * k / n, y0 + (y1 - y0) * k / n, amount);
   }
 
   function step() {
     for (let y = 1; y < rows - 1; y++) {
       for (let x = 1, i = y * cols + 1; x < cols - 1; x++, i++) {
-        const v = (cur[i - 1] + cur[i + 1] + cur[i - cols] + cur[i + cols]) * 0.5 - prev[i];
-        prev[i] = v * DAMP;
+        const around = (field[i - 1] + field[i + 1] + field[i - cols] + field[i + cols]) * 0.25;
+        next[i] = (field[i] * (1 - BLUR) + around * BLUR) * FADE;
       }
     }
-    const t = cur; cur = prev; prev = t;
+    const t = field; field = next; next = t;
   }
 
-  function draw() {
+  function draw(now) {
     ctx.clearRect(0, 0, W, H);
     for (const b of buckets) b.length = 0;
     let energy = 0;
     for (let y = 1; y < rows - 1; y++) {
       for (let x = 1, i = y * cols + 1; x < cols - 1; x++, i++) {
-        const a = Math.abs(cur[i]);
-        energy += a;
-        if (a < 0.28) continue;
-        /* Heights are mapped on a curve, so most of a ring reads as letters and only its edge as dots. */
-        const u = Math.min(1, a / 3.4) ** 0.55;
+        const f = field[i];
+        energy += f;
+        if (f < 0.09) continue;
+        /* A slow diagonal sheen, like light moving over the cloth. */
+        const sheen = 0.78 + 0.22 * Math.sin(x * 0.55 + y * 0.35 - now * 0.005);
+        const u = Math.min(1, f * sheen) ** 0.7;
         const ch = RAMP[Math.min(RAMP.length - 1, Math.floor(u * RAMP.length))];
         const level = Math.min(LEVELS - 1, Math.floor(u * LEVELS));
         buckets[level].push((x - 1) * cell + cell / 2, (y - 1) * cell + cell / 2, ch);
       }
     }
     ctx.fillStyle = ink;
-    ctx.font = `500 ${Math.round(cell * 0.86)}px ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace`;
+    ctx.font = `500 ${Math.round(cell * 0.82)}px ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     for (let l = 0; l < LEVELS; l++) {
       const b = buckets[l];
       if (!b.length) continue;
-      ctx.globalAlpha = 0.22 + (l / (LEVELS - 1)) * 0.55;
+      ctx.globalAlpha = 0.14 + (l / (LEVELS - 1)) * 0.46;
       for (let k = 0; k < b.length; k += 3) ctx.fillText(b[k + 2], b[k], b[k + 1]);
     }
     ctx.globalAlpha = 1;
@@ -90,30 +103,28 @@
 
   function tick(now) {
     frame = 0;
-    /* Step at a steady 60 Hz so the rings spread at the same speed on fast screens. */
+    /* Step at a steady 60 Hz so the trail fades at the same pace on fast screens. */
     const steps = lastT ? Math.min(3, Math.round((now - lastT) / 16.7)) : 1;
     lastT = now;
     for (let s = 0; s < steps; s++) step();
-    const energy = draw();
-    quiet = energy < 1 ? quiet + 1 : 0;
-    if (quiet > 30) { lastT = 0; ctx.clearRect(0, 0, W, H); return; }
+    const energy = draw(now);
+    quiet = energy < 0.3 ? quiet + 1 : 0;
+    if (quiet > 20) { lastT = 0; ctx.clearRect(0, 0, W, H); return; }
     frame = requestAnimationFrame(tick);
   }
   function wake() { if (!frame && !document.hidden) { quiet = 0; frame = requestAnimationFrame(tick); } }
 
-  /* The pointer drags a trail of small drops; a press makes a bigger splash. */
   window.addEventListener('pointermove', event => {
     if (reduced.matches) return;
     const x = event.clientX, y = event.clientY;
     if (last) {
-      const dist = Math.hypot(x - last.x, y - last.y);
-      const n = Math.min(24, Math.max(1, Math.floor(dist / cell)));
-      const strength = Math.min(7, 2.6 + dist / cell * 0.5);
-      for (let k = 1; k <= n; k++) drop(last.x + (x - last.x) * k / n, last.y + (y - last.y) * k / n, strength / Math.sqrt(n) * 2, 0);
+      /* Faster strokes leave a slightly brighter trail, never a wider one. */
+      const speed = Math.hypot(x - last.x, y - last.y);
+      brush(last.x, last.y, x, y, Math.min(0.42, 0.16 + speed / cell * 0.03));
     }
     last = { x, y };
   }, { passive: true });
-  window.addEventListener('pointerdown', event => { if (!event.target.closest('.sheet, button, a, [contenteditable]')) drop(event.clientX, event.clientY, 16, 2); }, { passive: true });
+  window.addEventListener('pointerdown', event => { if (!event.target.closest('.sheet, button, a, [contenteditable]')) drop(event.clientX, event.clientY, 0.9, 1.8); }, { passive: true });
   document.addEventListener('pointerleave', () => { last = null; });
   window.addEventListener('blur', () => { last = null; });
 
@@ -123,5 +134,5 @@
 
   readInk();
   resize();
-  window.AMRipple = { drop };
+  window.AMRipple = { drop, brush };
 })();
