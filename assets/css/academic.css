@@ -4,7 +4,6 @@
 .hero{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100svh - var(--header));max-height:1080px;padding-bottom:clamp(64px,12vh,140px)}
 .hero-eyebrow{font-size:13px;letter-spacing:.02em;color:var(--muted)}
 .hero-name{margin-top:clamp(18px,2.2vw,30px);font:650 clamp(64px,12.6vw,198px)/.86 var(--sans);letter-spacing:-.058em;white-space:nowrap}
-.hero-motto{align-self:flex-start;margin-top:clamp(20px,2.4vw,34px);margin-left:clamp(0px,34vw,520px);font:italic 400 clamp(22px,2.4vw,36px)/1.2 var(--serif);color:var(--ink-2)}
 .hero-inscription{position:absolute;top:clamp(48px,11vh,120px);right:0;display:flex;flex-direction:column;align-items:center;gap:22px}
 /* Stacked characters rather than writing-mode, so spacing never depends on a font's vertical metrics. */
 .hero-inscription p{display:flex;flex-direction:column;align-items:center;gap:.5em;font:400 17px/1 var(--serif);color:var(--ink-2)}
@@ -19,7 +18,6 @@
 .js-motion .reveal-line>span{transform:translateY(105%);transition:transform 1.3s var(--ease-out)}
 .js-motion.is-loaded .reveal-line>span{transform:none}
 .js-motion .hero-name .reveal-line>span{transition-delay:.12s}
-.js-motion .hero-motto>span{transition-delay:.38s}
 .js-motion .hero-inscription p span,.js-motion .seal{opacity:0;transition:opacity .9s ease}
 .js-motion.is-loaded .hero-inscription p span,.js-motion.is-loaded .seal{opacity:1}
 .js-motion.is-loaded .hero-inscription p span:nth-child(1){transition-delay:.6s}
@@ -213,7 +211,6 @@
   .chapter-doodle{display:none}
   .chapter-note{margin-top:18px}
   .chapter-body{grid-column:1 / -1}
-  .hero-motto{margin-left:0}
 }
 @media (max-width:600px){
   .hero{min-height:calc(100svh - var(--header));padding-bottom:72px}
