@@ -31,7 +31,7 @@ Series colours were checked with the dataviz palette validator. Light, on `#faf9
 
 The globe is drawn on a canvas each frame as a pencil sketch, not a render: graphite strokes take their colour from a speckled grain tile, land is hatched with a fine diagonal pattern, the shaded limb gets denser cross-hatching, the rim is two slightly wobbly passes, and the graticule is barely there. Lines stay thin (about 1px) so it reads as pencil rather than ink. A handful of cities are joined by dashed great-circle arcs, after the author's sketch. The only colour is the red watercolor bloom at Singapore: layered irregular washes with a darker drying edge and a little lifted pigment. In the dark theme the same drawing turns into light graphite on dark paper.
 
-Motion: a sliver of the globe sits over the bottom of the hero and turns slowly; scrolling lifts it, turns it towards South-East Asia and moves it into the left column of Education, where it stays. The pin drops, the bloom spreads and the coordinates are written on. Reduced motion places the finished globe directly in Education.
+Motion: a sliver of the globe sits over the bottom of the hero and turns slowly; scrolling lifts it, turns it towards South-East Asia and moves it into the left column of Education. The pin drops on Singapore, the bloom spreads and the coordinates are written on. Scrolling a little further, the globe holds at mid-screen and turns clockwise about its polar axis (as seen from above the North Pole) until a second pin lands on Hangzhou, for the high-school entry; then it scrolls away with the page. Land that crosses the horizon is clipped along the rim, so hatching never spills over the ocean. Reduced motion shows the finished globe with both pins.
 
 ## Covers
 

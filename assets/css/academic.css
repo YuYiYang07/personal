@@ -40,7 +40,8 @@
 /* ---------- Globe ---------- */
 .globe-canvas{position:fixed;left:0;top:0;z-index:0;pointer-events:none}
 main{position:relative;z-index:1}
-.globe-slot{grid-column:1 / 6;grid-row:2;height:clamp(420px,40vw,600px);margin-top:clamp(16px,2vw,32px)}
+/* The slot is taller than the globe: the extra 38vh is where the globe holds still and turns to Hangzhou. */
+.globe-slot{grid-column:1 / 6;grid-row:2;height:calc(clamp(420px,40vw,600px) + 38vh);margin-top:clamp(16px,2vw,32px)}
 #education .chapter-head,#experience .chapter-head{position:static}
 .chapter-exp{overflow-x:clip}
 #education .chapter-body{grid-row:1 / span 2}
@@ -64,15 +65,47 @@ main{position:relative;z-index:1}
 .entry-notes li+li{margin-top:6px}
 .edu{display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
 .entry-minor{margin-top:6px;font-size:13.5px;color:var(--muted)}
-.activities{margin-top:clamp(72px,8vw,112px)}
-.activities-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:14px;font-size:13px;color:var(--muted)}
-.activities-cca{font-variant-numeric:tabular-nums}
-.activities-list{margin:0;padding:0;list-style:none}
-.activities-list li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 32px;padding:22px 0;border-top:1px solid var(--line)}
-.activities-list li:last-child{border-bottom:1px solid var(--line)}
-.activities-list h4{font:500 18px/1.35 var(--sans);letter-spacing:-.015em}
-.activities-role{grid-column:1;font-size:13px;color:var(--muted)}
-.activities-note{grid-column:2;grid-row:1 / 3;font:400 15px/1.65 var(--serif);color:var(--ink-2)}
+/* Activities: folded until asked for; each one opens its details in the side sheet. */
+.acts{margin-top:clamp(40px,4.5vw,64px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.acts summary{display:flex;align-items:center;gap:16px;padding:18px 0;font-size:14px;color:var(--ink-2);cursor:pointer;list-style:none}
+.acts summary::-webkit-details-marker{display:none}
+.acts summary:hover{color:var(--ink)}
+.acts-meta{margin-left:auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.acts-icon{position:relative;flex:none;width:12px;height:12px}
+.acts-icon::before,.acts-icon::after{content:'';position:absolute;left:0;right:0;top:50%;height:1.2px;margin-top:-.6px;background:currentColor;transition:transform .35s var(--ease)}
+.acts-icon::after{transform:rotate(90deg)}
+.acts[open] .acts-icon::after{transform:rotate(0)}
+.acts::details-content{block-size:0;overflow:hidden;transition:block-size .5s var(--ease),content-visibility .5s allow-discrete}
+.acts[open]::details-content{block-size:auto}
+.acts-list{margin:0;padding:0 0 8px;list-style:none}
+.acts-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 16px;width:100%;padding:14px 0;border:0;border-top:1px solid var(--line);background:none;color:inherit;text-align:left}
+.acts-name{font:500 16.5px/1.35 var(--sans);letter-spacing:-.01em;transition:color .2s ease}
+.acts-role{grid-column:1;font-size:13px;color:var(--muted)}
+.acts-arrow{grid-column:2;grid-row:1 / 3;align-self:center;color:var(--muted);transition:transform .3s var(--ease),color .2s ease}
+button.acts-item:hover .acts-name,button.acts-item:hover .acts-arrow{color:var(--accent)}
+button.acts-item:hover .acts-arrow{transform:translateX(4px)}
+.edu-school{margin-top:clamp(56px,6vw,88px)}
+.sheet-link{flex:none;padding:6px 0;border:0;background:none;color:var(--ink-2);font-size:13.5px;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px}
+.sheet-link:hover{color:var(--accent);text-decoration-color:currentColor}
+
+/* Side sheet */
+html.has-sheet{overflow:hidden}
+.sheet{position:fixed;inset:0;z-index:70}
+.sheet[hidden]{display:none}
+.sheet-backdrop{position:absolute;inset:0;background:rgba(10,10,9,.3);opacity:0;transition:opacity .45s ease}
+.sheet-panel{position:absolute;top:0;right:0;bottom:0;width:min(460px,92vw);padding:clamp(60px,8vh,88px) clamp(24px,3vw,40px) 40px;overflow:auto;background:var(--paper);box-shadow:-24px 0 60px rgba(0,0,0,.16);transform:translateX(100%);transition:transform .6s var(--ease)}
+.sheet.is-open .sheet-backdrop{opacity:1}
+.sheet.is-open .sheet-panel{transform:none}
+.sheet-close{position:absolute;top:16px;right:16px;display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink)}
+.sheet-close:hover{border-color:var(--line-strong);background:var(--card)}
+.sheet-kicker{font-size:12px;letter-spacing:.08em;color:var(--muted)}
+.sheet-title{margin-top:10px;font:600 clamp(22px,2vw,27px)/1.22 var(--sans);letter-spacing:-.02em}
+.sheet-role{margin-top:10px;font-size:14px;line-height:1.5;color:var(--muted)}
+.sheet-points{margin:28px 0 0;padding:0;list-style:none;font:400 17px/1.7 var(--serif);color:var(--ink-2)}
+.sheet-points li{position:relative;padding:12px 0 12px 22px;border-top:1px solid var(--line)}
+.sheet-points li:last-child{border-bottom:1px solid var(--line)}
+.sheet-points li::before{content:'';position:absolute;left:2px;top:1.4em;width:10px;height:1px;background:var(--accent)}
+.sheet-more{display:inline-block;margin-top:28px;font-size:14px;color:var(--accent);text-underline-offset:4px}
 .edu-gpa{display:flex;flex-direction:column;align-items:flex-end;text-align:right}
 .edu-gpa-n{font:400 clamp(72px,8.4vw,132px)/.82 var(--serif);letter-spacing:-.045em}
 .edu-gpa-l{margin-top:12px;font-size:12px;letter-spacing:.06em;color:var(--muted)}
@@ -243,6 +276,7 @@ main{position:relative;z-index:1}
 @media (max-width:820px){
   .chapter{padding-top:clamp(96px,22vw,140px)}
   .globe-slot{grid-column:1 / -1;grid-row:2;height:clamp(280px,78vw,380px);margin:0 0 24px}
+  .edu-school .sheet-link{align-self:flex-start}
   #education .chapter-body{grid-row:3}
   .chapter-exp .exp-list{grid-column:1 / -1;grid-row:2;margin-top:0}
   .exp-panel{grid-column:1 / -1;grid-row:3;margin:40px calc(var(--gutter) * -1) 0 0}
@@ -259,8 +293,6 @@ main{position:relative;z-index:1}
   .hero-name{font-size:clamp(52px,17vw,96px)}
   .hero-tail{display:block;margin:10px 0 0 .15em}
   .edu{flex-direction:column;align-items:flex-start}
-  .activities-list li{grid-template-columns:1fr}
-  .activities-note{grid-column:1;grid-row:auto;margin-top:8px}
   .edu-gpa{align-items:flex-start;text-align:left}
   .next-hand{right:auto;left:20px;bottom:-30px;font-size:22px}
   .drawer-grid{grid-template-columns:1fr}
@@ -270,5 +302,5 @@ main{position:relative;z-index:1}
   .drawer-bottom{flex-wrap:wrap}
 }
 @media (prefers-reduced-motion:reduce){
-  .work-title,.work-row,.work-preview,.node,.next-lines path,.drawer,.exp-panel,.exp-photo{transition:none!important}
+  .work-title,.work-row,.work-preview,.node,.next-lines path,.drawer,.exp-panel,.exp-photo,.sheet-panel,.sheet-backdrop,.acts::details-content{transition:none!important}
 }

@@ -1,7 +1,8 @@
 /* A pencil-sketch globe.
  * It peeks over the bottom edge of the hero, rises and turns as you scroll, and settles on the left of the
- * Education chapter (the .globe-slot), where it stays and scrolls away with the page. On arrival a pin
- * drops on Singapore and a little red watercolor blooms under it.
+ * Education chapter (the .globe-slot). On arrival a pin drops on Singapore and a little red watercolor
+ * blooms under it. Scrolling a little further, the globe holds still and turns clockwise about its polar
+ * axis (seen from above the North Pole) until a second pin lands on Hangzhou; then it scrolls away.
  * Drawing: Natural Earth 1:110m land (academic-globe-data.js), orthographic projection, graphite strokes
  * with grain, hatching for land and for the shaded limb, a faint graticule and a few connected nodes. */
 (() => {
@@ -14,9 +15,16 @@
   const reducedQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const RAD = Math.PI / 180;
   const SG = [103.82 * RAD, 1.35 * RAD];
+  const HZ = [120.16 * RAD, 30.27 * RAD];
+  const PINS = {
+    sg: { at: SG, label: ['Singapore', '新加坡'], coords: '1.35° N · 103.82° E' },
+    hz: { at: HZ, label: ['Hangzhou', '杭州'], coords: '30.27° N · 120.16° E' }
+  };
   const NODES = [[103.82, 1.35], [120.16, 30.27], [139.69, 35.69], [151.21, -33.87], [77.21, 28.61], [-0.13, 51.51], [-74.0, 40.71], [-122.42, 37.77], [36.82, -1.29], [55.27, 25.2]].map(([a, b]) => [a * RAD, b * RAD]);
   const LINKS = [[0, 1], [0, 2], [0, 3], [0, 4], [0, 9], [1, 2], [4, 9], [9, 5], [5, 6], [6, 7], [5, 8], [8, 9]];
   const rings = data.land.map(r => Float64Array.from(r, v => v * RAD));
+  /* Antarctica's outline runs along the map edge; it is never in view here, so it is left out of the fill. */
+  const fillRings = rings.filter(r => { let min = Infinity; for (let i = 1; i < r.length; i += 2) min = Math.min(min, r[i]); return min > -60 * RAD; });
 
   let W = 0;
   let H = 0;
@@ -26,7 +34,7 @@
   let spin = 0;
   let last = performance.now();
   let raf = 0;
-  let pinStart = null;
+  const pinStart = { sg: null, hz: null };
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, t) => a + (b - a) * t;
@@ -125,6 +133,44 @@
   }
   const arcs = LINKS.map(([a, b]) => slerpArc(NODES[a], NODES[b]));
 
+  /* Clip one ring to the visible hemisphere and add it to the current path. */
+  function traceClipped(P, r, cx, cy, R) {
+    const n = r.length / 2;
+    const vis = new Array(n);
+    let first = -1;
+    for (let i = 0; i < n; i += 1) { vis[i] = P(r[i * 2], r[i * 2 + 1]); if (first < 0 && vis[i][2] > 0) first = i; }
+    if (first < 0) return;
+    const onRim = (a, b) => {
+      /* Interpolate to the horizon (c = 0) between a visible and a hidden point, then snap to the rim. */
+      const t = a.c / (a.c - b.c);
+      let dl = b.lam - a.lam;
+      if (dl > Math.PI) dl -= 2 * Math.PI; else if (dl < -Math.PI) dl += 2 * Math.PI;
+      const [x, y] = P(a.lam + dl * t, a.phi + (b.phi - a.phi) * t);
+      return Math.atan2(y - cy, x - cx);
+    };
+    let exitAngle = null;
+    let started = false;
+    for (let k = 0; k <= n; k += 1) {
+      const i = (first + k) % n;
+      const j = (first + k + n - 1) % n;
+      const cur = { lam: r[i * 2], phi: r[i * 2 + 1], c: vis[i][2] };
+      const prev = { lam: r[j * 2], phi: r[j * 2 + 1], c: vis[j][2] };
+      if (k > 0 && prev.c > 0 && cur.c <= 0) exitAngle = onRim(prev, cur);
+      if (cur.c > 0) {
+        if (k > 0 && prev.c <= 0 && exitAngle !== null) {
+          const entry = onRim(cur, prev);
+          let d = entry - exitAngle;
+          while (d > Math.PI) d -= 2 * Math.PI;
+          while (d < -Math.PI) d += 2 * Math.PI;
+          ctx.arc(cx, cy, R, exitAngle, entry, d < 0);
+          exitAngle = null;
+        }
+        if (!started) { ctx.moveTo(vis[i][0], vis[i][1]); started = true; } else ctx.lineTo(vis[i][0], vis[i][1]);
+      }
+    }
+    ctx.closePath();
+  }
+
   /* ---------- drawing ---------- */
   function sketchCircle(cx, cy, R, passes, width, alpha) {
     for (let p = 0; p < passes; p += 1) {
@@ -164,20 +210,10 @@
     ctx.strokeStyle = ink(0.16);
     ctx.stroke();
 
-    /* Land: hatched fill, clipped at the horizon. */
+    /* Land: hatched fill, clipped at the horizon. Where a coastline goes behind the globe, the outline
+       follows the rim from where it left to where it comes back. */
     ctx.beginPath();
-    for (const r of rings) {
-      const n = r.length / 2;
-      let visible = false;
-      for (let i = 0; i < n; i += 1) {
-        let [x, y, c] = P(r[i * 2], r[i * 2 + 1]);
-        if (c > 0) visible = true;
-        else { const dx = x - cx; const dy = y - cy; const m = Math.hypot(dx, dy) || 1; x = cx + dx / m * R; y = cy + dy / m * R; }
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      if (!visible) continue;
-      ctx.closePath();
-    }
+    for (const r of fillRings) traceClipped(P, r, cx, cy, R);
     ctx.fillStyle = pat.land;
     ctx.globalAlpha = 0.5;
     ctx.fill('evenodd');
@@ -262,8 +298,8 @@
     bloomCanvas = c;
     return c;
   }
-  function drawPin(P, R, t) {
-    const [sx, sy, c] = P(SG[0], SG[1]);
+  function drawPin(P, R, t, pin, labelAlpha = 1) {
+    const [sx, sy, c] = P(pin.at[0], pin.at[1]);
     if (c <= 0.1) return;
     const drop = clamp(t / 520, 0, 1);
     const fall = (1 - (1 - drop) ** 3) ;
@@ -298,7 +334,7 @@
     }
     if (write > 0) {
       const zh = html.lang.startsWith('zh');
-      const lines = [zh ? '新加坡' : 'Singapore', '1.35° N · 103.82° E'];
+      const lines = [pin.label[zh ? 1 : 0], pin.coords];
       const fs = clamp(R * 0.075, 13, 18) * dpr;
       ctx.font = `${fs}px "Segoe Print", "Patrick Hand", cursive`;
       const tx = sx + 16 * dpr;
@@ -307,6 +343,7 @@
       ctx.beginPath();
       ctx.rect(tx - 2, ty - fs * 1.4, width * ease(write), fs * 3.2);
       ctx.clip();
+      ctx.globalAlpha = labelAlpha;
       /* A paper halo keeps the note legible over the hatching. */
       const paper = html.dataset.theme === 'dark' ? 'rgba(18,19,17,.9)' : 'rgba(243,241,234,.92)';
       ctx.lineJoin = 'round';
@@ -330,19 +367,25 @@
     last = now;
     const reduced = reducedQuery.matches;
     const rect = slot.getBoundingClientRect();
-    const slotCenterDoc = rect.top + window.scrollY + rect.height / 2;
-    const end = Math.max(1, slotCenterDoc - H / 2);
-    const p = reduced ? 1 : clamp(window.scrollY / end, 0, 1);
-    const e = ease(p);
     const mobile = W < 820;
+    /* On wide screens the slot is taller than the globe by `travel`: the globe holds at mid-screen while
+       you scroll through it (and turns to Hangzhou), like position: sticky. Phones skip the hold. */
+    const travel = mobile ? 0 : H * 0.38;
+    const baseH = Math.max(1, rect.height - travel);
+    const anchorY = rect.top + baseH / 2;
+    const end = Math.max(1, anchorY + window.scrollY - H / 2);
+    const p = reduced ? 1 : clamp(window.scrollY / end, 0, 1);
+    const p2 = reduced ? 1 : clamp((window.scrollY - end) / (mobile ? H * 0.16 : travel), 0, 1);
+    const e = ease(p);
+    const e2 = ease(p2);
 
-    /* A: a sliver over the bottom of the hero. B: centred in the slot, pushed towards the left. */
+    /* A: a sliver over the bottom of the hero. B: in the slot, pushed towards the left. */
     const RA = mobile ? W * 0.95 : clamp(W * 0.5, 380, 760);
     const ax = mobile ? W * 0.5 : W * 0.56;
     const ay = H + RA * (mobile ? 0.64 : 0.8);
-    const RB = Math.min(rect.width * (mobile ? 0.5 : 0.6), rect.height * 0.47);
+    const RB = Math.min(rect.width * (mobile ? 0.5 : 0.6), baseH * 0.47);
     const bx = rect.left + rect.width * (mobile ? 0.5 : 0.42);
-    const by = rect.top + rect.height / 2;
+    const by = clamp(H / 2, anchorY, anchorY + travel);
     const R = lerp(RA, RB, e);
     const cx = lerp(ax, bx, e);
     const cy = lerp(ay, by, e);
@@ -351,7 +394,8 @@
     const lamIdle = 20 + spin;
     const lamB = 92;
     const d = ((lamB - lamIdle + 540) % 360) - 180;
-    const lam0 = (lamIdle + d * e) * RAD;
+    /* Stage 2: clockwise about the polar axis, so the view moves east from Singapore to Hangzhou. */
+    const lam0 = (lamIdle + d * e + 20 * e2) * RAD;
     const phi0 = lerp(26, 12, e) * RAD;
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -361,11 +405,17 @@
     if (onScreen) {
       const P = drawGlobe(cx * dpr, cy * dpr, R * dpr, lam0, phi0);
       if (p >= 0.985) {
-        if (pinStart === null) pinStart = reduced ? now - 4000 : now;
-        const t = now - pinStart;
-        drawPin(P, R * dpr, t);
+        if (pinStart.sg === null) pinStart.sg = reduced ? now - 4000 : now;
+        const t = now - pinStart.sg;
+        drawPin(P, R * dpr, t, PINS.sg, lerp(1, 0.45, e2));
         animating = t < 2200;
-      } else if (p < 0.9) pinStart = null;
+      } else if (p < 0.9) pinStart.sg = null;
+      if (p2 >= 0.97) {
+        if (pinStart.hz === null) pinStart.hz = reduced ? now - 4000 : now;
+        const t = now - pinStart.hz;
+        drawPin(P, R * dpr, t, PINS.hz);
+        animating = animating || t < 2200;
+      } else if (p2 < 0.85) pinStart.hz = null;
     }
     const heroVisible = window.scrollY < H;
     if ((!reduced && p < 0.02 && heroVisible) || animating) schedule();
