@@ -27,6 +27,12 @@ Motion is used once per element and never hijacks scrolling. The hero name and m
 
 Series colours were checked with the dataviz palette validator. Light, on `#faf9f4`: clay `#c8653b`, blue `#356fa8`, olive `#6b8f3a`. Dark, on `#1c1d1a`: clay `#d9774c`, blue `#4f95d6`, olive `#86a84e`. All checks pass in both. Charts read these as CSS variables, so they follow the theme without redrawing. Text never takes a series colour. Lines are 2px with ringed end markers and direct labels; bars are at most 24px thick with a 4px rounded data end; gridlines are solid hairlines; every chart has hover values and a data table. The calendar heatmap uses one clay ramp per theme, running from near the surface (few loans) to strongest (many).
 
+## Sketch globe
+
+The globe is drawn on a canvas each frame as a pencil sketch, not a render: graphite strokes take their colour from a speckled grain tile, land is hatched with a fine diagonal pattern, the shaded limb gets denser cross-hatching, the rim is two slightly wobbly passes, and the graticule is barely there. Lines stay thin (about 1px) so it reads as pencil rather than ink. A handful of cities are joined by dashed great-circle arcs, after the author's sketch. The only colour is the red watercolor bloom at Singapore: layered irregular washes with a darker drying edge and a little lifted pigment. In the dark theme the same drawing turns into light graphite on dark paper.
+
+Motion: a sliver of the globe sits over the bottom of the hero and turns slowly; scrolling lifts it, turns it towards South-East Asia and moves it into the left column of Education, where it stays. The pin drops, the bloom spreads and the coordinates are written on. Reduced motion places the finished globe directly in Education.
+
 ## Covers
 
 Seven covers in one hand, drawn by `scripts/draw-covers.mjs` with Rough.js: ink outlines with a slight double stroke, hatching (排线) on shadow sides and cross-hatching for texture, then colour in one of two media.
@@ -43,9 +49,13 @@ Seven covers in one hand, drawn by `scripts/draw-covers.mjs` with Rough.js: ink 
 
 Watercolor is an SVG filter: displaced organic edge, low-frequency mottling, faint granulation and a darker drying rim. Oil pastel is thick hachure strokes broken up by a paper-tooth mask. Saturation stays low; backgrounds are transparent. Each drawing is fitted to the 1200 × 800 frame by measuring its painted pixels. In the dark theme the page inverts the covers' lightness (keeping hue), so they read as light ink on dark paper.
 
-## Handwriting and doodles
+## Type accents and doodles
 
-Notes are written in EMS Felix, a single-stroke font (SIL OFL) whose glyphs are pen centrelines, so they can be drawn in writing order rather than faded in. The doodles (boat, book, robotic arm, laurel, arrow) use the same Rough.js hand as the covers and are stroked in the current text colour, so they follow the theme. Everything is drawn once when it scrolls into view.
+Handwritten notes ("so far", "pick one", "to be continued...", "Yu with you") are set in Segoe Print, with Patrick Hand (SIL OFL) bundled for systems without it, and are written on from left to right. The hero's small lines and the report figure captions use OpenDyslexic (SIL OFL) as a semi-decorative face. The doodles (boat, laurel, arrow) share the covers' Rough.js hand, are stroked thin in the current text colour, and are drawn once when they scroll into view.
+
+## Experience mosaic and footer drawer
+
+The experience photos sit in one large panel, black on the light page and paper-coloured on the dark one, that slides in from the right edge; its cells pop in one after another, like the calendar heatmap. The footer is a drawer after the SP Chinese Orchestra site: a tab under the torn-paper edge, which slides the footer up with the vertical inscription 懿想天开 洋帆启航 and its seal.
 
 ## Drawings
 
