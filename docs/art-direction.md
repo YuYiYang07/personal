@@ -29,9 +29,9 @@ Series colours were checked with the dataviz palette validator. Light, on `#faf9
 
 ## Sketch globe
 
-The globe is drawn on a canvas each frame as a pencil sketch, not a render: graphite strokes take their colour from a speckled grain tile, land is hatched with a fine diagonal pattern, the shaded limb gets denser cross-hatching, the rim is two slightly wobbly passes, and the graticule is barely there. Lines stay thin (about 1px) so it reads as pencil rather than ink. A handful of cities are joined by dashed great-circle arcs, after the author's sketch. The only colour is the red watercolor bloom at Singapore: layered irregular washes with a darker drying edge and a little lifted pigment. In the dark theme the same drawing turns into light graphite on dark paper.
+The globe is drawn on a canvas each frame as a pencil sketch, not a render: graphite strokes take their colour from a speckled grain tile, land is hatched with a fine diagonal pattern, the shaded limb gets denser cross-hatching, the rim is two slightly wobbly passes, and the graticule is barely there. Lines stay thin (about 1px) so it reads as pencil rather than ink. A handful of cities are joined by dashed great-circle arcs, after the author's sketch. The only colour is the red head of each pin (the earlier watercolor bloom was removed as too muddy). In the dark theme the same drawing turns into light graphite on dark paper.
 
-Motion: a sliver of the globe sits over the bottom of the hero and turns slowly; scrolling lifts it, turns it towards South-East Asia and moves it into the left column of Education. The pin drops on Singapore, the bloom spreads and the coordinates are written on. Scrolling a little further, the globe holds at mid-screen and turns clockwise about its polar axis (as seen from above the North Pole) until a second pin lands on Hangzhou, for the high-school entry; then it scrolls away with the page. Land that crosses the horizon is clipped along the rim, so hatching never spills over the ocean. Reduced motion shows the finished globe with both pins.
+Motion: a sliver of the globe sits over the bottom of the hero and turns slowly; scrolling lifts it, turns it towards South-East Asia and moves it into the left column of Education. The pin drops on Singapore and the coordinates are written on. Scrolling a little further, the globe holds at mid-screen and turns clockwise about its polar axis (as seen from above the North Pole) until a pin lands on Hangzhou, for the high-school entry, and the Singapore pin fades out; then it scrolls away with the page. Land that crosses the horizon is clipped along the rim, so hatching never spills over the ocean. Reduced motion shows the finished globe with both pins.
 
 ## Covers
 
@@ -51,11 +51,11 @@ Watercolor is an SVG filter: displaced organic edge, low-frequency mottling, fai
 
 ## Type accents and doodles
 
-Handwritten notes ("so far", "pick one", "to be continued...", "Yu with you") are set in Segoe Print, with Patrick Hand (SIL OFL) bundled for systems without it, and are written on from left to right. The hero's small lines and the report figure captions use OpenDyslexic (SIL OFL) as a semi-decorative face. The doodles (boat, laurel, arrow) share the covers' Rough.js hand, are stroked thin in the current text colour, and are drawn once when they scroll into view.
+Handwritten notes ("pick one", "to be continued...", "Yu with you") are set in Segoe Print, with Patrick Hand (SIL OFL) bundled for systems without it, and are written on from left to right. The hero's small lines and the report figure captions use OpenDyslexic (SIL OFL) as a semi-decorative face. The doodles (boat, laurel, arrow) share the covers' Rough.js hand, are stroked thin in the current text colour, and are drawn once when they scroll into view.
 
 ## Experience mosaic and footer drawer
 
-The experience photos sit in one large panel, black on the light page and paper-coloured on the dark one, that slides in from the right edge; its cells pop in one after another, like the calendar heatmap. The footer is a drawer after the SP Chinese Orchestra site: a tab under the torn-paper edge, which slides the footer up with the vertical inscription 懿想天开 洋帆启航 and its seal.
+The experience photos sit in one large panel, black on the light page and paper-coloured on the dark one, that slides in from the right edge; its cells pop in one after another, like the calendar heatmap. The footer is a drawer after the SP Chinese Orchestra site: a tab under the torn-paper edge slides it up. Inside, the desktop layout follows the GoodFarm footer: name, two lines (with 懿想天开，洋帆启航) and the address on the left, pages in the middle, a 4 × 2 grid of social icons (Simple Icons, CC0) on the right, and the school on the bottom line. On phones the eight icons form a single row.
 
 ## Drawings
 

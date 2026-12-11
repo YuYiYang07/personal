@@ -1,5 +1,5 @@
 /* Handwritten notes and pencil doodles, revealed once when they come into view.
- *   <span class="hand">so far</span>                text in Segoe Print (Patrick Hand fallback); written on left to right
+ *   <span class="hand">pick one</span>              text in Segoe Print (Patrick Hand fallback); written on left to right
  *   <span class="doodle" data-doodle="arm"></span>   a hand-drawn doodle, drawn stroke by stroke
  * Optional data-hand-delay (ms) holds a reveal back. Decorative doodles are aria-hidden.
  * Reduced motion shows everything finished. */

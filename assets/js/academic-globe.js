@@ -1,8 +1,8 @@
 /* A pencil-sketch globe.
  * It peeks over the bottom edge of the hero, rises and turns as you scroll, and settles on the left of the
- * Education chapter (the .globe-slot). On arrival a pin drops on Singapore and a little red watercolor
- * blooms under it. Scrolling a little further, the globe holds still and turns clockwise about its polar
- * axis (seen from above the North Pole) until a second pin lands on Hangzhou; then it scrolls away.
+ * Education chapter (the .globe-slot). On arrival a pin drops on Singapore. Scrolling a little further,
+ * the globe holds still and turns clockwise about its polar axis (seen from above the North Pole) until a
+ * pin lands on Hangzhou, and the Singapore pin fades away; then the globe scrolls off with the page.
  * Drawing: Natural Earth 1:110m land (academic-globe-data.js), orthographic projection, graphite strokes
  * with grain, hatching for land and for the shaded limb, a faint graticule and a few connected nodes. */
 (() => {
@@ -257,63 +257,17 @@
     return P;
   }
 
-  /* Red watercolor, made once: layered irregular washes with a darker drying edge. */
-  let bloomCanvas = null;
-  function bloom() {
-    if (bloomCanvas) return bloomCanvas;
-    const S = 220;
-    const c = document.createElement('canvas');
-    c.width = c.height = S;
-    const g = c.getContext('2d');
-    const blob = (r, wob, seed) => {
-      g.beginPath();
-      for (let i = 0; i <= 64; i += 1) {
-        const a = (i / 64) * Math.PI * 2;
-        const k = 1 + wob * (Math.sin(a * 3 + seed) * 0.5 + Math.sin(a * 5 + seed * 2.3) * 0.3 + Math.sin(a * 9 + seed * 0.7) * 0.2);
-        const x = S / 2 + Math.cos(a) * r * k;
-        const y = S / 2 + Math.sin(a) * r * k * 0.92;
-        if (i === 0) g.moveTo(x, y); else g.lineTo(x, y);
-      }
-      g.closePath();
-    };
-    g.filter = 'blur(2px)';
-    for (let i = 0; i < 6; i += 1) {
-      blob(58 + i * 6, 0.16 + i * 0.02, i * 1.7);
-      g.fillStyle = `rgba(196,64,46,${0.16 - i * 0.015})`;
-      g.fill();
-    }
-    g.filter = 'blur(1.2px)';
-    blob(84, 0.2, 4.2);
-    g.strokeStyle = 'rgba(160,40,30,.45)';
-    g.lineWidth = 3;
-    g.stroke();
-    g.filter = 'none';
-    /* Granulation: lift a little pigment here and there. */
-    g.globalCompositeOperation = 'destination-out';
-    for (let i = 0; i < 900; i += 1) {
-      g.fillStyle = `rgba(0,0,0,${Math.random() * 0.35})`;
-      g.fillRect(Math.random() * S, Math.random() * S, 1.5, 1.5);
-    }
-    g.globalCompositeOperation = 'source-over';
-    bloomCanvas = c;
-    return c;
-  }
-  function drawPin(P, R, t, pin, labelAlpha = 1) {
+  function drawPin(P, R, t, pin, alpha = 1) {
+    if (alpha <= 0.01) return;
     const [sx, sy, c] = P(pin.at[0], pin.at[1]);
     if (c <= 0.1) return;
     const drop = clamp(t / 520, 0, 1);
     const fall = (1 - (1 - drop) ** 3) ;
-    const grow = clamp((t - 380) / 1100, 0, 1);
-    const write = clamp((t - 900) / 1100, 0, 1);
-    if (grow > 0) {
-      const size = R * 0.36 * (0.35 + 0.65 * ease(grow));
-      ctx.globalAlpha = 0.9 * ease(grow);
-      ctx.drawImage(bloom(), sx - size / 2, sy - size / 2, size, size);
-      ctx.globalAlpha = 1;
-    }
+    const write = clamp((t - 600) / 1100, 0, 1);
+    ctx.save();
+    ctx.globalAlpha = alpha;
     const y = sy - (1 - fall) * 70 * dpr;
     const h = 26 * dpr;
-    ctx.save();
     ctx.lineCap = 'round';
     ctx.strokeStyle = pat.grain;
     ctx.lineWidth = 1.2 * dpr;
@@ -343,7 +297,6 @@
       ctx.beginPath();
       ctx.rect(tx - 2, ty - fs * 1.4, width * ease(write), fs * 3.2);
       ctx.clip();
-      ctx.globalAlpha = labelAlpha;
       /* A paper halo keeps the note legible over the hatching. */
       const paper = html.dataset.theme === 'dark' ? 'rgba(18,19,17,.9)' : 'rgba(243,241,234,.92)';
       ctx.lineJoin = 'round';
@@ -375,7 +328,8 @@
     const anchorY = rect.top + baseH / 2;
     const end = Math.max(1, anchorY + window.scrollY - H / 2);
     const p = reduced ? 1 : clamp(window.scrollY / end, 0, 1);
-    const p2 = reduced ? 1 : clamp((window.scrollY - end) / (mobile ? H * 0.16 : travel), 0, 1);
+    /* The turn takes the first 60% of the hold, so the Hangzhou pin lands while that school is mid-screen. */
+    const p2 = reduced ? 1 : clamp((window.scrollY - end) / (mobile ? H * 0.16 : travel * 0.6), 0, 1);
     const e = ease(p);
     const e2 = ease(p2);
 
@@ -407,7 +361,9 @@
       if (p >= 0.985) {
         if (pinStart.sg === null) pinStart.sg = reduced ? now - 4000 : now;
         const t = now - pinStart.sg;
-        drawPin(P, R * dpr, t, PINS.sg, lerp(1, 0.45, e2));
+        const hzAge = pinStart.hz === null ? -1 : now - pinStart.hz;
+        const sgAlpha = hzAge < 0 ? 1 : clamp(1 - hzAge / 450, 0, 1);
+        drawPin(P, R * dpr, t, PINS.sg, sgAlpha);
         animating = t < 2200;
       } else if (p < 0.9) pinStart.sg = null;
       if (p2 >= 0.97) {
