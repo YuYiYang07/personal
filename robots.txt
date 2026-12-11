@@ -1,0 +1,8 @@
+# yuyiyang.me: three pages (another-me.html, academic.html, about.html), listed in the sitemap.
+# Source notes and build scripts in the repository are not pages, so they stay out of search results.
+User-agent: *
+Allow: /
+Disallow: /docs/
+Disallow: /scripts/
+
+Sitemap: https://yuyiyang.me/sitemap.xml

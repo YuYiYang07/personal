@@ -23,7 +23,7 @@ const server = createServer(async (request, response) => {
     if (segments.some(segment => segment.startsWith('.'))) {
       response.writeHead(403); response.end('Forbidden'); return;
     }
-    const route = pathname === '/' ? '/academic.html' : pathname === '/favicon.ico' ? '/assets/images/personal-mark.svg' : pathname;
+    const route = pathname === '/' ? '/another-me.html' : pathname === '/favicon.ico' ? '/assets/images/personal-mark.svg' : pathname;
     const path = resolve(root, `.${route}`);
     const fromRoot = relative(root, path);
     if (fromRoot.startsWith('..') || isAbsolute(fromRoot)) {
@@ -40,4 +40,4 @@ const server = createServer(async (request, response) => {
 });
 
 server.on('error', error => { console.error(`Preview server: ${error.message}`); process.exitCode = 1; });
-server.listen(port, '127.0.0.1', () => console.log(`Academic: http://127.0.0.1:${port}/academic.html`));
+server.listen(port, '127.0.0.1', () => console.log(`Dear Yu (landing page): http://127.0.0.1:${port}/  ·  Academic: http://127.0.0.1:${port}/academic.html`));
