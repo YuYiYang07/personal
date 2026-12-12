@@ -75,12 +75,14 @@
   const reelEl = $('.reel'), stage = $('.reel-stage'), scene = $('.stack-scene'), stackEl = $('.stack');
   const braceCv = $('.reel-brace'), panel = $('.age-panel'), caption = $('.reel-caption'), tunnelCv = $('.tunnel'), live = $('[data-reel-live]');
   const N = R.count;
-  const shotId = [];
-  for (const s of R.shots) for (let i = 0; i < s.n; i++) shotId[s.start + i] = s.id;
-  const groupByShot = {};
-  LIFE.ages.forEach((g, gi) => g.shots.forEach(id => { groupByShot[id] = gi; }));
-  const groupOf = i => groupByShot[shotId[i]] ?? 0;
-  const groupEnd = LIFE.ages.map((_, gi) => { let e = 0; for (let i = 0; i < N; i++) if (groupOf(i) === gi) e = i; return e; });
+  /* each age starts at a frame ([shot, frame within it]) and runs until the next age starts */
+  const shotStart = {};
+  for (const s of R.shots) shotStart[s.id] = s.start;
+  const starts = LIFE.ages.map(g => clamp((shotStart[g.start[0]] ?? 0) + (g.start[1] || 0), 0, N - 1));
+  const groupIdx = [];
+  for (let i = 0, gi = 0; i < N; i++) { while (gi + 1 < starts.length && i >= starts[gi + 1]) gi++; groupIdx[i] = gi; }
+  const groupOf = i => groupIdx[i] ?? 0;
+  const groupEnd = LIFE.ages.map((_, gi) => (gi + 1 < starts.length ? starts[gi + 1] : N) - 1);
 
   /* one sheet per drawing, each a little out of line, as a hand-stacked pile is */
   let seed = 9;
@@ -161,6 +163,7 @@
       L.el.classList.toggle('is-set', r > 0.5 && inSet);
     }
     stage.classList.toggle('is-revealed', reveal > 0.5);
+    panel.inert = reveal <= 0.5;
     drawBrace();
   }
 
@@ -232,13 +235,24 @@
     shownGroup = gi;
     const g = LIFE.ages[gi], k = locale === 'zh' ? 1 : 0;
     const fill = () => {
-      $('.age-years', panel).textContent = g.years;
+      $('.age-years', panel).textContent = g.year;
       $('.age-en', panel).textContent = String(g.age);
       const zh = $('.age-zh', panel);
       zh.textContent = g.zhAge;
       const sui = document.createElement('span'); sui.className = 'sui'; sui.textContent = '歲'; zh.append(sui);
       $('.age-title', panel).textContent = g.title[k];
       $('.age-text', panel).textContent = g.text[k];
+      /* an optional button under the text, e.g. a year's summary */
+      const more = $('.age-more', panel);
+      more.replaceChildren();
+      if (g.link) {
+        const b = document.createElement(g.link.href ? 'a' : 'button');
+        b.className = 'age-link';
+        b.textContent = g.link.label;
+        if (g.link.href) b.href = g.link.href;
+        else { b.type = 'button'; b.setAttribute('aria-disabled', 'true'); const soon = document.createElement('span'); soon.className = 'age-link-soon'; soon.textContent = t('soon', '即将上线'); b.append(soon); }
+        more.append(b);
+      }
       panel.classList.remove('is-changing');
     };
     if (first || reduced.matches) fill();

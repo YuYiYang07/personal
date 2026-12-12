@@ -35,6 +35,13 @@ html[lang="zh-Hans"] .age-en{display:none}
 html[lang="zh-Hans"] .age-zh{display:inline}
 .age-title{margin-top:clamp(18px,2vw,28px);font:400 15px/1.5 var(--deco);letter-spacing:-.02em;color:var(--ink)}
 .age-text{margin-top:10px;max-width:40ch;font:400 13px/1.8 var(--deco);letter-spacing:-.025em;word-spacing:-.06em;color:var(--ink-2)}
+.age-more{margin-top:22px}
+.age-more:empty{display:none}
+.age-link{display:inline-flex;align-items:center;gap:10px;height:38px;padding:0 16px;border:1px solid var(--line-strong);border-radius:999px;background:transparent;font:500 13px/1 var(--sans);letter-spacing:.01em;color:var(--ink);text-decoration:none;transition:border-color .2s ease,background-color .2s ease}
+.is-revealed .age-link{pointer-events:auto}
+a.age-link:hover{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.age-link[aria-disabled="true"]{cursor:default}
+.age-link-soon{font:400 11px/1 var(--deco);letter-spacing:-.02em;color:var(--muted)}
 .age-panel.is-changing{opacity:.15!important;transition-duration:.15s}
 
 .reel-caption{position:absolute;left:var(--gutter);bottom:calc(var(--tab) + 22px);font:500 11px/1 var(--mono);letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
