@@ -51,13 +51,13 @@ window.PERSONAL_LIFE = {
       age: 18, zhAge: '十八', year: '2025', start: ['dock', 0],
       title: ['Engineering what comes next', '动手做出下一步'],
       text: ['Singapore Polytechnic, Diploma in Applied AI & Analytics. From “Hello World” to YOLO models running on edge devices.', '进入新加坡理工学院，读应用人工智能与分析。从 “Hello World” 走到在边缘设备上运行 YOLO 模型。'],
-      link: { label: 'summary 2025', href: '' }
+      link: { label: 'summary 2025', href: 'https://docs.google.com/document/d/1IcjmMDkGir5S6MX3Vo9gegNx46hyLrhS/edit?usp=drive_link&ouid=112146561680523432331&rtpof=true&sd=true' }
     },
     {
       age: 19, zhAge: '十九', year: '2026', start: ['takeoff', 0],
       title: ['The ground fell away', '腾飞'],
       text: ['Full-stack work, embedded AI, robotics, a WRO team, a turn as school speaker. The ground fell away, and I found I could fly.', '全栈开发、嵌入式 AI、机器人，参加 WRO，也做过学校的演讲者。地面远去，我发现自己也能飞。'],
-      link: { label: 'summary 2026', href: '' }
+      link: { label: 'summary 2026', href: 'https://docs.google.com/document/d/1mO1jmPV3i_Sx-AhHfpYlmA3-7nqHjW7X/edit?usp=drive_link&ouid=112146561680523432331&rtpof=true&sd=true' }
     }
   ],
   gifts: [
